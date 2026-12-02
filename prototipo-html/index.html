@@ -524,7 +524,7 @@ const LEVELS=[
   P(3170,-130,220,130,'haypile');
   P(3460,-640,22,40,'grate'); // gatera bajo el pestillo: solo ligeros
   L.gates=[{x:3460,y:-780,w:22,h:140,levers:[{x:3540,y:-622},{x:3412,y:-800,high:1}]}];
-  L.cps=[{x:140,y:0,w:220},{x:760,y:-200,w:300},{x:1640,y:0,w:300},{x:2140,y:-400,w:200},{x:2710,y:-420,w:110},{x:3395,y:-600,w:100}];
+  L.cps=[{x:140,y:0,w:220},{x:1640,y:0,w:300},{x:2710,y:-420,w:110}];
   L.corn=[{x:980,y:-240},{x:1680,y:-40},{x:2560,y:-370},{x:3290,y:-660}];
   L.goal={x:3610,y:-600,door:true};
   L.signs=[
@@ -549,7 +549,7 @@ const LEVELS=[
   L.boxes=[{kind:'crate',x:2420,y:0}];
   P(2810,-540,180,24,'beam');L.fauna=[{kind:'fara',x:2900,y:-516}]; // Fara cuelga de la viga y jala la cuerda
   P(2520,-160,260,160,'hay');P(2780,-270,170,270,'hay');P(2950,-380,180,380,'hay');P(3130,-400,270,30,'beam');
-  L.cps=[{x:140,y:0,w:200},{x:730,y:-280,w:180},{x:1280,y:-370,w:180},{x:1800,y:-440,w:140},{x:2240,y:0,w:160},{x:3040,y:-380,w:150}];
+  L.cps=[{x:140,y:0,w:200},{x:1280,y:-370,w:180},{x:2240,y:0,w:160}];
   L.corn=[{x:540,y:-230},{x:1000,y:-420},{x:1560,y:-470},{x:2380,y:-100},{x:2860,y:-320}];
   L.goal={x:3320,y:-400,door:true};
   L.signs=[
@@ -575,7 +575,7 @@ const LEVELS=[
   P(2520,-170,110,20,'plank');
   P(2720,-1600,22,1180,'wall');P(2720,-40,22,40,'grate');
   L.gates=[{x:2720,y:-420,w:22,h:380,levers:[{x:2800,y:-22},{x:2652,y:-300,high:1}]}];
-  L.cps=[{x:140,y:0,w:200},{x:880,y:-280,w:300},{x:1700,y:0,w:240},{x:2280,y:-160,w:200},{x:2500,y:0,w:120},{x:2920,y:0,w:160}];
+  L.cps=[{x:140,y:0,w:200},{x:1700,y:0,w:240},{x:2500,y:0,w:120}];
   L.corn=[{x:540,y:-190},{x:1180,y:-440},{x:1250,y:-680},{x:2280,y:-200},{x:2600,y:-40}];
   L.goal={x:3100,y:0,door:true};
   L.signs=[
@@ -598,7 +598,7 @@ const LEVELS=[
   P(2360,-740,220,30,'beam');
   P(2620,-560,40,560,'wall'); // tabique: por el suelo no se llega al final
   P(2700,-620,200,30,'beam');P(2980,-500,200,30,'beam');P(3260,-380,340,30,'beam');
-  L.cps=[{x:140,y:0,w:200},{x:490,y:-520,w:220},{x:1160,y:-640,w:160},{x:1680,y:-660,w:160},{x:2470,y:-740,w:180},{x:3080,y:-500,w:160}];
+  L.cps=[{x:140,y:0,w:200},{x:1160,y:-640,w:160},{x:2470,y:-740,w:180}];
   L.corn=[{x:490,y:-560},{x:870,y:-600},{x:1410,y:-700},{x:2190,y:-820},{x:2800,y:-660}];
   L.goal={x:3500,y:-380,door:true};
   L.signs=[
@@ -626,7 +626,7 @@ const LEVELS=[
   P(40,-2960,280,30,'wood');
   B(380,-3050,150);B(590,-3140,150);B(800,-3230,150);P(1190,-3250,210,30,'metal');P(1290,-3395,110,145,'crate');
   P(1000,-3480,260,30,'gold');
-  L.cps=[{x:180,y:0},{x:670,y:-600},{x:850,y:-1100},{x:1170,y:-1660},{x:560,y:-2340},{x:180,y:-2960}];
+  L.cps=[{x:180,y:0},{x:850,y:-1100},{x:560,y:-2340}];
   L.corn=[{x:960,y:-560},{x:110,y:-870},{x:930,y:-1610},{x:270,y:-2290},{x:620,y:-3180}];
   L.goal={x:1130,y:-3480};
   L.signs=[
@@ -651,7 +651,7 @@ const LEVELS=[
   P(2230,-92,70,92,'drum');P(1760,-560,240,30,'gold');
   L.boxes=[{kind:'pig',x:1060,y:0}];L.fauna=[{kind:'pisco',x:1900,y:-190,x0:1800,x1:2030}];
   L.calf={every:11};
-  L.cps=[{x:140,y:0,w:200},{x:880,y:0,w:160},{x:1250,y:0,w:150},{x:1650,y:-190,w:200},{x:2170,y:-280,w:120},{x:2135,y:-470,w:130}];
+  L.cps=[{x:140,y:0,w:200},{x:1250,y:0,w:150},{x:2170,y:-280,w:120}];
   L.corn=[{x:335,y:-190},{x:735,y:-130},{x:1300,y:-40},{x:1780,y:-230},{x:2330,y:-410}];
   L.goal={x:1880,y:-560};
   L.signs=[
@@ -681,7 +681,7 @@ function resetDynamics(){
 }
 let gates=[],fragile=[],corn=[],calf=null,revealed=false,cowSq=0,fauna=[];const pegs=[],projs=[];
 /* sangre compartida y efectos de equipo */
-let blood=BLOOD_MAX,hurtFx=0,healFx=0,drainAcc=0,buffSpd=0,flapT=0,reelT=0,revealT=0,lastSyncPop=-9,banner=null,P=null;
+let blood=BLOOD_MAX,hurtFx=0,healFx=0,drainAcc=0,buffSpd=0,flapT=0,reelT=0,revealT=0,lastSyncPop=-9,banner=null,titleCard=null,advT=0,P=null;
 const pin=c=>c.anchored||!!c.caught;
 const teamHas=k=>chickens.some(c=>!c.dead&&c.def[k]);
 function hurt(a,x,y,txt){if(state!=='play'||a<=0)return;blood=Math.max(practice?1:0,blood-a);hurtFx=Math.min(1,hurtFx+(a<1?a*.12:.3+a/40));
@@ -1649,7 +1649,9 @@ function drawAlert(t){const dg=dangerLevel();if(dg<=0)return;const beat=Math.pow
  v.addColorStop(0,'rgba(255,0,0,0)');v.addColorStop(1,'rgba(220,0,0,'+a.toFixed(3)+')');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
  ctx.lineWidth=8+10*beat;ctx.strokeStyle='rgba(255,40,30,'+(.35+.45*beat)+')';ctx.strokeRect(0,0,W,H);
  if(Math.sin(t*8)>-.3)hudText('⚠ ALERTA ROJA ⚠',W/2,(W<900?262:156),20,'#ff3b2b','center');}
-function drawBanner(){if(banner){const k=banner.t,a=clamp(Math.min(k/.25,(banner.dur-k)/.4),0,1);ctx.globalAlpha=a;
+function drawBanner(){if(titleCard){const k=titleCard.t,a=clamp(Math.min(k/.3,(titleCard.dur-k)/.5),0,1);ctx.globalAlpha=a;
+  hudText(titleCard.title,W/2,H*.3,Math.min(52,W/14),'#fff','center');hudText(titleCard.sub,W/2,H*.3+44,Math.min(20,W/40),'#ffe08a','center');ctx.globalAlpha=1;}
+ if(banner){const k=banner.t,a=clamp(Math.min(k/.25,(banner.dur-k)/.4),0,1);ctx.globalAlpha=a;
   hudText(banner.title,W/2,H*.3,Math.min(46,W/16),'#ffcf3f','center');if(banner.sub)hudText(banner.sub,W/2,H*.3+42,Math.min(20,W/40),'#fff','center');ctx.globalAlpha=1;}
  if(calf&&calf.state==='warn'){const b=Math.sin(clock*16)>0;poly([[W-14,H/2],[W-40,H/2-18],[W-40,H/2+18]],b?'#ff5a3c':'#ffcf3f',3);hudText('¡MUUU!',W-48,H/2-30,20,'#ffcf3f','right');}}
 function drawHUD(){
@@ -1718,10 +1720,13 @@ function draw(t){
 let last=performance.now(),acc=0,clock=0,loadT=0,loadDur=2.6,loadCb=null,netSnapT=0,netInT=0,meIdx=0,bindCap=null,capPrev=[];
 const netRole=()=>RRNet.role;
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
+ if(titleCard&&state==='play'){titleCard.t+=dt;if(titleCard.t>titleCard.dur)titleCard=null;}
  if(state==='play'){
   if(netRole()==='client')clientFrame(dt);
   else{readInputs();acc+=dt;let n=0;while(acc>=DT&&n<14){step(DT);for(const c of chickens){c.ctrl.jp=false;c.ctrl.ap=false;c.ctrl.ab=false;}acc-=DT;n++;}if(n===14)acc=0;post(dt);
    if(netRole()==='host'&&state==='play'){netSnapT-=dt;if(netSnapT<=0){netSnapT=1/30;RRNet.broadcast(snapshot());}}}}
+ else if(state==='win'&&advT>0){if(banner){banner.t+=dt;if(banner.t>banner.dur)banner=null;}
+  if(netRole()!=='client'){advT-=dt;if(advT<=0&&chickens.length)advanceLevel();}}
  else if(state==='loading'){loadT+=dt;const k=Math.min(1,loadT/loadDur);document.getElementById('loadBar').style.width=(k*100).toFixed(1)+'%';if(k>=1&&loadCb){const f=loadCb;loadCb=null;f();}}
  else if(state==='menu'||state==='press')menuDemo(dt);
  if(!ov.classList.contains('hide')){menuPads();if(curPanel==='options'&&optTab==='pad')updatePadTester();}
@@ -1833,14 +1838,13 @@ function buildOsk(el,set){const chars=set==='code'?'ABCDEFGHJKLMNPQRSTUVWXYZ2345
 buildOsk($('osk'));buildOsk($('oskCode'),'code');$('oskCode').classList.add('on');
 
 /* ---------- juego local: subnivel, perseguidor y aves ---------- */
-const CH_OPTS=[['nivel','Del nivel','📜'],['granjero'],['esposa'],['trabajador'],['gato'],['perro'],['sorpresa','Sorpresa','❓'],['ninguno','Ninguno','🚫']];
 const shortName=d=>({'Capitán Cuack':'Cuack','Maestro Pluma':'Pluma','Diva Esmeralda':'Diva','Compa Rey':'Compa'})[d.name]||d.name;
 const lvLabel=(l,i)=>`${l.sub||i+1} · ${l.name}`;
 const SCEN_IMG=n=>'img/carga/escenario-'+n+'.jpg';
 const refocus=sel=>{const b=document.querySelector(sel);if(b)b.focus({preventScroll:true});};
 function lvCards(sel){return LEVELS.map((l,i)=>{const K=CHASERS[l.chaser];return`<button type="button" class="lvcard${i===sel?' on':''}" data-l="${i}" aria-pressed="${i===sel}" style="background-image:url(${SCEN_IMG(l.esc)})"><img src="${K.portrait}" alt="" title="Lo persigue ${K.name}"><span><small>${l.sub} · Escenario ${l.esc}</small>${esc(l.name)}</span></button>`;}).join('');}
-function chCards(sel){return CH_OPTS.map(([v,l,em])=>{const K=CHASERS[v];
- return`<button type="button" class="chcard${v===sel?' on':''}" data-v="${v}" aria-pressed="${v===sel}"${K?` title="${esc(K.title+': '+K.desc)}"`:''}>${K?`<img src="${K.portrait}" alt="">`:`<span class="em" aria-hidden="true">${em}</span>`}<span>${K?K.name:l}${K?`<small>${K.title}</small>`:''}</span></button>`;}).join('');}
+// cada nivel tiene su perseguidor fijo: solo se muestra, no se elige
+function chCard(key){const K=CHASERS[key];return`<div class="chcard on" title="${esc(K.title+': '+K.desc)}"><img src="${K.portrait}" alt=""><span>${K.name}<small>${K.title}</small></span></div>`;}
 function needsHtml(LV,team,chKey){const K=CHASERS[chKey],animals=[...new Set(LV.fauna.map(f=>FAUNA[f.kind].name))];
  return(K?`<b>${K.name}</b> · ${K.title}<br>${K.desc}<small>Cómo contrarrestarlo: ${K.counter}</small>`:`Perseguidor: <b>${chKey==='sorpresa'?'uno al azar':'ninguno'}</b>`)+
   (animals.length?`<b>Animales en el nivel:</b> ${animals.join(', ')}<br>`:'')+`<b>Retos del nivel:</b> `+LV.need.map(r=>{const who=team.filter(d=>d.tags.includes(r));
@@ -1858,13 +1862,12 @@ const pcount=$('pcount'),slotsEl=$('slots'),noteEl=$('lobbyNote'),needsEl=$('nee
 pcount.innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
 pcount.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lobby.count=+b.dataset.n;renderLobby();refocus(`#pcount [data-n="${lobby.count}"]`);});
 $('lvl').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;levelIdx=+b.dataset.l;renderLobby();refocus(`#lvl [data-l="${levelIdx}"]`);});
-$('chaser').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;lobby.chaser=b.dataset.v;renderLobby();refocus(`#chaser [data-v="${lobby.chaser}"]`);});
 function devLabel(dev){if(dev.startsWith('gp')){const g=RRPad.list()[padIdxOf(dev)];return g?'🎮 '+RRPad.detect(g).name:'🎮 sin conectar';}return dev==='kb2'?'⌨️ flechas':'⌨️ WASD';}
 function renderLobby(){
  for(const b of pcount.children)b.classList.toggle('on',+b.dataset.n===lobby.count);
  const n=Math.max(2,lobby.count),pads=RRPad.list(),LV=LEVELS[levelIdx];if(lobby.active>=n)lobby.active=0;
- $('lvl').innerHTML=lvCards(levelIdx);$('chaser').innerHTML=chCards(lobby.chaser);
- needsEl.innerHTML=needsHtml(LV,lobby.slots.slice(0,n).map(s=>DEFS[s.char]),lobby.chaser==='nivel'?LV.chaser:lobby.chaser);
+ lobby.chaser='nivel';$('lvl').innerHTML=lvCards(levelIdx);$('chaser').innerHTML=chCard(LV.chaser);
+ needsEl.innerHTML=needsHtml(LV,lobby.slots.slice(0,n).map(s=>DEFS[s.char]),LV.chaser);
  $('lobbySub').innerHTML=`Hasta 6 jugadores en el mismo equipo. Pulsa ${RRPad.html(9)} en un mando para sumarlo; cada mando cambia su propia ave con ${RRPad.html(4)} ${RRPad.html(5)}.`;
  noteEl.textContent=(lobby.count===1?'Con 1 jugador controlas 2 aves y cambias entre ellas. ':'')+(pads.length?'Mandos conectados: '+pads.map((g,k)=>(k+1)+' · '+RRPad.detect(g).name).join(', ')+'. Los mandos sin jugador manejan a J1; pulsa Start en uno para sumarlo como jugador nuevo.':'Ningún mando conectado (pulsa un botón del mando para que el navegador lo detecte).');
  const devs=[['kb1','Teclado WASD + mandos libres'],['kb2','Teclado der. (flechas)']].concat([0,1,2,3,4,5].map(k=>['gp'+k,'Mando '+(k+1)+(pads[k]?' · '+RRPad.detect(pads[k]).name:' (sin conectar)')]));
@@ -1909,13 +1912,17 @@ function realStart(net){L=LEVELS[levelIdx];resetDynamics();cam.x=L.cps[0].x;cam.
    if(netRole()==='host')p.dev=np.id==='host'?'local':'net:'+np.id;else p.dev=np.id===RRNet.myId?'local':'remote';
    if((netRole()==='host'&&np.id==='host')||(netRole()==='client'&&np.id===RRNet.myId))meIdx=k;});}
  else{const pr=RRConfig.active();if(pr&&players[0])players[0].label=pr.alias.slice(0,12);}
- cpIndex=0;deaths=0;playTime=0;best=0;blood=BLOOD_MAX;hurtFx=healFx=drainAcc=buffSpd=flapT=reelT=revealT=0;banner=null;setupChaser();respawn(true);
+ cpIndex=0;deaths=0;playTime=0;best=0;blood=BLOOD_MAX;hurtFx=healFx=drainAcc=buffSpd=flapT=reelT=revealT=0;banner=null;titleCard={title:(L.sub?L.sub+' · ':'')+L.name,sub:L.scen,t:0,dur:2.4};setupChaser();respawn(true);if(banner)banner.t=-2.2; // el grito del perseguidor entra después del nombre del nivel
  state='play';curPanel='';hideOv();RRAudio.play(L.music||'escenario1');}
 function openPause(fromOptions){if(netRole()){netMenu=true;show('pause',true);$('pauseSub').textContent='La partida online sigue corriendo.';}
  else{show('pause');$('pauseSub').textContent='El gallinero espera.';}$('btnNest').classList.toggle('hide',!!netRole());}
 function resume(){if(netMenu){netMenu=false;curPanel='';hideOv();return;}state='play';curPanel='';hideOv();}
 function toMenu(){if(netRole())return leaveRoom();chickens=[];P=null;renderTitle();show('title');}
-function win(){if(netRole()==='client')return;state='win';const title=L.goal.door?'¡Escaparon!':'¡Huevo de Oro!',
+function win(){if(netRole()==='client')return;state='win';const title=L.goal.door?'¡Escaparon!':'¡Huevo de Oro!';
+ // si quedan niveles no hay panel: cartel de victoria unos segundos y directo a la carga del siguiente
+ if(levelIdx<LEVELS.length-1){const sub=fmtTime(playTime)+' · '+deaths+' caída'+(deaths===1?'':'s')+' · '+Math.ceil(blood)+' % de sangre';
+  advT=2.6;setBanner(title,sub,advT);if(netRole()==='host')RRNet.broadcast({t:'end',kind:'next',title,text:sub});return;}
+ const
  text=(L.sub?L.sub+' · ':'')+L.name+': '+(L.goal.door?'el gallinero escapó en ':'el gallinero llegó al Huevo de Oro en ')+fmtTime(playTime)+' con '+deaths+' caída'+(deaths===1?'':'s')+' y '+Math.ceil(blood)+' % de sangre'+(practice?' (modo práctica).':'.');
  endPanel('win',title,text,levelIdx<LEVELS.length-1);if(netRole()==='host')RRNet.broadcast({t:'end',kind:'win',title,text});}
 function gameOver(){if(state!=='play'||netRole()==='client')return;const who=P?P.K.name:'La granja';
@@ -1931,7 +1938,8 @@ $('btnNest').addEventListener('click',()=>{state='play';backToNest();resume();})
 $('btnPauseOpt').addEventListener('click',()=>{optReturn='pause';renderOptions();show('options',!!netRole());});
 const again=()=>{if(netRole()==='host')hostStart();else loadLevel(()=>realStart(),1.4);};
 $('btnAgain').addEventListener('click',again);$('btnRetry').addEventListener('click',again);
-$('btnNext').addEventListener('click',()=>{levelIdx=Math.min(LEVELS.length-1,levelIdx+1);if(netRole()==='host'){room.level=levelIdx;hostStart();}else{renderLobby();loadLevel(()=>realStart());}});
+function advanceLevel(){advT=0;levelIdx=Math.min(LEVELS.length-1,levelIdx+1);if(netRole()==='host'){room.level=levelIdx;hostStart();}else{renderLobby();loadLevel(()=>realStart());}}
+$('btnNext').addEventListener('click',advanceLevel);
 for(const id of['btnMenu1','btnMenu2','btnMenu3'])$(id).addEventListener('click',toMenu);
 
 /* ---------- online: salas P2P ---------- */
@@ -1950,7 +1958,7 @@ $('onJoin').addEventListener('click',async()=>{const code=RRNet.normCode($('code
  try{await RRNet.join(code);room.players=[];room.started=false;RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),char:myFav()});$('onlineNote').textContent='Conectado. Entrando a la sala…';}
  catch(err){$('onlineNote').textContent=err.message||String(err);}});
 $('codeIn').addEventListener('input',e=>{e.target.value=RRNet.normCode(e.target.value);});
-function leaveRoom(msg){RRNet.leave();room.players=[];room.started=false;netMenu=false;for(const k in netIns)delete netIns[k];chickens=[];P=null;meIdx=0;renderOnline();show('online');if(msg)$('onlineNote').textContent=msg;}
+function leaveRoom(msg){RRNet.leave();room.players=[];room.started=false;netMenu=false;for(const k in netIns)delete netIns[k];for(const k in clientIn.c)clientIn.c[k]=0;chickens=[];P=null;meIdx=0;renderOnline();show('online');if(msg)$('onlineNote').textContent=msg;}
 $('roomLeave').addEventListener('click',()=>leaveRoom());
 $('roomCopy').addEventListener('click',()=>{const c=RRNet.code||'';if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>{$('roomNote').textContent='Código '+c+' copiado.';}).catch(()=>{$('roomNote').textContent='Código: '+c;});});
 function lobbyMsg(){return{t:'lobby',players:room.players.map(p=>({id:p.id,alias:p.alias,char:p.char,ready:p.ready})),level:room.level,chaser:room.chaser,practice:room.practice,started:room.started};}
@@ -1965,16 +1973,18 @@ function hostMsg(id,d){
  const p=room.players.find(q=>q.id===id);if(!p)return;
  if(d.t==='pick'){const ch=intIn(d.char,0,DEFS.length-1);if(ch!==null&&!room.players.some(q=>q!==p&&q.char===ch)){p.char=ch;p.ready=false;}broadcastLobby();}
  else if(d.t==='ready'){p.ready=!!d.v;broadcastLobby();}
- else if(d.t==='in'){const n=netIns[id]||(netIns[id]={c:{jp:0,ap:0,ab:0,next:0,prev:0},s:{jp:0,ap:0,ab:0,next:0,prev:0}});n.l=!!d.l;n.r=!!d.r;n.jh=!!d.jh;n.dh=!!d.dh;
+ else if(d.t==='in'){let n=netIns[id];
+  // primer mensaje de este cliente: sus contadores pueden venir de una sala anterior, se toman como punto de partida
+  if(!n){n=netIns[id]={c:{jp:0,ap:0,ab:0,next:0,prev:0},s:{jp:0,ap:0,ab:0,next:0,prev:0}};
+   if(d.c&&typeof d.c==='object')for(const k in n.c){const v=d.c[k];if(Number.isInteger(v)&&v>=0)n.c[k]=n.s[k]=v;}}n.l=!!d.l;n.r=!!d.r;n.jh=!!d.jh;n.dh=!!d.dh;
   if(d.c&&typeof d.c==='object')for(const k in n.c){const v=d.c[k];if(Number.isInteger(v)&&v>=n.c[k]&&v-n.c[k]<60)n.c[k]=v;}
   const sel=intIn(d.sel,0,5);if(sel!==null&&state==='play'){const pl=players.find(q=>q.dev==='net:'+id);if(pl)selectFor(pl,sel);}}
  else if(d.t==='bye')removePlayer(id);}
 function removePlayer(id){if(!room.players.some(p=>p.id===id))return;const p=room.players.find(q=>q.id===id);room.players=room.players.filter(q=>q.id!==id);delete netIns[id];
  const pl=players.find(q=>q.dev==='net:'+id);if(pl){pl.dev='none';pl.label=(pl.label||'')+' ✕';}
  if(state==='play'||state==='win'||state==='caught')pop(cam.x,cam.y-120,p.alias+' salió de la sala','#ffb3a3');broadcastLobby();}
-function resolveChaser(ch,lv){if(ch==='nivel')return LEVELS[lv].chaser;if(ch==='sorpresa'){const ks=Object.keys(CHASERS);return ks[Math.floor(Math.random()*ks.length)];}return ch;}
 function hostStart(){if(netRole()!=='host')return;room.started=true;levelIdx=room.level;
- const cfg={t:'start',level:room.level,chaser:resolveChaser(room.chaser,room.level),practice:room.practice,players:room.players.map(p=>({id:p.id,alias:p.alias,char:p.char}))};
+ const cfg={t:'start',level:room.level,chaser:LEVELS[room.level].chaser,practice:room.practice,players:room.players.map(p=>({id:p.id,alias:p.alias,char:p.char}))};
  RRNet.broadcast(cfg);beginOnline(cfg);}
 function beginOnline(cfg){const lv=intIn(cfg.level,0,LEVELS.length-1);if(lv===null||!Array.isArray(cfg.players)||!cfg.players.length)return;
  levelIdx=lv;room.started=true;practice=!!cfg.practice;lobby.chaser=CHASERS[cfg.chaser]||cfg.chaser==='ninguno'?cfg.chaser:'nivel';
@@ -1992,7 +2002,8 @@ function clientMsg(d){switch(d.t){
   if(state==='menu'&&curPanel!=='room')show('room');if(curPanel==='room')renderRoom();break;
  case 'start':beginOnline(d);break;
  case 'snap':if(state==='play')applySnap(d);break;
- case 'end':if(d.kind==='win'||d.kind==='caught')endPanel(d.kind,String(d.title||''),String(d.text||''),false);break;
+ case 'end':if(d.kind==='next'){state='win';advT=2.6;setBanner(String(d.title||''),String(d.text||''),advT);break;}
+  if(d.kind==='win'||d.kind==='caught')endPanel(d.kind,String(d.title||''),String(d.text||''),false);break;
  case 'rumble':for(const gp of(navigator.getGamepads?[...navigator.getGamepads()]:[])){const a=gp&&gp.vibrationActuator;if(a&&a.playEffect&&RRConfig.settings.pad.vibra)a.playEffect('dual-rumble',{duration:+d.ms||200,strongMagnitude:Math.min(1,+d.str||.5),weakMagnitude:.3}).catch(()=>{});}break;
  case 'full':leaveRoom(d.why||'La sala está llena.');break;
  case 'badver':leaveRoom('Tu versión del juego no coincide con la del anfitrión.');break;
@@ -2004,8 +2015,9 @@ function renderRoom(){const host=netRole()==='host';$('roomCode').textContent=RR
   const b=document.createElement('span');b.textContent=p.alias+(p.id===myId?' (tú)':'')+' · '+DEFS[p.char].name;const st=document.createElement('span');st.className='st'+(p.ready||p.id==='host'?' ok':'');st.textContent=p.id==='host'?'anfitrión':p.ready?'listo':'eligiendo';
   li.append(img,b,st);ul.append(li);});
  $('roomHostOpts').classList.toggle('hide',!host);
- if(host){$('roomLvl').innerHTML=lvCards(room.level);$('roomChaser').innerHTML=chCards(room.chaser);$('roomPractice').checked=room.practice;}
- const LV=LEVELS[room.level];$('roomNeeds').innerHTML=needsHtml(LV,room.players.map(p=>DEFS[p.char]),room.chaser==='nivel'?LV.chaser:room.chaser);
+ const LV=LEVELS[room.level];
+ if(host){$('roomLvl').innerHTML=lvCards(room.level);$('roomChaser').innerHTML=chCard(LV.chaser);$('roomPractice').checked=room.practice;}
+ $('roomNeeds').innerHTML=needsHtml(LV,room.players.map(p=>DEFS[p.char]),LV.chaser);
  const me=room.players.find(p=>p.id===myId),taken=new Set(room.players.filter(p=>p!==me).map(p=>p.char));
  const owner={};room.players.forEach((p,i)=>{owner[p.char]=i;});
  $('roomChars').innerHTML=rosterHtml(me?me.char:-1,k=>`data-c="${k}"`,taken,k=>owner[k]!==undefined?`<i style="--pc:${PCOLORS[owner[k]]}">${esc(room.players[owner[k]].alias.slice(0,6))}</i>`:'');
@@ -2014,7 +2026,6 @@ function renderRoom(){const host=netRole()==='host';$('roomCode').textContent=RR
  $('roomStart').disabled=!others.every(p=>p.ready);$('roomStart').textContent=others.every(p=>p.ready)?'Empezar partida':'Esperando a que estén listos';
  if(!host&&me)$('roomReady').textContent=me.ready?'Ya no estoy listo':'Estoy listo';}
 $('roomLvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||netRole()!=='host')return;room.level=+b.dataset.l;broadcastLobby();});
-$('roomChaser').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||netRole()!=='host')return;room.chaser=b.dataset.v;broadcastLobby();});
 $('roomPractice').addEventListener('change',e=>{room.practice=e.target.checked;broadcastLobby();});
 $('roomChars').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=+b.dataset.c;
  if(netRole()==='host'){if(!room.players.some(p=>p.id!=='host'&&p.char===c)){room.players[0].char=c;broadcastLobby();}}else RRNet.toHost({t:'pick',char:c});});
