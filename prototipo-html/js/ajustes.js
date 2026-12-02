@@ -7,21 +7,23 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(LS+k));return v==
 const save=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}};
 
 /* ---------- controles ---------- */
-const KEY_ACTIONS=[['l','Izquierda'],['r','Derecha'],['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente']];
-const SYS_ACTIONS=[['pause','Pausa'],['nest','Volver al nido']];
-const PAD_ACTIONS=[['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente'],['nest','Volver al nido'],['pause','Pausa']];
+const KEY_ACTIONS=[['l','Izquierda'],['r','Derecha'],['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['hit','Golpear'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente']];
+const SYS_ACTIONS=[['pause','Pausa'],['nest','Volver al nido'],['voice','Chat de voz: silenciar o activar micrófono'],['ready','Empezar / estoy listo (en la selección)']];
+const PAD_ACTIONS=[['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['hit','Golpear'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente'],['nest','Volver al nido'],['pause','Pausa']];
 const DEF={
- video:{res:'auto',aspect:'libre',full:false,shake:true},
- audio:{master:.8,music:.7,sfx:.8,heart:.9},
- keys:{kb1:{l:['KeyA'],r:['KeyD'],jump:['KeyW','Space'],down:['KeyS'],push:['KeyX'],ab:['KeyF','ShiftLeft'],prev:['KeyQ'],next:['KeyE','Tab']},
-  kb2:{l:['ArrowLeft'],r:['ArrowRight'],jump:['ArrowUp'],down:['ArrowDown'],push:['ControlRight','Numpad0'],ab:['ShiftRight','Enter'],prev:['KeyK'],next:['KeyL']},
-  sys:{pause:['Escape','KeyH'],nest:['KeyR']}},
+ video:{res:'auto',aspect:'libre',full:false,shake:true,light:'high'},
+ audio:{master:.8,music:.7,sfx:.8,heart:.9,voice:.9},
+ voice:{ptt:false},
+ keys:{kb1:{l:['KeyA'],r:['KeyD'],jump:['KeyW','Space'],down:['KeyS'],push:['KeyX'],hit:['KeyC'],ab:['KeyF','ShiftLeft'],prev:['KeyQ'],next:['KeyE','Tab']},
+  kb2:{l:['ArrowLeft'],r:['ArrowRight'],jump:['ArrowUp'],down:['ArrowDown'],push:['ControlRight','Numpad0'],hit:['Numpad1','Period'],ab:['ShiftRight','Enter'],prev:['KeyK'],next:['KeyL']},
+  sys:{pause:['Escape','KeyH'],nest:['KeyR'],voice:['KeyV'],ready:['KeyR']}},
  mouse:{clickSelect:true,wheelSwitch:true,rightAbility:true},
- pad:{map:{jump:[0],down:[1,2],push:[6,7],ab:[3],prev:[4],next:[5],nest:[8],pause:[9]},dead:.35,vibra:true,style:'auto',nintendo:true,toasts:true}};
+ pad:{map:{jump:[0],down:[1],push:[6,7],hit:[2],ab:[3],prev:[4],next:[5],nest:[8],pause:[9]},dead:.35,vibra:true,style:'auto',nintendo:true,toasts:true}};
 function merge(d,v){if(Array.isArray(d))return Array.isArray(v)&&v.every(x=>typeof x===typeof d[0]||d.length===0)?v.slice(0,3):d.slice();
  if(d&&typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],v&&typeof v==='object'?v[k]:undefined);return o;}
  return v===undefined||typeof v!==typeof d?d:v;}
 const settings=merge(DEF,load('settings',{}));
+{const M=settings.pad.map;if(M.hit&&M.down)M.down=M.down.filter(i=>!M.hit.includes(i));} // ajustes guardados antes: el botón de golpear no puede ser también el de anclar
 function saveSettings(){save('settings',settings);}
 function resetSection(sec){settings[sec]=merge(DEF[sec],undefined);saveSettings();}
 

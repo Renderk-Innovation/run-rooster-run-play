@@ -8,8 +8,8 @@ const PEERJS_URL='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const PREFIX='rrr-proto-v1-';
 const VERSION=1,MAX_PLAYERS=6,MAX_MSG=90; // mensajes por segundo por invitado
 const CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const FROM_CLIENT=new Set(['hello','pick','ready','in','bye','ping']);
-const FROM_HOST=new Set(['welcome','lobby','start','snap','end','full','bye','badver','rumble']);
+const FROM_CLIENT=new Set(['hello','pick','ready','in','bye','ping','voz']);
+const FROM_HOST=new Set(['welcome','lobby','start','snap','end','full','bye','badver','rumble','toRoom']);
 let libP=null;
 function lib(){if(window.Peer)return Promise.resolve();
  if(!libP)libP=new Promise((res,rej)=>{const s=document.createElement('script');s.src=PEERJS_URL;s.crossOrigin='anonymous';s.onload=res;s.onerror=()=>{libP=null;s.remove();rej(new Error('No se pudo cargar la librería de red. ¿Hay conexión a internet?'));};document.head.appendChild(s);});
@@ -20,6 +20,7 @@ function on(t,f){net.handlers[t]=f;}
 function newCode(){let s='';for(let i=0;i<5;i++)s+=CODE_CH[Math.floor(Math.random()*CODE_CH.length)];return s;}
 function normCode(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);}
 function openPeer(id){return new Promise((res,rej)=>{const p=id?new window.Peer(id,{debug:0}):new window.Peer({debug:0});let done=false;
+ p.on('call',c=>{const f=net.handlers.call;if(f)try{f(c);}catch(e){console.error(e);}else try{c.close();}catch(e){}});
  const to=setTimeout(()=>{if(!done){done=true;p.destroy();rej(new Error('El servidor de conexión no responde.'));}},12000);
  p.on('open',id2=>{if(done)return;done=true;clearTimeout(to);res(p);});
  p.on('error',e=>{if(!done){done=true;clearTimeout(to);p.destroy();rej(e);}else emit('error',friendly(e));});
@@ -54,8 +55,11 @@ function toHost(msg){if(net.host&&net.host.open)net.host.send(msg);}
 function kick(id){const i=net.conns.get(id);if(i){i.c.send({t:'bye'});setTimeout(()=>i.c.close(),200);}}
 function leave(){try{if(net.role==='client')toHost({t:'bye'});else if(net.role==='host')broadcast({t:'bye'});}catch(e){}
  for(const i of net.conns.values())try{i.c.close();}catch(e){}net.conns.clear();
- if(net.host)try{net.host.close();}catch(e){}net.host=null;if(net.peer)try{net.peer.destroy();}catch(e){}net.peer=null;net.role=null;net.code=null;net.myId=null;}
+ const h=net.host;net.host=null;if(h)try{h.close();}catch(e){} // se anula antes de cerrar: salir a propósito no cuenta como conexión perdida
+ if(net.peer)try{net.peer.destroy();}catch(e){}net.peer=null;net.role=null;net.code=null;net.myId=null;}
 addEventListener('beforeunload',leave);
 window.RRNet={host,join,leave,send,broadcast,toHost,kick,on,normCode,VERSION,MAX_PLAYERS,
- get role(){return net.role;},get code(){return net.code;},get myId(){return net.myId;},peers:()=>[...net.conns.keys()]};
+ get role(){return net.role;},get code(){return net.code;},get myId(){return net.myId;},peers:()=>[...net.conns.keys()],
+ get peer(){return net.peer;},get selfPeerId(){return net.peer&&net.peer.id||null;},
+ peerIdOf:id=>id==='host'?(net.code?PREFIX+net.code:null):id};
 })();
