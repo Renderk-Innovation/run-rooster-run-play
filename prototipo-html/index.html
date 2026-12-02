@@ -479,15 +479,15 @@ for(const d of DEFS){Object.assign(d,KIT[d.name]);for(const k in BASE)if(d[k]===
 function slug(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 /* perseguidores (Documento Maestro v6) */
 const CHASERS={
- granjero:{name:'Don Ramiro',title:'El Viejo Granjero',short:'Don Ramiro',img:'don-ramiro',w:54,h:140,spd:200,leap:300,hop:620,reach:46,up:110,lamp:1,hook:1,catchTxt:'¡Al costal!',shout:'¡VUELVAN AQUÍ, POLLOS!',
+ granjero:{name:'Don Ramiro',title:'El Viejo Granjero',short:'Don Ramiro',img:'don-ramiro',w:54,h:140,spd:200,leap:520,hop:620,reach:46,up:110,lamp:1,hook:1,catchTxt:'¡Al costal!',shout:'¡VUELVAN AQUÍ, POLLOS!',
   desc:'Linterna: si los alumbra, acelera. Su cayado engancha a quien esté cerca.',counter:'Altura, nidos, distraerlo; anclados aguantan el cayado.'},
- esposa:{name:'Doña Clemencia',title:'La Granjera',short:'Doña Clemencia',img:'dona-clemencia',w:48,h:128,spd:220,leap:280,hop:620,reach:40,up:100,thr:'rodillo',thrCd:2.2,low:1,catchTxt:'¡Te tengo, sancocho!',shout:'¡MIS GALLINAS PARA EL SANCOCHO!',
+ esposa:{name:'Doña Clemencia',title:'La Granjera',short:'Doña Clemencia',img:'dona-clemencia',w:48,h:128,spd:220,leap:500,hop:620,reach:40,up:100,thr:'rodillo',thrCd:2.2,low:1,catchTxt:'¡Te tengo, sancocho!',shout:'¡MIS GALLINAS PARA EL SANCOCHO!',
   desc:'La más rápida a pie: lanza el rodillo a quien va por lo bajo.',counter:'Subir rápido a vigas y pacas.'},
- trabajador:{name:'Toby',title:'El Trabajador de la Granja',short:'Toby',img:'toby',w:56,h:140,spd:175,leap:260,hop:640,reach:120,up:150,net:1,catchTxt:'¡A la red!',shout:'¡JEFE, SE ESCAPAN!',
+ trabajador:{name:'Toby',title:'El Trabajador de la Granja',short:'Toby',img:'toby',w:56,h:140,spd:175,leap:480,hop:640,reach:120,up:150,net:1,catchTxt:'¡A la red!',shout:'¡JEFE, SE ESCAPAN!',
   desc:'Torpe pero persistente: su red alcanza lejos. Solo no te sueltas: hay que tirar en grupo.',counter:'Los vecinos jalan la cuerda para liberar al atrapado.'},
- gato:{name:'Zarpas',title:'El Gato del Granero',short:'Zarpas',img:'zarpas',w:50,h:34,spd:260,leap:560,hop:980,reach:14,up:16,cat:1,high:1,catchTxt:'¡Zarpazo!',shout:'¡MIIIAAAUUU!',
+ gato:{name:'Zarpas',title:'El Gato del Granero',short:'Zarpas',img:'zarpas',w:50,h:34,spd:260,leap:700,hop:980,reach:14,up:16,cat:1,high:1,catchTxt:'¡Zarpazo!',shout:'¡MIIIAAAUUU!',
   desc:'Trepa vigas y muros, pasa por gateras y salta hacia el ave que va más arriba.',counter:'Sincronizar saltos, distraerlo o cambiar de altura.'},
- perro:{name:'Firulais',title:'El Perro Guardián',short:'Firulais',img:'firulais',w:66,h:52,spd:255,leap:200,hop:700,reach:20,up:26,dog:1,ears:1,catchTxt:'¡Mordisco a la cola!',shout:'¡GUAU GUAU GUAU!',
+ perro:{name:'Firulais',title:'El Perro Guardián',short:'Firulais',img:'firulais',w:66,h:52,spd:255,leap:420,hop:700,reach:20,up:26,dog:1,ears:1,catchTxt:'¡Mordisco a la cola!',shout:'¡GUAU GUAU GUAU!',
   desc:'Oye todo: caídas fuertes, cajas, tablas rotas y la cuerda tirante lo acercan. Muerde solo abajo.',counter:'Avanzar coordinados y sin ruido; quedarse en alto.'},
 };
 for(const k in CHASERS)CHASERS[k].portrait='img/retratos/'+CHASERS[k].img+'.jpg';
@@ -508,16 +508,45 @@ function cutPortrait(src,cb,tol){const im=new Image();im.onload=()=>{try{
  for(const p of edge)if(dist(p)<TOL)st.push(p);
  while(st.length){const p=st.pop();if(bg[p])continue;bg[p]=1;const x=p%w,y=(p/w)|0;
   for(const q of[x>0?p-1:-1,x<w-1?p+1:-1,y>0?p-w:-1,y<h-1?p+w:-1])if(q>=0&&!bg[q]&&dist(q)<TOL)st.push(q);}
+ // segunda pasada: huecos cerrados del mismo crema (entre las piernas, dentro de un lazo) que el relleno no alcanzó
+ const POCK=Math.min(16,TOL),lab=new Uint8Array(w*h);
+ for(let p0=0;p0<w*h;p0++){if(bg[p0]||lab[p0]||dist(p0)>=POCK)continue;const reg=[],s2=[p0];lab[p0]=1;
+  let edgeN=0,dark=0;
+  while(s2.length){const p=s2.pop();reg.push(p);const x=p%w,y=(p/w)|0;
+   for(const q of[x>0?p-1:-1,x<w-1?p+1:-1,y>0?p-w:-1,y<h-1?p+w:-1]){if(q<0||lab[q])continue;
+    if(!bg[q]&&dist(q)<POCK){lab[q]=1;s2.push(q);}else{edgeN++;if(px[q*4]*.3+px[q*4+1]*.59+px[q*4+2]*.11<165)dark++;}}}
+  // solo es fondo si está encerrado por contorno oscuro (las piernas); el plumaje claro está rodeado de sombreado, no de tinta
+  if(reg.length>=12&&dark>edgeN*.65)for(const p of reg)bg[p]=1;}
  let x0=w,y0=h,x1=0,y1=0;
  for(let p=0;p<w*h;p++){let a=255;if(bg[p])a=0;else{const x=p%w,y=(p/w)|0;
    // borde suave: los píxeles del dibujo pegados al fondo y parecidos a él quedan semitransparentes
    if((x>0&&bg[p-1])||(x<w-1&&bg[p+1])||(y>0&&bg[p-w])||(y<h-1&&bg[p+w])){const d=dist(p);if(d<TOL*2)a=Math.round(255*(d-TOL)/TOL);}}
   px[p*4+3]=Math.max(0,a);if(a>40){const x=p%w,y=(p/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}
  if(x1<=x0||y1<=y0)return;g.putImageData(D,0,0);const out=document.createElement('canvas');out.width=x1-x0+1;out.height=y1-y0+1;
- out.getContext('2d').drawImage(cv0,x0,y0,out.width,out.height,0,0,out.width,out.height);cb({img:out,w:out.width,h:out.height});
+ out.getContext('2d').drawImage(cv0,x0,y0,out.width,out.height,0,0,out.width,out.height);
+ // centro horizontal de las patas (franja inferior): ahí se parte el dibujo en pierna izquierda y derecha
+ let sw=0,sx=0;for(let y=Math.round(y1-(y1-y0)*.3);y<=y1;y++)for(let x=x0;x<=x1;x++){const a=px[(y*w+x)*4+3];sw+=a;sx+=a*(x-x0);}
+ cb({img:out,w:out.width,h:out.height,mx:sw?clamp(sx/sw,out.width*.25,out.width*.75):out.width/2});
  }catch(e){console.warn('[retrato] sin recorte',src,e.message);}};im.src=src;}
 // aves dibujadas por código → su retrato ilustrado (alto en juego ~60 px)
-for(const d of DEFS)if(d.look)cutPortrait(d.portrait,r=>{const H=60*(d.look.sc||1);d.frames.idle={img:r.img,src:d.frames.idle.src,w:r.w*H/r.h,h:H,cx:.5};d.flip=PORTRAIT_FLIP[d.name]||1;d.cut=true;},PORTRAIT_TOL[d.name]);
+for(const d of DEFS)if(d.look)cutPortrait(d.portrait,r=>{const H=60*(d.look.sc||1);d.frames.idle={img:r.img,src:d.frames.idle.src,w:r.w*H/r.h,h:H,cx:.5};d.rig=r;d.flip=PORTRAIT_FLIP[d.name]||1;d.cut=true;},PORTRAIT_TOL[d.name]);
+/* Animación por partes: el dibujo se parte en cuerpo y dos piernas (franja inferior lf, partida en o.mx) y las piernas
+   giran desde la cadera. aL/aR = ángulo de cada pierna; lL/lR = cuánto se levanta. Sirve también para cuadrúpedos. */
+function drawRig(o,H,cx,lf,aL,aR,lL,lR){const s=H/o.h,W=o.w*s,sy=o.h*(1-lf),ov=o.h*.05,up=o.h*.07,x0=-cx*W;
+ // cada pierna empieza un poco por encima de la cadera (queda tapada por el cuerpo) para que al girar no se abra una raya
+ const leg=(a0,a1,ang,lift)=>{if(a1-a0<1)return;const pw=(a1-a0)*s,top=sy-up,ph=(o.h-top)*s;ctx.save();ctx.translate(x0+a0*s+pw/2,-H+sy*s-lift);ctx.rotate(ang);
+  ctx.drawImage(o.img,a0,top,a1-a0,o.h-top,-pw/2,-up*s,pw,ph);ctx.restore();};
+ leg(0,o.mx,aL,lL);leg(o.mx,o.w,aR,lR);ctx.drawImage(o.img,0,0,o.w,sy+ov,x0,-H,W,(sy+ov)*s);}
+// pose de piernas de un ave según lo que hace
+function legPose(c,st,t){let a=0,b=0,la=0,lb=0;
+ if(st==='run'){const s=Math.sin(t*15);a=s*.5;b=-a;la=Math.max(0,s)*3;lb=Math.max(0,-s)*3;}
+ else if(st==='push'){const s=Math.sin(t*11);a=s*.35;b=-a;}
+ else if(st==='air'){if(c.vy>380){const f=Math.sin(t*24)*.15;a=.5+f;b=-.5-f;}else{a=-.3;b=.3;la=lb=4;}} // cayendo: patas abiertas; subiendo o aleteando: recogidas
+ else if(st==='hang'||st==='climb'){a=Math.sin(t*3)*.25;b=Math.sin(t*3+1.3)*.25;}
+ else if(st==='anchor'){a=.32;b=-.32;}
+ else if(st==='carried'||st==='caught'||st==='gassed'){const s=Math.sin(t*22);a=s*.55;b=-a;}
+ else if(st==='pull'){a=-.25;b=.15;}
+ return[a,b,la,lb];}
 function pickFrame(d,st,t){const F=d.frames;let f=null;
  if(st==='push')f=Array.isArray(F.push)?F.push[Math.floor(t*8)%F.push.length]:F.push||(F.run&&F.run[Math.floor(t*4)%F.run.length]);
  else if(st==='pull')f=F.pull||F.idle;
@@ -760,7 +789,7 @@ const lobby={count:2,chaser:'nivel',active:0,slots:[{char:2,dev:'kb1'},{char:1,d
 
 function makeChicken(i,di){const d=DEFS[di],stMax=STAMINA*d.stam;return{i,def:d,x:0,y:0,vx:0,vy:0,face:1,grounded:false,onChicken:false,anchored:false,stamina:stMax,stMax,coyote:0,jumpBuf:0,ropeCd:0,strain:0,load:0,dead:false,flapping:false,hang:false,pullHeld:false,anim:Math.random()*10,st:'idle',
  abCd:0,charges:AB[d.ab].ch||0,shield:d.shield,caught:null,esc:0,dash:0,dashV:0,roll:false,pogo:false,pogoArm:false,anchorT:0,glideT:0,wallT:0,wallSide:0,lastJump:-9,tangoUsed:false,sparkUsed:false,calfCd:0,
- ctrl:{l:false,r:false,jh:false,jp:false,ap:false,ab:false}};}
+ ctrl:{l:false,r:false,jh:false,jp:false,ap:false,ab:false,pu:false}};}
 function buildTeam(){
  const humans=lobby.count;N=Math.max(2,humans);
  chickens=[];for(let i=0;i<N;i++)chickens.push(makeChicken(i,lobby.slots[i].char));
@@ -794,10 +823,10 @@ const occupied=(i,ex)=>players.some(p=>p!==ex&&p.sel===i);
 function cycle(p,dir){for(let k=1;k<=N;k++){const n=((p.sel+dir*k)%N+N)%N;if(!occupied(n,p)){p.sel=n;return;}}}
 function selectFor(p,i){if(i>=N||occupied(i,p))return;p.sel=i;}
 const anyOf=(arr,m)=>arr.some(c=>m[c]);
-function kbInput(k){return{l:anyOf(k.l,keys),r:anyOf(k.r,keys),jh:anyOf(k.jump,keys),jp:anyOf(k.jump,pressed),ap:anyOf(k.down,pressed),dh:anyOf(k.down,keys),ab:anyOf(k.ab,pressed),next:anyOf(k.next,pressed),prev:anyOf(k.prev,pressed)};}
+function kbInput(k){return{l:anyOf(k.l,keys),r:anyOf(k.r,keys),jh:anyOf(k.jump,keys),jp:anyOf(k.jump,pressed),ap:anyOf(k.down,pressed),pu:anyOf(k.push,pressed),dh:anyOf(k.down,keys),ab:anyOf(k.ab,pressed),next:anyOf(k.next,pressed),prev:anyOf(k.prev,pressed)};}
 function padInput(k){const gp=pads[k];if(!gp)return{};const pv=padPrev[k]||[],PM=RRConfig.settings.pad,M=PM.map,dz=PM.dead;
  const b=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed),e=i=>b(i)&&!pv[i],ax=gp.axes[0]||0,ay=gp.axes[1]||0;
- return{l:ax<-dz||b(14),r:ax>dz||b(15),jh:M.jump.some(b)||ay<-.6,jp:M.jump.some(e),ap:M.down.some(e),dh:ay>.5||b(13)||M.down.some(b),ab:M.ab.some(e),next:M.next.some(e),prev:M.prev.some(e),pause:M.pause.some(e),nest:M.nest.some(e)};}
+ return{l:ax<-dz||b(14),r:ax>dz||b(15),jh:M.jump.some(b)||ay<-.6,jp:M.jump.some(e),ap:M.down.some(e),pu:(M.push||[]).some(e),dh:ay>.5||b(13)||M.down.some(b),ab:M.ab.some(e),next:M.next.some(e),prev:M.prev.some(e),pause:M.pause.some(e),nest:M.nest.some(e)};}
 function mergeIn(list){const o={};for(const x of list)for(const k in x)o[k]=o[k]||x[k];return o;}
 /* el J1 de teclado también responde a los mandos que no tiene asignados ningún otro jugador: conectar y jugar */
 function freePads(){const used=new Set(players.map(p=>p.dev));return pads.map((g,i)=>i).filter(i=>!used.has('gp'+i));}
@@ -810,10 +839,10 @@ function devInput(dev,solo){
  return padInput(+dev.slice(2));}
 /* controles que llegan de los invitados online: contadores de pulsaciones para no perder ninguna */
 const netIns={};
-function netInput(id){const n=netIns[id];if(!n)return{};const o={l:n.l,r:n.r,jh:n.jh,dh:n.dh};for(const k of['jp','ap','ab','next','prev']){o[k]=n.c[k]>n.s[k];n.s[k]=n.c[k];}return o;}
+function netInput(id){const n=netIns[id];if(!n)return{};const o={l:n.l,r:n.r,jh:n.jh,dh:n.dh};for(const k of['jp','ap','ab','pu','next','prev']){o[k]=n.c[k]>n.s[k];n.s[k]=n.c[k];}return o;}
 function readInputs(){
  pads=(navigator.getGamepads?[...navigator.getGamepads()]:[]).filter(Boolean);
- for(const c of chickens){const k=c.ctrl;k.l=k.r=k.jh=k.jp=k.ap=k.dh=k.ab=false;}
+ for(const c of chickens){const k=c.ctrl;k.l=k.r=k.jh=k.jp=k.ap=k.dh=k.ab=k.pu=false;}
  const locals=players.filter(p=>!p.dev.startsWith('net:')),solo=locals.length===1;
  players.forEach((p,pi)=>{
   const remote=p.dev.startsWith('net:');let inp=devInput(p.dev,solo);
@@ -822,7 +851,7 @@ function readInputs(){
   if(!remote){if(inp.pause&&state==='play')openPause();else if(inp.nest&&!netMenu)backToNest();}
   if(inp.next)cycle(p,1);if(inp.prev)cycle(p,-1);
   if(!remote&&(p.dev==='kb1'||solo))for(let d=1;d<=N;d++)if(pressed['Digit'+d]||pressed['Numpad'+d])selectFor(p,d-1);
-  const k=chickens[p.sel].ctrl;k.l=k.l||!!inp.l;k.r=k.r||!!inp.r;k.jh=k.jh||!!inp.jh;k.jp=k.jp||!!inp.jp;k.ap=k.ap||!!inp.ap;k.dh=k.dh||!!inp.dh;k.ab=k.ab||!!inp.ab;
+  const k=chickens[p.sel].ctrl;k.l=k.l||!!inp.l;k.r=k.r||!!inp.r;k.jh=k.jh||!!inp.jh;k.jp=k.jp||!!inp.jp;k.ap=k.ap||!!inp.ap;k.pu=k.pu||!!inp.pu;k.dh=k.dh||!!inp.dh;k.ab=k.ab||!!inp.ab;
  });
  mouseAb=false;wheelDir=0;
  pads.forEach((gp,k)=>{padPrev[k]=gp.buttons.map(x=>x.pressed);});
@@ -910,6 +939,13 @@ function kill(c,how){if(dying||c.dead)return;if(c.caught){c.caught.carry=null;c.
  const sq=how==='squash';c.dead=true;deaths++;shake=sq?18:14;deathFx.push({x:c.x,y:c.y+R,t:0,def:c.def,kind:sq?1:0});dying={t:1.7};
  if(sq){puff(c.x,c.y+R,14,'#c9a97a');for(let k=0;k<8;k++)parts.push({x:c.x,y:c.y,vx:(Math.random()-.5)*260,vy:-80-Math.random()*200,r:3,life:0,max:1.1,col:c.def.wing,feather:1});}
  pop(c.x,c.y-50,sq?'¡Espichado!':'¡Pollo frito!','#ff6b4a');hurt(teamHas('cushion')?20:30,c.x,c.y-80);}
+/* empujón: el compañero pegado delante sale despedido (anclado no se mueve) */
+function shove(c){if(c.anchored||c.carriedBy||c.climb)return;c.puCd=.45;
+ const o=chickens.find(q=>q!==c&&!q.dead&&!q.caught&&!q.carriedBy&&Math.abs(q.y-c.y)<R*1.4&&(q.x-c.x)*c.face>0&&Math.abs(q.x-c.x)<2*R+24);
+ if(!o){pop(c.x,c.y-44,'¡Hup!','#fff');return;}
+ if(pin(o)){pop(o.x,o.y-46,'¡No se mueve!','#ffe08a');return;}
+ const f=Math.min(1.35,.8+.25*c.def.push);o.vx=c.face*560*f;o.vy=-260;o.grounded=false;o.climb=false;o.grab=null;o.safeT=Math.max(o.safeT||0,.6);o.dizzyT=.6;
+ c.vx-=c.face*80;puff(o.x-c.face*R,o.y,6,'#ffffff');pop(o.x,o.y-46,'¡Empujón!','#ffcf3f');}
 /* cargar y lanzar compañeros */
 function dropMate(h,vx,vy,txt){const m=h.carrying;if(!m)return;h.carrying=null;m.carriedBy=null;m.esc=0;m.x=h.x;m.y=h.y-2*R-2;m.vx=vx;m.vy=vy;m.grounded=false;if(txt)pop(m.x,m.y-40,txt,'#9cff8a');}
 function throwMate(h,want){const m=h.carrying;if(!m)return;
@@ -937,6 +973,7 @@ function step(dt){
   c.ropeCd-=dt;c.abCd-=dt;c.wallT-=dt;c.coyote=c.grounded?0.1:c.coyote-dt;c.jumpBuf-=dt;if(k.jp)c.jumpBuf=0.12;
   if(c.anchorT>0){c.anchorT-=dt;if(c.anchorT<=0&&c.anchored){c.anchored=false;pop(c.x,c.y-40,'suelta','#fff');}}
   if(k.ab)useAbility(c);
+  c.puCd=(c.puCd||0)-dt;if(k.pu&&c.puCd<=0)shove(c);
   const lad=L.ladders.find(l=>c.x>l.x-6&&c.x<l.x+l.w+6&&c.y>l.y-R&&c.y<l.y+l.h+R);
   if(!lad||c.anchored||c.grab||c.carrying||c.gassed>0||c.dash>0)c.climb=false;else if(k.jh&&!c.climb&&!c.grounded||k.jh&&c.grounded&&!k.l&&!k.r)c.climb=true;
   if(c.grab){const g=c.grab;if(c.gassed>0||Math.abs(c.y+R-(g.y+g.h))>30||Math.abs(Math.abs(c.x-g.x)-(g.w/2+R))>16)c.grab=null;}
@@ -1001,13 +1038,12 @@ function step(dt){
   let wa=pin(a)?0:1,wb=pin(b)?0:1,top=null,bot=null;
   if(ny<-.6){top=b;bot=a;}else if(ny>.6){top=a;bot=b;}
   if(top&&!pin(top)){if(top===b){wa=0;wb=1;}else{wa=1;wb=0;}}
+  // lado a lado en el suelo: el que camina contra el otro choca como con una pared (para empujar hay que usar la tecla)
+  if(!top&&a.wasG&&b.wasG&&wa&&wb){const ma=a.wantDir===Math.sign(dx),mb=b.wantDir===-Math.sign(dx);if(ma&&!mb){wa=1;wb=0;}else if(mb&&!ma){wa=0;wb=1;}}
   const tw=wa+wb;if(!tw)continue;
   a.x-=nx*ov*wa/tw;a.y-=ny*ov*wa/tw;b.x+=nx*ov*wb/tw;b.y+=ny*ov*wb/tw;
   const vr=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(vr<0){a.vx+=nx*vr*wa/tw;a.vy+=ny*vr*wa/tw;b.vx-=nx*vr*wb/tw;b.vy-=ny*vr*wb/tw;}
   if(top&&!top.caught&&(bot.wasG||pin(bot))){top.grounded=true;top.onChicken=true;top.vx+=(bot.vx-top.vx)*.08;} // sobre un ave en el aire no se puede saltar
-  // empujar a un compañero caminando contra él (lado a lado, los dos en el suelo)
-  if(!top)for(const[p,q,s]of[[a,b,1],[b,a,-1]]){const d=s*Math.sign(dx);
-   if(d&&p.wasG&&q.wasG&&!pin(q)&&p.wantDir===d&&q.wantDir!==-d){const v=d*SPEED*Math.min(1,.55+.2*p.def.push);if(q.vx*d<Math.abs(v))q.vx+=(v-q.vx)*Math.min(1,10*DT);p.matePush=true;}}
  }
  const SOL=solids(),leth=LETHAL*(cushion?1.12:1);
  for(const c of chickens){
@@ -1032,7 +1068,6 @@ function step(dt){
  }
  seatMates();
  boxes.forEach(g=>{g._push=chainPush(g);});
- for(const c of chickens)if(c.matePush){c.matePush=false;if(c.grounded&&!c.grab)c.pushing=true;}
 }
 function computeLoad(i){let load=0;const base=chickens[i];
  for(const dir of[-1,1]){let j=i+dir,prev=i;
@@ -1168,6 +1203,7 @@ function victimInReach(){const K=P.K;let best=null,bd=1e9,SS=null;
   const dx=Math.abs(c.x-P.x),top=P.y-P.h-K.up;
   if(dx<P.w/2+K.reach+R&&c.y+R>top&&c.y-R<P.y+6&&dx<bd){SS=SS||staticSolids();const fy=Math.min(P.y,c.y+R);if(wallBetween(P.x,c.x,fy,SS)||wallBetween(P.x,c.x,fy-50,SS))continue;bd=dx;best=c;}} // no atrapa a través de paredes
  return best;}
+function boxHitsH(x,fy,SS,h){const l=x-P.w/2,r=x+P.w/2,t=fy-h,b=fy-1;return SS.some(p=>!(r<=p.x||l>=p.x+p.w||b<=p.y||t>=p.y+p.h));}
 function boxHits(x,fy,SS){const l=x-P.w/2,r=x+P.w/2,t=fy-P.h,b=fy-1;return SS.some(p=>!(r<=p.x||l>=p.x+p.w||b<=p.y||t>=p.y+p.h));}
 function wallBetween(x1,x2,fy,SS){const a=Math.min(x1,x2),b=Math.max(x1,x2),yy=fy-30;return SS.some(p=>p.t!=='grate'&&p.x<b&&p.x+p.w>a&&p.y<yy&&p.y+p.h>yy);}
 function relocate(tg,dist,quiet){if(!P)return false;const SS=staticSolids().filter(p=>!(P.K.cat&&p.t==='grate')),fy=tg.y+R,D=dist||620,cat=P.K.cat;
@@ -1201,14 +1237,15 @@ function findLeap(tg){const K=P.K,SS=staticSolids().filter(p=>p.t!=='kunai'&&p.t
   now=Math.hypot(P.x-tg.x,(fy-tfy)*1.5),dirT=Math.sign(tg.x-P.x)||P.face,aim=tg.x-dirT*90;let best=null,bs=1e9;
  for(const p of LD){const top=p.y;if(top<fy-K.leap||top>fy+700)continue;const lo=p.x+P.w/2+4,hi=p.x+p.w-P.w/2-4;if(lo>hi)continue;
   // apunta a quedar ~90 px antes del ave (por su lado), dentro de la plataforma y de su alcance
-  const lx=clamp(clamp(aim,P.x-520,P.x+520),lo,hi);if(Math.abs(lx-P.x)<30&&Math.abs(top-fy)<20)continue;
-  if(boxHits(lx,top,SS))continue;const d=Math.hypot(lx-tg.x,(top-tfy)*1.5);if(d>now-40)continue;const s=d+Math.abs(lx-P.x)*.1;
+  const lx=clamp(clamp(aim,P.x-640,P.x+640),lo,hi);if(Math.abs(lx-P.x)<30&&Math.abs(top-fy)<20)continue;
+  // agachado cabe en huecos bajos (se comprueba con 100 px de alto como máximo)
+  if(boxHitsH(lx,top,SS,Math.min(P.h,100)))continue;const d=Math.hypot(lx-tg.x,(top-tfy)*1.5);if(d>now-40)continue;const s=d+Math.abs(lx-P.x)*.1;
   if(s<bs){bs=s;best={x:lx,y:top};}}
  return best;}
 function startLeap(){const to=P.leapTo;if(!to){P.state='chase';return;}const dx=to.x-P.x,dy=to.y-P.y,T=clamp(.45+Math.hypot(dx,dy)/1100,.5,1.1);
  P.lsx=P.x;P.lsy=P.y;P.lvx=dx/T;P.lvy=(dy-.5*G*T*T)/T;P.lT=T;P.state='leap';P.t=0;P.face=Math.sign(dx)||P.face;puff(P.x,P.y,8,'#c9a97a');}
 function flyLeap(){const t=Math.min(P.t,P.lT);P.x=P.lsx+P.lvx*t;P.y=P.lsy+P.lvy*t+.5*G*t*t;P.vx=P.lvx;P.vy=P.lvy+G*t;P.grounded=false;
- if(P.t>=P.lT){P.x=P.leapTo.x;P.y=P.leapTo.y;P.vx=P.vy=0;P.grounded=true;P.blocked=false;P.state='chase';P.cd=.5;P.leapCd=1.6;P.stuck=0;P.underT=0;P.lastX=P.x;P.leapTo=null;puff(P.x,P.y,10,'#c9a97a');shake=Math.max(shake,4);}}
+ if(P.t>=P.lT){P.x=P.leapTo.x;P.y=P.leapTo.y;P.vx=P.vy=0;P.grounded=true;P.blocked=false;P.state='chase';P.cd=.5;P.leapCd=1.1;P.stuck=0;P.underT=0;P.lastX=P.x;P.leapTo=null;puff(P.x,P.y,10,'#c9a97a');shake=Math.max(shake,4);}}
 /* El perseguidor sigue un rastro invisible (P.sp, en px de avance). Solo aparece en pantalla cuando el rastro
    queda a menos de APPEAR del ave más rezagada, y desaparece si la bandada le saca más de VANISH. */
 const TRAIL={granjero:150,esposa:165,trabajador:130,gato:185,perro:172},START_GAP=2600,APPEAR=720,VANISH=1500,PASO=70;
@@ -1258,12 +1295,12 @@ function updateChaser(dt){if(!P||state!=='play')return;const K=P.K;P.t+=dt;P.cd-
  if(tg.y+R>P.y+60&&Math.abs(dx)<160&&P.grounded){if(!P.dropDir)P.dropDir=P.face||1;dir=P.dropDir;}else if(P.grounded)P.dropDir=0;
  let edge=false;if(dir&&P.grounded&&!K.cat&&tg.y+R<P.y+40&&!floorAhead(dir)){dir=0;edge=true;} // objetivo arriba o a su altura: no se tira al vacío, busca saltar
  if(P.grounded){
-  if(K.cat){const up=P.y-(tg.y+R);if(up>50&&Math.abs(dx)<300)P.vy=-Math.min(K.hop,Math.sqrt(2*G*(up+50)));else if(P.blocked&&dir)P.vy=-K.hop*.8;}
+  if(K.cat){const up=P.y-(tg.y+R);if(P.underT>.9){}else if(up>50&&Math.abs(dx)<300)P.vy=-Math.min(K.hop,Math.sqrt(2*G*(up+50)));else if(P.blocked&&dir)P.vy=-K.hop*.8;} // con el salto largo listo, deja de brincar
   else if(P.blocked&&dir&&P.stuck<.5)P.vy=-K.hop;} // si sigue atascado, deja de brincar y prepara el salto largo
  physP(dt,dir*sp);
  if(edge||dir&&Math.abs(P.x-P.lastX)<dt*25)P.stuck+=dt;else P.stuck=Math.max(0,P.stuck-dt);P.lastX=P.x;
- P.leapCd-=dt;const above=tg.y+R<P.y-P.h-K.up+10&&Math.abs(dx)<320;P.underT=above&&P.grounded?P.underT+dt:Math.max(0,P.underT-dt);
- if(P.grounded&&P.leapCd<=0&&(P.stuck>.6||P.underT>1.4)){const to=findLeap(tg);
+ P.leapCd-=dt;const above=tg.y+R<P.y-P.h-K.up+10&&Math.abs(dx)<320;P.underT=above?P.underT+dt:Math.max(0,P.underT-dt); // cuenta aunque esté brincando
+ if(P.grounded&&P.leapCd<=0&&(P.stuck>.5||P.underT>.9)){const to=findLeap(tg);
   if(to){P.state='crouch';P.t=0;P.leapTo=to;P.vx=0;P.face=Math.sign(to.x-P.x)||P.face;pop(P.x,P.y-P.h-30,'¡HOP!','#ffb38a');}else P.leapCd=.8;}}
 /* ---------- proyectiles: granadas, kunais, herraduras y cucharones ---------- */
 function explode(x,y){shake=12;noise(260,'¡PUM!');stunFaunaNear(x,y,220,3,'¡Mareado!');for(let k=0;k<30;k++)parts.push({x,y,vx:(Math.random()-.5)*520,vy:(Math.random()-.7)*420,r:8+Math.random()*12,life:0,max:.8+Math.random()*.6,col:Math.random()<.5?'rgba(200,200,190,.8)':'rgba(255,200,90,.85)',gas:1});
@@ -1300,6 +1337,8 @@ const FAUNA={
  fara:{name:'Fara',w:40,h:64,hang:1,reach:96,hold:2.4,cool:5},
 };
 const faunaTop=f=>FAUNA[f.kind].hang?f.y:f.y-FAUNA[f.kind].h;
+// retratos de los animales (Barrito ya tiene su sprite ilustrado)
+const ANIMAL_SPR={};for(const n of['pisco','cabra','fara','margarita','lulu'])setTimeout(()=>cutPortrait('img/retratos/'+n+'.jpg',r=>{ANIMAL_SPR[n]=r;}),0);
 function stunFauna(f,dur,txt){f.state='stun';f.t=0;f.dur=dur;f.tg=-1;pop(f.x,faunaTop(f)-24,(txt||'¡Distraído!')+' ('+FAUNA[f.kind].name+')','#9cff8a');}
 function stunFaunaNear(x,y,r,dur,txt){let n=0;for(const f of fauna)if(f.state!=='stun'&&Math.hypot(f.x-x,faunaTop(f)+FAUNA[f.kind].h/2-y)<r){stunFauna(f,dur,txt);n++;}return n;}
 function updateFauna(dt){for(const f of fauna){const F=FAUNA[f.kind];f.t+=dt;
@@ -1379,7 +1418,8 @@ function drawChicken(c){
  else if(st==='carried'){ctx.translate(0,-Hs/2);ctx.rotate(-.35+Math.sin(t*16)*.3);ctx.translate(0,Hs/2);}
  else if(st==='gassed'){ctx.translate(0,-Hs/2);ctx.rotate((fr===d.frames.gas?-.15:-.45)+Math.sin(t*30)*.08);ctx.translate(0,Hs/2);}
  else if(st==='hang'){if(own){const rx=(fr.rx-fr.cx)*Ws;ctx.translate(rx,-Hs);ctx.rotate(Math.sin(t*2.5)*.08);ctx.translate(-rx,Hs);}else{ctx.translate(-10,-Hs*.45);ctx.rotate(.22+Math.sin(t*2.5)*.14);ctx.translate(10,Hs*.45);}}
- ctx.drawImage(fr.img,-fr.cx*Ws,-Hs,Ws,Hs);
+ if(d.rig&&fr===d.frames.idle){const q=legPose(c,st,t);drawRig(d.rig,Hs,fr.cx,.22,q[0],q[1],q[2],q[3]);}
+ else ctx.drawImage(fr.img,-fr.cx*Ws,-Hs,Ws,Hs);
  if(st==='gassed'&&fr!==d.frames.gas){ctx.globalAlpha=.5;ell(8,-Hs*.6,16,12,0,'rgba(150,200,60,.8)',0);ell(-6,-Hs*.3,12,9,0,'rgba(210,200,70,.7)',0);ctx.globalAlpha=1;ctx.strokeStyle='#6d9a2a';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<3;i++){const yy=-Hs*.9+i*7;ctx.moveTo(10,yy);ctx.quadraticCurveTo(16,yy-4,22,yy);}ctx.stroke();}
  if((st==='anchor'&&(c.strain>0||c.pullHeld))||st==='push'||st==='hang'||st==='caught'){const sy=-Hs*.8+((t*30)%10);poly([[-6,sy-5],[-3.5,sy+1],[-8.5,sy+1]],'#6cc6ff',2);}
  ctx.restore();
@@ -1391,8 +1431,7 @@ function heart(x,y,s){ctx.beginPath();ctx.moveTo(x,y+4*s);ctx.bezierCurveTo(x-7*
 function drawEmote(c,t){if(c.dead)return;const top=c.y+R-c.def.frames.idle.h-4,x=c.x;
  if(c.caught){for(let i=0;i<2;i++){const k=(t*1.8+i*.5)%1;drop(x+(i?14:-14)+(i?1:-1)*k*10,top+18+k*16,1.1,'#7fd0ff');}return;}
  if(c.dizzyT>0||c.st==='gassed'){ctx.globalAlpha=Math.min(1,(c.dizzyT||1)*2);for(let i=0;i<3;i++){const a=t*6+i*2.1;poly(STAR.map(([sx,sy])=>[sx+x+Math.cos(a)*20,sy+top+2+Math.sin(a)*5]),'#ffe14a',1.5);}ctx.globalAlpha=1;}
- else if(panicOf(c)){for(let i=0;i<2;i++){const k=(t*2.2+i*.5)%1,s=i?1:-1;ctx.globalAlpha=1-k;drop(x+s*(16+k*12),top+12-k*10+k*k*14,1.15,'#9fe0ff');}ctx.globalAlpha=1;
-  if(Math.sin(t*9)>-.3)hudText('¡!',x+c.face*26,top+16,19,'#ff5a3c','center');}
+ else if(panicOf(c)){for(let i=0;i<2;i++){const k=(t*2.2+i*.5)%1,s=i?1:-1;ctx.globalAlpha=1-k;drop(x+s*(16+k*12),top+12-k*10+k*k*14,1.15,'#9fe0ff');}ctx.globalAlpha=1;}
  if(c.happyT>0){ctx.globalAlpha=Math.min(1,c.happyT*1.5);for(let i=0;i<2;i++){const k=((1.6-c.happyT)*.9+i*.35)%1;heart(x+(i?16:-14)+Math.sin(t*5+i)*3,top+6-k*26,1.35);}ctx.globalAlpha=1;}
  if((c.st==='push'||c.st==='pull'||c.carrying)&&Math.sin(t*7)>0){ctx.globalAlpha=.75;const k=(t*1.5)%1;ell(x-c.face*(12+k*8),top+6-k*12,4+k*4,3+k*3,0,'#ffffff',1);ctx.globalAlpha=1;}}
 function drawDeath(f){
@@ -1700,15 +1739,17 @@ function drawChaser(t){if(!P||!P.phys)return;const p=P,K=p.K;
  if(p.state==='stun')for(let i=0;i<3;i++){const a=t*4+i*2.1;poly(STAR.map(([x,y])=>[x+p.x+Math.cos(a)*26,y+top+8+Math.sin(a)*7]),'#fff3a0',1.5);}
  if(p.state!=='carry')hudText(K.name,p.x,top-(p.state==='windup'?40:14),13,'#ffd0c4','center');}
 // perseguidor con su retrato ilustrado: rebote al caminar, inclinación al agarrar, tambaleo aturdido
-function drawChaserSpr(p,t){const K=p.K,s=K.spr,H=K.cat?58:K.dog?80:p.h*1.08,w=s.w*H/s.h,moving=Math.abs(p.vx)>20&&p.grounded;
- ctx.scale(p.face*(K.flip||1),1);let rot=0,sx=1,sy=1,bob=0;
- if(moving){const ph=p.walk*3.2;bob=Math.abs(Math.sin(ph))*(K.cat||K.dog?3:5);rot=Math.sin(ph)*.05;}
+function drawChaserSpr(p,t){const K=p.K,s=K.spr,H=K.cat?58:K.dog?80:p.h*1.08,moving=Math.abs(p.vx)>20&&p.grounded;
+ ctx.scale(p.face*(K.flip||1),1);let rot=0,sx=1,sy=1,bob=0,a=0,b=0,la=0,lb=0;
+ if(moving){const ph=p.walk*1.1,sn=Math.sin(ph);bob=Math.abs(sn)*(K.cat||K.dog?3:5);rot=sn*.04;a=sn*.45;b=-a;la=Math.max(0,sn)*4;lb=Math.max(0,-sn)*4;}
+ if(p.state==='leap'){a=-.45;b=.45;la=lb=6;}else if(p.state==='crouch'){a=.25;b=-.25;}else if(p.state==='stun'){a=Math.sin(t*10)*.2;b=-a;}
  if(p.state==='windup'){rot=.16;sx=1.05;sy=.95;}else if(p.state==='carry')rot=-.08;else if(p.state==='stun')rot=Math.sin(t*18)*.12;
  else if(!p.grounded&&p.state!=='leap')rot=-.06;
- ctx.translate(0,-bob);ctx.rotate(rot);ctx.scale(sx,sy);ctx.drawImage(s.img,-w/2,-H,w,H);}
+ ctx.translate(0,-bob);ctx.rotate(rot);ctx.scale(sx,sy);drawRig(s,H,.5,K.cat||K.dog?.3:.34,a,b,la,lb);}
 /* ---------- dibujo: fauna y objetos ---------- */
 function drawCow(p,t){const sq=cowSq>0?Math.sin(cowSq/.35*Math.PI)*.1:0,x=p.x,y=p.y,w=p.w,h=p.h;
  ctx.save();ctx.translate(x+w/2,y+h);ctx.scale(1+sq,1-sq);ctx.translate(-(x+w/2),-(y+h));
+ const MS=ANIMAL_SPR.margarita;if(MS){const H=h*1.45,W=MS.w*H/MS.h;ell(x+w/2,y+h-1,w*.55,7,0,'rgba(20,12,6,.35)',0);ctx.drawImage(MS.img,x+w/2-W/2,y+h-H,W,H);ctx.restore();hudText('Margarita',x+w/2,y+h-H-10,13,'#ffe08a','center');return;}
  ell(x+w/2,y+h-1,w*.55,7,0,'rgba(20,12,6,.35)',0);
  ctx.beginPath();ctx.moveTo(x+8,y+30);ctx.quadraticCurveTo(x-14,y+44,x-8,y+72);ctx.strokeStyle=OUT;ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#f4f1ea';ctx.lineWidth=2.5;ctx.stroke();ell(x-8,y+74,4,6,0,'#3a2a1e',2);
  for(const lx of[x+24,x+50,x+w-52,x+w-26]){rr(lx-8,y+h*.5,16,h*.5,5);ctx.fillStyle='#f4f1ea';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=OUT;ctx.stroke();rr(lx-8,y+h-9,16,9,3);ctx.fillStyle='#3a2a1e';ctx.fill();ctx.stroke();}
@@ -1720,6 +1761,8 @@ function drawCow(p,t){const sq=cowSq>0?Math.sin(cowSq/.35*Math.PI)*.1:0,x=p.x,y=
  ell(hx+4,hy-6,2.2,2.8,0,OUT,0);ell(x+w-8,y+46,7,8,0,'#f2c230',2.5);
  ctx.restore();hudText('Margarita',x+w/2,y-14,13,'#ffe08a','center');}
 function drawCalf(t){const x=calf.x,dir=calf.dir,ph=t*22;ctx.save();ctx.translate(x,0);ctx.scale(dir<0?-1:1,1);
+ const LS=ANIMAL_SPR.lulu;if(LS){ell(0,-1,48,6,0,'rgba(20,12,6,.35)',0);const sn=Math.sin(ph);ctx.translate(0,-Math.abs(sn)*4);ctx.rotate(.06);drawRig(LS,86,.5,.3,sn*.6,-sn*.6,Math.max(0,sn)*5,Math.max(0,-sn)*5);
+  ctx.restore();hudText('Lulú',x,-104,14,'#ffe08a','center');if(Math.random()<.4)puff(x-dir*30,-4,1,'#9a7a4a');return;}
  ell(0,-1,48,6,0,'rgba(20,12,6,.35)',0);
  for(const[lx,o]of[[-26,0],[-14,1.6],[18,.8],[30,2.4]])strokeLine([[lx,-34],[lx+Math.sin(ph+o)*10,-2]],'#f0e6d8',5);
  ell(0,-46,40,20,0,'#f0e6d8',3);ell(-14,-50,12,9,0,'#9a5a2e',0);ell(12,-40,9,7,0,'#9a5a2e',0);ell(0,-46,40,20,0,null,3);
@@ -1729,6 +1772,8 @@ function drawCalf(t){const x=calf.x,dir=calf.dir,ph=t*22;ctx.save();ctx.translat
 function drawFauna(f,t){const F=FAUNA[f.kind];ctx.save();
  if(F.hang){const c=f.state==='grab'?chickens[f.tg]:null,sw=Math.sin(t*2.2)*.12+(c?clamp((c.x-f.x)/200,-.5,.5):0);
   ctx.translate(f.x,f.y);strokeLine([[-14,0],[14,0]],'#5a3a1e',5);ctx.rotate(sw);
+  const FS=ANIMAL_SPR.fara;if(FS){const H=84,W=FS.w*H/FS.h,k=f.state==='grab'?Math.sin(t*18)*.06:0;ctx.save();ctx.scale(1,-1);ctx.rotate(k);ctx.drawImage(FS.img,-W/2,-H-4,W,H);ctx.restore();
+   ctx.restore();if(c)strokeLine([[f.x,f.y+80],[c.x,c.y]],'rgba(240,184,192,.9)',3);hudText(F.name,f.x,f.y-14,12,'#ffe08a','center');if(f.state==='stun')hudText('¡zZz!',f.x,f.y+100,14,'#bfe3ff','center');return;}
   ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-10,8,10,16,0,26);ctx.strokeStyle=OUT;ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle='#f0b8c0';ctx.lineWidth=3.5;ctx.stroke();
   ell(0,44,16,20,0,'#9a9aa2',3);ell(0,50,10,12,0,'#d8d8dc',0);ell(0,70,12,11,0,'#e8e8ec',3);
   poly([[-9,74],[-15,84],[-4,78]],'#2a2a2a',2);poly([[9,74],[15,84],[4,78]],'#2a2a2a',2);ell(0,82,4,3.5,0,'#ff8fa3',1.5);ell(-4,70,2,2.6,0,OUT,0);ell(4,70,2,2.6,0,OUT,0);
@@ -1736,6 +1781,11 @@ function drawFauna(f,t){const F=FAUNA[f.kind];ctx.save();
   ctx.restore();if(c)strokeLine([[f.x,f.y+80],[c.x,c.y]],'rgba(240,184,192,.9)',3);
   hudText(F.name,f.x,f.y-14,12,'#ffe08a','center');if(f.state==='stun')hudText('¡zZz!',f.x,f.y+100,14,'#bfe3ff','center');return;}
  const warn=f.state==='warn',ch=f.state==='charge',bob=f.state==='walk'?Math.abs(Math.sin(f.t*7))*2:0;ctx.translate(f.x,f.y);ctx.scale(f.face,1);
+ const SPR=ANIMAL_SPR[f.kind];
+ if(SPR){if(warn)ctx.translate(Math.sin(t*50)*1.5,0);ell(0,-1,F.w*.55,5,0,'rgba(20,12,6,.35)',0);const sp=ch?22:f.state==='walk'?9:0,sn=Math.sin(f.t*sp);
+  ctx.translate(0,-bob);if(ch)ctx.rotate(.1);drawRig(SPR,F.h*1.35,.5,f.kind==='cabra'?.3:.22,sn*(ch?.55:.35),-sn*(ch?.55:.35),Math.max(0,sn)*3,Math.max(0,-sn)*3);ctx.restore();
+  if(warn)hudText('¡!',f.x,f.y-F.h*1.35-14-Math.sin(t*24)*3,22,'#ff5a3c','center');else hudText(F.name,f.x,f.y-F.h*1.35-8,12,'#ffe08a','center');
+  if(f.state==='stun')hudText('¡zZz!',f.x,f.y-F.h*1.35-26,14,'#bfe3ff','center');return;}
  if(warn)ctx.translate(Math.sin(t*50)*1.5,0);ell(0,-1,F.w*.5,5,0,'rgba(20,12,6,.35)',0);
  if(f.kind==='pisco'){const fan=warn||ch?1:.75;for(let i=-3;i<=3;i++){ctx.save();ctx.translate(-12,-34);ctx.rotate(i*.26*fan-.35);ell(0,-26,7,22,0,i%2?'#6a4220':'#8a5a2a',2);ell(0,-42,4,6,0,'#e0d0b0',0);ctx.restore();}
   for(const x of[-6,8])strokeLine([[x,-16],[x+(ch?Math.sin(t*30)*5:0),0]],'#d9a03a',3.5);
@@ -1907,10 +1957,11 @@ function draw(t){
 let last=performance.now(),acc=0,clock=0,loadT=0,loadDur=2.6,loadCb=null,netSnapT=0,netInT=0,meIdx=0,bindCap=null,capPrev=[];
 const netRole=()=>RRNet.role;
 function frame(now){const dt=clamp((now-last)/1000,0,.05);last=now;clock+=dt; // nunca negativo: si no, el tiempo de las partículas retrocede
+ if(netRole())netSweep(dt);
  if(titleCard&&state==='play'){titleCard.t+=dt;if(titleCard.t>titleCard.dur)titleCard=null;}
  if(state==='play'){
   if(netRole()==='client')clientFrame(dt);
-  else{readInputs();acc+=dt;let n=0;while(acc>=DT&&n<14){step(DT);for(const c of chickens){c.ctrl.jp=false;c.ctrl.ap=false;c.ctrl.ab=false;}acc-=DT;n++;}if(n===14)acc=0;post(dt);
+  else{readInputs();acc+=dt;let n=0;while(acc>=DT&&n<14){step(DT);for(const c of chickens){c.ctrl.jp=false;c.ctrl.ap=false;c.ctrl.ab=false;c.ctrl.pu=false;}acc-=DT;n++;}if(n===14)acc=0;post(dt);
    if(netRole()==='host'&&state==='play'){netSnapT-=dt;if(netSnapT<=0){netSnapT=1/30;RRNet.broadcast(snapshot());}}}}
  else if(state==='win'&&advT>0){if(banner){banner.t+=dt;if(banner.t>banner.dur)banner=null;}
   if(netRole()!=='client'){advT-=dt;if(advT<=0&&chickens.length)advanceLevel();}}
@@ -2086,7 +2137,7 @@ $('btnPlay').addEventListener('click',()=>{practice=$('optPractice').checked;loa
 $('lobbyBack').addEventListener('click',goBack);
 
 /* ---------- carga y arranque de nivel ---------- */
-const TIPS=['Camina hacia un compañero y pulsa agarrar para cargarlo; vuelve a pulsar agarrar (con dirección) para lanzarlo.','Caja reforzada: golpéenla dos a la vez. Un compañero lanzado cuenta doble.','Cluck y Clara vieron el cartel del «Gran Festival del Sancocho»: hay que salir de la granja antes del amanecer.','Don Ramiro acelera si su linterna los alumbra. Nugget y Yema anclados se esconden en su cascarón.','Firulais lo oye todo: caídas fuertes, tablas rotas y explosiones lo acercan.','Toby atrapa con su red: solo no te sueltas, ¡jalen todos la cuerda!','Zarpas salta hacia el ave que va más arriba.','Pisco y la Cabra avisan antes de embestir: salta por encima o ánclate.','Fara jala la cuerda desde las vigas: el contra-tirón del equipo la suelta.','Si uno cae, todos tiran: un ave anclada (abajo) aguanta a los que cuelgan.','Saltar todos a la vez llega más alto que saltar solo.','Cuando suenen los latidos, el perseguidor está encima: ¡huyan o distráiganlo!','El medidor de pasos dice si le ganan distancia o se les acerca.','Los nidos curan 25 % de sangre y recargan granadas, kunais y abrazos.','Si te atrapan, machaca saltar: tus vecinos pueden jalar la cuerda para soltarte.','El maíz cura 8 % de sangre compartida.'];
+const TIPS=['Camina hacia un compañero y pulsa agarrar para cargarlo; vuelve a pulsar agarrar (con dirección) para lanzarlo.','Empujar a un compañero: X (teclado izq.), Ctrl der. (teclado der.) o los gatillos del mando.','Caja reforzada: golpéenla dos a la vez. Un compañero lanzado cuenta doble.','Cluck y Clara vieron el cartel del «Gran Festival del Sancocho»: hay que salir de la granja antes del amanecer.','Don Ramiro acelera si su linterna los alumbra. Nugget y Yema anclados se esconden en su cascarón.','Firulais lo oye todo: caídas fuertes, tablas rotas y explosiones lo acercan.','Toby atrapa con su red: solo no te sueltas, ¡jalen todos la cuerda!','Zarpas salta hacia el ave que va más arriba.','Pisco y la Cabra avisan antes de embestir: salta por encima o ánclate.','Fara jala la cuerda desde las vigas: el contra-tirón del equipo la suelta.','Si uno cae, todos tiran: un ave anclada (abajo) aguanta a los que cuelgan.','Saltar todos a la vez llega más alto que saltar solo.','Cuando suenen los latidos, el perseguidor está encima: ¡huyan o distráiganlo!','El medidor de pasos dice si le ganan distancia o se les acerca.','Los nidos curan 25 % de sangre y recargan granadas, kunais y abrazos.','Si te atrapan, machaca saltar: tus vecinos pueden jalar la cuerda para soltarte.','El maíz cura 8 % de sangre compartida.'];
 /* zona de la barra pintada en cada ilustración (px sobre 1376×768) */
 const LOADART={1:[1024,688,1330,716],2:[986,694,1324,721],3:[1112,690,1322,718],4:[1040,702,1324,729]};
 function loadLevel(after,dur){const LV=LEVELS[levelIdx],n=LOADART[LV.esc]?LV.esc:1,src=SCEN_IMG(n),r=LOADART[n],bx=$('loadBarBox');netMenu=false;
@@ -2133,6 +2184,12 @@ for(const id of['btnMenu1','btnMenu2','btnMenu3'])$(id).addEventListener('click'
 const room={players:[],level:0,chaser:'nivel',practice:false,started:false,hostAlias:''};
 const myAlias=()=>{const p=RRConfig.active();return p?p.alias:'Invitado';};
 const myFav=()=>{const p=RRConfig.active();return p?p.fav:2;};
+// ficha por navegador: si el mismo navegador entra otra vez a la sala, reemplaza su entrada en vez de sumar otra
+const netTok=(()=>{let t=null;try{t=localStorage.getItem('rrr.netTok');if(!t||!/^[a-z0-9]{8,24}$/.test(t)){t=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,16);localStorage.setItem('rrr.netTok',t);}}catch(e){t=t||Math.random().toString(36).slice(2,14);}return t;})();
+const seenAt={};let sweepT=0,pingT=0;
+function netSweep(dt){if(netRole()==='host'){sweepT-=dt;if(sweepT>0)return;sweepT=1;const now=performance.now();
+  for(const p of room.players.slice())if(p.id!=='host'&&now-(seenAt[p.id]||now)>8000){RRNet.kick(p.id);removePlayer(p.id);}} // sin señales 8 s: fuera
+ else if(netRole()==='client'){pingT-=dt;if(pingT<=0){pingT=2;RRNet.toHost({t:'ping'});}}}
 const intIn=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b?v:null;
 const cleanNetAlias=s=>{const a=RRConfig.cleanAlias(s).replace(/[^\p{L}\p{N} _.\-]/gu,'').slice(0,16);return a.length>=3?a:'Ave';};
 function renderOnline(){$('onlineWho').textContent='Jugarás como '+myAlias()+'. Hasta '+RRNet.MAX_PLAYERS+' jugadores por sala, un jugador por equipo.';$('onlineNote').textContent='';}
@@ -2142,7 +2199,7 @@ $('onCreate').addEventListener('click',async()=>{$('onlineNote').textContent='Cr
   show('room');renderRoom();$('roomNote').textContent='Sala '+code+' creada. Pásales el código a tus amigos.';}
  catch(err){$('onlineNote').textContent=err.message||String(err);}});
 $('onJoin').addEventListener('click',async()=>{const code=RRNet.normCode($('codeIn').value);$('onlineNote').textContent='Buscando la sala '+code+'…';
- try{await RRNet.join(code);room.players=[];room.started=false;RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),char:myFav()});$('onlineNote').textContent='Conectado. Entrando a la sala…';}
+ try{await RRNet.join(code);room.players=[];room.started=false;RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),char:myFav(),tok:netTok});$('onlineNote').textContent='Conectado. Entrando a la sala…';}
  catch(err){$('onlineNote').textContent=err.message||String(err);}});
 $('codeIn').addEventListener('input',e=>{e.target.value=RRNet.normCode(e.target.value);});
 function leaveRoom(msg){RRNet.leave();room.players=[];room.started=false;netMenu=false;for(const k in netIns)delete netIns[k];for(const k in clientIn.c)clientIn.c[k]=0;chickens=[];P=null;meIdx=0;renderOnline();show('online');if(msg)$('onlineNote').textContent=msg;}
@@ -2153,16 +2210,21 @@ function broadcastLobby(){if(netRole()!=='host')return;RRNet.broadcast(lobbyMsg(
 function freeChar(want){const used=new Set(room.players.map(p=>p.char));if(!used.has(want))return want;for(let k=0;k<DEFS.length;k++)if(!used.has(k))return k;return want;}
 function uniqueAlias(a){let n=a,k=2;while(room.players.some(p=>p.alias.toLowerCase()===n.toLowerCase()))n=a.slice(0,13)+' '+(k++);return n;}
 function hostMsg(id,d){
- if(d.t==='hello'){if(room.started&&state==='play'){RRNet.send(id,{t:'full',why:'La partida ya empezó. Espera a que termine el nivel.'});return;}
+ seenAt[id]=performance.now();if(d.t==='ping')return;
+ if(d.t==='hello'){const tok=typeof d.tok==='string'&&/^[a-z0-9]{8,24}$/.test(d.tok)?d.tok:null;
+  if(tok&&tok===netTok){RRNet.send(id,{t:'full',why:'Ya estás en esta sala como anfitrión (otra pestaña).'});return;}
+  // el mismo navegador reconectando: se quita la entrada vieja antes de aceptar la nueva
+  if(tok)for(const q of room.players.filter(q=>q.tok===tok&&q.id!==id)){RRNet.kick(q.id);removePlayer(q.id);}
+  if(room.started&&state==='play'){RRNet.send(id,{t:'full',why:'La partida ya empezó. Espera a que termine el nivel.'});return;}
   if(room.players.some(p=>p.id===id))return;if(room.players.length>=RRNet.MAX_PLAYERS){RRNet.send(id,{t:'full'});return;}
-  const ch=freeChar(intIn(d.char,0,DEFS.length-1)??2);room.players.push({id,alias:uniqueAlias(cleanNetAlias(d.alias)),char:ch,ready:false});
+  const ch=freeChar(intIn(d.char,0,DEFS.length-1)??2);room.players.push({id,alias:uniqueAlias(cleanNetAlias(d.alias)),char:ch,ready:false,tok});
   RRNet.send(id,{t:'welcome',id,hostAlias:room.hostAlias});broadcastLobby();return;}
  const p=room.players.find(q=>q.id===id);if(!p)return;
  if(d.t==='pick'){const ch=intIn(d.char,0,DEFS.length-1);if(ch!==null&&!room.players.some(q=>q!==p&&q.char===ch)){p.char=ch;p.ready=false;}broadcastLobby();}
  else if(d.t==='ready'){p.ready=!!d.v;broadcastLobby();}
  else if(d.t==='in'){let n=netIns[id];
   // primer mensaje de este cliente: sus contadores pueden venir de una sala anterior, se toman como punto de partida
-  if(!n){n=netIns[id]={c:{jp:0,ap:0,ab:0,next:0,prev:0},s:{jp:0,ap:0,ab:0,next:0,prev:0}};
+  if(!n){n=netIns[id]={c:{jp:0,ap:0,ab:0,pu:0,next:0,prev:0},s:{jp:0,ap:0,ab:0,pu:0,next:0,prev:0}};
    if(d.c&&typeof d.c==='object')for(const k in n.c){const v=d.c[k];if(Number.isInteger(v)&&v>=0)n.c[k]=n.s[k]=v;}}n.l=!!d.l;n.r=!!d.r;n.jh=!!d.jh;n.dh=!!d.dh;
   if(d.c&&typeof d.c==='object')for(const k in n.c){const v=d.c[k];if(Number.isInteger(v)&&v>=n.c[k]&&v-n.c[k]<60)n.c[k]=v;}
   const sel=intIn(d.sel,0,5);if(sel!==null&&state==='play'){const pl=players.find(q=>q.dev==='net:'+id);if(pl)selectFor(pl,sel);}}
@@ -2257,11 +2319,11 @@ function applySnap(d){try{
  pops.length=0;for(const a of d.po)pops.push({x:a[0],y:a[1],text:a[2],color:a[3],t:a[4]});
  cowSq=d.cs;revealed=!!d.rv;hurtFx=d.hf;deathFx.length=0;for(const a of d.df)deathFx.push({x:a[0],y:a[1],t:a[2],def:DEFS[a[3]]||DEFS[0],kind:a[4]||0});
 }catch(err){console.warn('[red] instantánea inválida',err);}}
-const clientIn={l:false,r:false,jh:false,dh:false,c:{jp:0,ap:0,ab:0,next:0,prev:0},sel:-1,sent:''};
+const clientIn={l:false,r:false,jh:false,dh:false,c:{jp:0,ap:0,ab:0,pu:0,next:0,prev:0},sel:-1,sent:''};
 function clientFrame(dt){pads=(navigator.getGamepads?[...navigator.getGamepads()]:[]).filter(Boolean);
  let inp=netMenu?{}:devInput('local',true);if(mouseAb&&RRConfig.settings.mouse.rightAbility&&!netMenu)inp.ab=true;if(wheelDir&&!netMenu)(wheelDir>0?inp.next=true:inp.prev=true);mouseAb=false;wheelDir=0;
  if(inp.pause&&!netMenu)openPause();
- let ch=false;for(const k of['jp','ap','ab','next','prev'])if(inp[k]){clientIn.c[k]++;ch=true;}
+ let ch=false;for(const k of['jp','ap','ab','pu','next','prev'])if(inp[k]){clientIn.c[k]++;ch=true;}
  for(const k of['l','r','jh','dh']){const v=!!inp[k];if(v!==clientIn[k]){clientIn[k]=v;ch=true;}}
  netInT-=dt;if(ch||netInT<=0||clientIn.sel>=0){RRNet.toHost({t:'in',l:clientIn.l,r:clientIn.r,jh:clientIn.jh,dh:clientIn.dh,c:clientIn.c,sel:clientIn.sel>=0?clientIn.sel:undefined});clientIn.sel=-1;netInT=.1;}
  pads.forEach((gp,k)=>{padPrev[k]=gp.buttons.map(x=>x.pressed);});for(const k in pressed)delete pressed[k];
@@ -2363,9 +2425,12 @@ requestAnimationFrame(frame);
 // gancho de pruebas automáticas: solo con #debug en la URL
 if(location.hash==='#debug')window.RRR={
  start(lv,count,chars,chaser){levelIdx=lv;lobby.count=count;(chars||[]).forEach((c,i)=>lobby.slots[i].char=c);lobby.chaser=chaser||'nivel';practice=false;realStart();},
- run(sec,inp){for(let t=0;t<sec&&state==='play';t+=1/60){if(inp)inp(chickens,t);for(let k=0;k<4;k++){step(DT);for(const c of chickens){c.ctrl.jp=c.ctrl.ap=c.ctrl.ab=false;}}post(1/60);}return this.info();},
+ run(sec,inp){for(let t=0;t<sec&&state==='play';t+=1/60){if(inp)inp(chickens,t);for(let k=0;k<4;k++){step(DT);for(const c of chickens){c.ctrl.pu=false;c.ctrl.jp=c.ctrl.ap=c.ctrl.ab=false;}}post(1/60);}return this.info();},
  info(){return{state,blood:+blood.toFixed(1),cp:cpIndex,P:P&&{key:P.key,state:P.state,phys:P.phys,dist:Math.round(P.dist),x:Math.round(P.x),y:Math.round(P.y)},ch:chickens.map(c=>({n:c.def.name,x:Math.round(c.x),y:Math.round(c.y),st:c.st,caught:!!c.caught,dead:c.dead})),gates:gates.map(g=>g.open),fragile:fragile.map(f=>f.broken)};},
  get chickens(){return chickens;},get fauna(){return fauna;},pops:()=>pops,get boxes(){return boxes;},get pegs(){return pegs;},get P(){return P;},get gates(){return gates;},get fragile(){return fragile;},get L(){return L;},
+ rigPreview(cv,list){const sv=ctx;ctx=cv.getContext('2d');try{for(const it of list){ctx.save();ctx.translate(it.x,it.y);ctx.scale(it.s||1,it.s||1);
+   if(it.chaser){const K=CHASERS[it.chaser],p={K,h:K.h,face:1,vx:it.moving?200:0,grounded:true,walk:it.walk||0,state:it.state||'chase'};drawChaserSpr(p,it.t||0);}
+   else{const d=DEFS[it.def],q=legPose({vy:it.vy||0},it.st,it.t||0);drawRig(d.rig,d.frames.idle.h,.5,.22,q[0],q[1],q[2],q[3]);}ctx.restore();}}finally{ctx=sv;}},
  cuts:()=>({aves:DEFS.filter(d=>d.cut).map(d=>({name:d.name,img:d.frames.idle.img})),perseguidores:Object.values(CHASERS).filter(K=>K.spr).map(K=>({name:K.name,img:K.spr.img}))}),
  use:c=>useAbility(c),capture:c=>capture(c),pause(){state='pause';},show,snapshot,applySnap,LEVELS};
 }

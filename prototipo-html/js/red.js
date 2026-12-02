@@ -8,7 +8,7 @@ const PEERJS_URL='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const PREFIX='rrr-proto-v1-';
 const VERSION=1,MAX_PLAYERS=6,MAX_MSG=90; // mensajes por segundo por invitado
 const CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const FROM_CLIENT=new Set(['hello','pick','ready','in','bye']);
+const FROM_CLIENT=new Set(['hello','pick','ready','in','bye','ping']);
 const FROM_HOST=new Set(['welcome','lobby','start','snap','end','full','bye','badver','rumble']);
 let libP=null;
 function lib(){if(window.Peer)return Promise.resolve();

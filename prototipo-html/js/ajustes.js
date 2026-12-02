@@ -7,17 +7,17 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(LS+k));return v==
 const save=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}};
 
 /* ---------- controles ---------- */
-const KEY_ACTIONS=[['l','Izquierda'],['r','Derecha'],['jump','Saltar / aletear'],['down','Anclar / bajar'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente']];
+const KEY_ACTIONS=[['l','Izquierda'],['r','Derecha'],['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente']];
 const SYS_ACTIONS=[['pause','Pausa'],['nest','Volver al nido']];
-const PAD_ACTIONS=[['jump','Saltar / aletear'],['down','Anclar / bajar'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente'],['nest','Volver al nido'],['pause','Pausa']];
+const PAD_ACTIONS=[['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente'],['nest','Volver al nido'],['pause','Pausa']];
 const DEF={
  video:{res:'auto',aspect:'libre',full:false,shake:true},
  audio:{master:.8,music:.7,sfx:.8,heart:.9},
- keys:{kb1:{l:['KeyA'],r:['KeyD'],jump:['KeyW','Space'],down:['KeyS'],ab:['KeyF','ShiftLeft'],prev:['KeyQ'],next:['KeyE','Tab']},
-  kb2:{l:['ArrowLeft'],r:['ArrowRight'],jump:['ArrowUp'],down:['ArrowDown'],ab:['ShiftRight','Enter'],prev:['KeyK'],next:['KeyL']},
+ keys:{kb1:{l:['KeyA'],r:['KeyD'],jump:['KeyW','Space'],down:['KeyS'],push:['KeyX'],ab:['KeyF','ShiftLeft'],prev:['KeyQ'],next:['KeyE','Tab']},
+  kb2:{l:['ArrowLeft'],r:['ArrowRight'],jump:['ArrowUp'],down:['ArrowDown'],push:['ControlRight','Numpad0'],ab:['ShiftRight','Enter'],prev:['KeyK'],next:['KeyL']},
   sys:{pause:['Escape','KeyH'],nest:['KeyR']}},
  mouse:{clickSelect:true,wheelSwitch:true,rightAbility:true},
- pad:{map:{jump:[0],down:[1,2],ab:[3],prev:[4],next:[5],nest:[8],pause:[9]},dead:.35,vibra:true,style:'auto',nintendo:true,toasts:true}};
+ pad:{map:{jump:[0],down:[1,2],push:[6,7],ab:[3],prev:[4],next:[5],nest:[8],pause:[9]},dead:.35,vibra:true,style:'auto',nintendo:true,toasts:true}};
 function merge(d,v){if(Array.isArray(d))return Array.isArray(v)&&v.every(x=>typeof x===typeof d[0]||d.length===0)?v.slice(0,3):d.slice();
  if(d&&typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],v&&typeof v==='object'?v[k]:undefined);return o;}
  return v===undefined||typeof v!==typeof d?d:v;}
