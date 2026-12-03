@@ -77,7 +77,7 @@ function poll(now){requestAnimationFrame(poll);const pads=(navigator.getGamepads
   if(edge(ok))accept();
   if(edge(back)){opt.back(k);if(window.RRAudio)RRAudio.blip('back');}
   if(edge(4))opt.tab(-1,k);if(edge(5))opt.tab(1,k);
-  for(const i of[2,3,9])if(i!==ok&&i!==back&&edge(i)&&!opt.btn(i,k)&&i===9)accept(); // Start acepta si la pantalla no lo usa para otra cosa
+  for(const i of[2,3,6,7,9])if(i!==ok&&i!==back&&edge(i)&&!opt.btn(i,k)&&i===9)accept(); // Start acepta si la pantalla no lo usa para otra cosa
  });
  if(dir){const first=rep.dir!==dir;if(first||now>rep.t){const a=document.activeElement;
    if((dir==='left'||dir==='right')&&a&&adjust(a,dir==='left'?-1:1)){}else move(dir);rep={dir,t:now+(first?380:120)};}}

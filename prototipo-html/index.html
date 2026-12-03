@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Run Rooster Run!</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<meta name="theme-color" content="#1c120c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -234,6 +238,161 @@ html.pad .kbonly{display:none}html.pad .padonly{display:inline}
 .stk{position:relative;width:44px;height:44px;border-radius:50%;background:#1f1f24;border:2px solid #000}
 .stk i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#ffcf3f;border:2px solid #000}
 #ov{position:fixed;inset:0;display:flex;background:rgba(20,10,5,.62);padding:16px;overflow:auto}
+/* ---------- arranque: Renderk Studio y video de introducción ---------- */
+#ov:has(#press:not(.hide)){overflow:hidden}
+#ov:has(.boot:not(.hide)){background:#000;padding:0;overflow:hidden}
+.boot{padding:0;overflow:hidden;background:#000;animation:bootIn .8s ease both}
+.boot.out{animation:bootOut .55s ease forwards}
+@keyframes bootIn{from{opacity:0}to{opacity:1}}
+@keyframes bootOut{to{opacity:0}}
+#studio{background:radial-gradient(ellipse at 50% 44%,#101628 0,#101628 22%,#090d19 50%,#030408 80%);gap:clamp(8px,2vh,20px)}
+.studiologo{position:relative;width:min(420px,64vw,54vh);aspect-ratio:760/738}
+.studiologo img{display:block;width:100%;height:100%;opacity:0;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
+.studiologo .glow{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(120,160,255,.32),rgba(255,160,70,.12) 55%,transparent);opacity:0;z-index:-1}
+.studiologo .sweep{position:absolute;inset:0;pointer-events:none;-webkit-mask:radial-gradient(closest-side,#000 45%,transparent);mask:radial-gradient(closest-side,#000 45%,transparent);background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%) -170% 0/70% 100% no-repeat;mix-blend-mode:screen}
+.studiotxt{margin:0;color:#cfd6ee;font:800 clamp(13px,1.6vw,17px) Nunito,sans-serif;letter-spacing:.55em;text-transform:uppercase;opacity:0;padding-left:.55em}
+#studio.go .studiologo img{animation:studioIn 1.4s cubic-bezier(.2,.7,.2,1) .2s both,studioZoom 2.6s ease-out 1.6s forwards}
+#studio.go .glow{animation:studioGlow 3.4s ease-in-out .3s both}
+#studio.go .sweep{animation:sweep 1.5s ease-in-out 1.45s both}
+#studio.go .studiotxt{animation:textIn 1s ease 1.3s both}
+@keyframes studioIn{from{opacity:0;transform:scale(.8);filter:blur(18px) brightness(2)}to{opacity:1;transform:none;filter:none}}
+@keyframes studioZoom{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes studioGlow{0%{opacity:0;transform:scale(.7)}45%{opacity:1;transform:scale(1)}100%{opacity:.55;transform:scale(1.08)}}
+@keyframes sweep{from{background-position:-170% 0}to{background-position:270% 0}}
+.skiphint{position:absolute;right:clamp(14px,3vw,34px);bottom:clamp(14px,3vh,30px);margin:0;color:rgba(255,255,255,.55);font:800 14px Nunito,sans-serif;display:flex;align-items:center;gap:6px}
+#intro{background:#000}
+#introVid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.introui{position:absolute;right:clamp(14px,3vw,34px);bottom:clamp(20px,4.5vh,44px);z-index:2;display:flex;gap:10px;align-items:center}
+.introui button{display:inline-flex;align-items:center;gap:8px;font-size:clamp(16px,1.8vw,20px);padding:7px 18px;min-height:44px;background:rgba(255,246,226,.92);box-shadow:0 4px 0 #1b1b1b}
+.introui button:hover{background:#ffcf3f}
+.introui .gl{font-size:15px;margin:0}
+.introbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.12);z-index:2}
+.introbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcf3f,#ff8a00)}
+@media (prefers-reduced-motion:reduce){.boot,#studio.go *{animation:none!important;opacity:1!important}}
+/* ---------- selección a pantalla completa: Lobby, Personajes y Opciones ---------- */
+#ov:has(.hub:not(.hide)),#ov:has(.sign.farm:not(.hide)){padding:0}
+.sign.farm{max-width:none;width:100%;min-height:100%;margin:0;border:0;border-radius:0;outline-offset:-12px;box-shadow:inset 0 0 90px rgba(0,0,0,.55);padding:22px clamp(14px,3vw,40px) 16px}
+.hub{justify-content:flex-start;align-items:stretch;gap:0;padding:0;min-height:100%;text-align:left;color:#fff3d6;background:radial-gradient(ellipse at 50% 115%,rgba(255,180,80,.28),transparent 62%),linear-gradient(rgba(30,14,4,.62),rgba(16,7,2,.94)),url(tex/wood.jpg) center/420px}
+.hub h2{color:#ffd978;text-shadow:0 2px 0 #1b1b1b;margin:4px 0 8px}
+.hub .sub,.hub .note,.hub .fine{color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b;margin:0}
+.hub .check{color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b}
+.hub :is(.binfo,.needs,.cfgcard,.lvbig,.chbig){color:#3b2010}
+.hubtop{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;padding:12px clamp(12px,2.4vw,30px);background:linear-gradient(rgba(18,8,2,.97),rgba(18,8,2,.82));border-bottom:4px solid #1b1b1b;box-shadow:0 3px 0 rgba(232,207,138,.35),0 10px 30px rgba(0,0,0,.4)}
+.hubtop .plank{justify-self:start;margin:0}
+.hubtop .plank h1{font-size:clamp(20px,2.8vw,34px)}
+.hubtabs{display:flex;align-items:center;gap:8px}
+.hubtabs button{display:inline-flex;align-items:center;gap:8px;font:400 clamp(17px,2vw,24px) "Lilita One",system-ui;padding:7px clamp(12px,1.8vw,24px);min-height:48px;background:#5a3418;color:#ffe9c2;-webkit-text-stroke:0;box-shadow:0 5px 0 #1b1b1b;transform:none}
+.hubtabs button:hover{background:#7a4a22}
+.hubtabs button[aria-selected=true]{background:linear-gradient(#ffe06a,#f2a22a);color:#1b1b1b;transform:translateY(-3px);box-shadow:0 8px 0 #1b1b1b,0 0 22px rgba(255,200,60,.5)}
+.hubtabs .tabn{font:800 12px Nunito,sans-serif;background:#1b1b1b;color:#ffcf3f;border-radius:999px;padding:1px 7px}
+.hubtabs .gl{margin:0}
+html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
+.hubcount{justify-self:end;display:flex;align-items:center;gap:8px}
+.hubcount small{font:800 12px Nunito,sans-serif;color:#ffe9c2;text-transform:uppercase;letter-spacing:.08em}
+.hubcount .seg{display:flex;flex-wrap:nowrap;gap:5px;margin:0}
+.hubcount .seg button{min-width:0;width:40px;min-height:40px;padding:2px 0;font-size:18px}
+.hub{height:100%;min-height:0}
+.hub>.hubpane,.shopmain{overflow:auto;min-height:0}
+.hub>.hubtop{position:relative}
+.hub .runbar{position:relative}
+.hubpane{flex:1;display:flex;flex-direction:column;gap:10px;padding:14px clamp(12px,2.4vw,30px) 8px;animation:paneIn .35s ease both}
+@keyframes paneIn{from{opacity:0;transform:translateX(var(--dx,26px))}to{opacity:1;transform:none}}
+.hub .runbar{margin:0;padding:18px clamp(12px,2.4vw,30px) 12px;bottom:0;background:linear-gradient(rgba(18,8,2,0),rgba(18,8,2,.94) 40%)}
+.hubsum{flex:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:800 14px Nunito,sans-serif;color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b}
+.hubsum span{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:2px solid rgba(232,207,138,.4);border-radius:999px;padding:3px 12px 3px 4px}
+.hubsum img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #1b1b1b;background:#f7efd9}
+/* lobby: las aves de cada jugador de pie en su plataforma, como en un vestíbulo */
+.stagewrap{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;border:4px solid #1b1b1b;border-radius:18px;overflow:hidden;box-shadow:0 6px 0 #1b1b1b,inset 0 0 80px rgba(0,0,0,.6)}
+.stagebg{position:absolute;inset:0;background:#2a160a center/cover no-repeat;filter:blur(3px) brightness(.5) saturate(1.1);transform:scale(1.06)}
+.stagewrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(255,226,150,.28),transparent 55%),linear-gradient(transparent 60%,rgba(10,4,0,.7))}
+.stage{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.2vw,18px);padding:10px clamp(8px,2vw,24px) 14px}
+.ped{position:relative;flex:1 1 0;max-width:250px;display:flex;flex-direction:column;align-items:center;gap:6px;animation:pedIn .5s cubic-bezier(.2,1.3,.4,1) both}
+.ped.me{max-width:290px}
+@keyframes pedIn{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}
+.ped .pedtag{display:flex;align-items:center;gap:6px;font:800 12px Nunito,sans-serif;color:#fff;background:rgba(0,0,0,.55);border:3px solid var(--pc);border-radius:999px;padding:2px 10px 2px 3px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ped .pedtag b{font:400 17px "Lilita One",system-ui;background:var(--pc);color:#fff;border-radius:999px;padding:0 9px;text-shadow:0 1px 0 #1b1b1b}
+.pedbird{position:relative;width:100%;aspect-ratio:3/4;max-height:calc(100vh - 470px);min-height:140px;padding:0;background:none;border:0;box-shadow:none;min-height:0;cursor:pointer}
+.pedbird canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.pedbird:hover canvas{filter:drop-shadow(0 0 12px var(--pc)) drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.pedbase{width:86%;height:22px;margin-top:-30px;border-radius:50%;background:radial-gradient(closest-side,var(--pc),transparent);opacity:.75;filter:blur(1px);box-shadow:0 0 30px 6px color-mix(in srgb,var(--pc) 45%,transparent);pointer-events:none}
+.ped .pedname{font:400 clamp(18px,2vw,24px)/1 "Lilita One",system-ui;color:#fff;text-shadow:0 3px 0 #1b1b1b;text-align:center}
+.ped .pedname small{display:block;font:800 12px Nunito,sans-serif;color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b;margin-top:2px}
+.ped .row{display:flex;gap:4px;width:100%}
+.ped .row button{flex:1;font-size:16px;padding:2px 0;min-height:38px;box-shadow:0 3px 0 #1b1b1b}
+.ped select{width:100%;color:#3b2010;font:800 12px Nunito,sans-serif;min-height:32px;border:3px solid #1b1b1b;border-radius:8px;background:#fff6e2}
+.ped.bot .pedtag{border-style:dashed}
+.ped.act .pedbase{opacity:1}
+.ped.act .pedname{color:#ffcf3f}
+.stagehint{position:relative;z-index:1;text-align:center;font:800 13px Nunito,sans-serif;color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b;margin:0 0 10px;padding:0 12px}
+/* personajes */
+.avesgrid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:16px;align-items:start}
+@media (max-width:900px){.avesgrid{grid-template-columns:1fr}}
+.whopick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.whopick button{font:400 16px "Lilita One",system-ui;padding:3px 12px;min-height:38px;background:#fff6e2;border-color:var(--pc);box-shadow:0 3px 0 #1b1b1b;display:inline-flex;align-items:center;gap:6px}
+.whopick button img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.whopick button.on{background:var(--pc);color:#fff;text-shadow:0 1px 0 #1b1b1b}
+.roster.big{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.roster.big .rt{font-size:13px;border-width:4px}
+.rt.on{border-color:var(--pc,#ffcf3f);box-shadow:0 0 0 3px var(--pc,#ffcf3f),0 3px 0 #1b1b1b}
+.rt.locked img{filter:grayscale(.85) brightness(.55)}
+.rt .lock{position:absolute;top:28%;left:50%;transform:translate(-50%,-50%);font-size:26px;filter:drop-shadow(0 2px 0 #1b1b1b)}
+.rt .price{position:absolute;left:3px;right:3px;bottom:24px;font:400 12px "Lilita One",system-ui;font-style:normal;color:#1b1b1b;background:#ffcf3f;border:2px solid #1b1b1b;border-radius:6px;text-align:center}
+.showcase{position:sticky;top:0;display:flex;flex-direction:column;gap:10px}
+.showstage{position:relative;height:clamp(200px,34vh,330px);border:4px solid #1b1b1b;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 92%,rgba(255,207,63,.45),transparent 45%),radial-gradient(ellipse at 50% 0,rgba(255,236,190,.25),transparent 60%),linear-gradient(#3b2414,#1e1008);box-shadow:0 6px 0 #1b1b1b}
+.showstage canvas{position:absolute;inset:0;width:100%;height:100%}
+.showstage .lockbig{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:10px;gap:6px;background:linear-gradient(transparent 50%,rgba(0,0,0,.65));font:400 20px "Lilita One",system-ui;color:#fff;text-shadow:0 2px 0 #1b1b1b}
+.binfo.noimg>img{display:none}
+.binfo .locknote{display:flex;flex-direction:column;gap:6px;background:#2a160a;color:#ffe9c2;border:3px solid #1b1b1b;border-radius:10px;padding:8px 10px;font:800 13px Nunito,sans-serif}
+.binfo .locknote b{font:400 18px "Lilita One",system-ui;color:#ffcf3f}
+.binfo .locknote button{align-self:flex-start;font-size:16px;padding:4px 14px;min-height:38px;background:linear-gradient(#ffe06a,#f2a22a);box-shadow:0 3px 0 #1b1b1b}
+/* opciones */
+.opcgrid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:16px;align-items:start}
+@media (max-width:900px){.opcgrid{grid-template-columns:1fr}}
+.opcside{position:sticky;top:0;display:flex;flex-direction:column;gap:10px}
+/* menú principal: botón de la tienda */
+.menu .shopbtn{position:relative;background:linear-gradient(#ffe06a,#f2a22a 60%,#d9821c);box-shadow:0 6px 0 #1b1b1b,0 0 24px rgba(255,200,60,.55)}
+.menu .shopbtn .newtag{position:absolute;top:-12px;right:-10px;font:400 14px "Lilita One",system-ui;background:#d23a1f;color:#fff;border:3px solid #1b1b1b;border-radius:999px;padding:1px 9px;transform:rotate(8deg);animation:tagPulse 1.6s ease-in-out infinite;-webkit-text-stroke:0}
+@keyframes tagPulse{50%{transform:rotate(8deg) scale(1.12)}}
+/* ---------- tienda ---------- */
+.shop{background:radial-gradient(ellipse at 30% 0,rgba(255,200,90,.25),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(210,58,31,.22),transparent 50%),linear-gradient(rgba(26,12,4,.7),rgba(12,5,1,.95)),url(tex/wood.jpg) center/420px}
+.shoptop .coins{justify-self:end;display:flex;align-items:center;gap:8px;font:800 14px Nunito,sans-serif;color:#ffe9c2}
+.shoptop .coins b{font:400 20px "Lilita One",system-ui;color:#ffcf3f;text-shadow:0 2px 0 #1b1b1b}
+.shoptop .shoptitle{justify-self:center;font:400 clamp(15px,1.6vw,18px) "Lilita One",system-ui;color:#ffe9c2;text-align:center;text-shadow:0 2px 0 #1b1b1b;margin:0}
+.shopmain{flex:1;display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:18px;align-items:start;padding:16px clamp(12px,2.4vw,30px) 8px}
+@media (max-width:900px){.shopmain{grid-template-columns:1fr}}
+.shopfeat{position:sticky;top:0;display:flex;flex-direction:column;gap:10px;background:linear-gradient(#fff6e2,#f3e2bd);color:#3b2010;border:5px solid #1b1b1b;border-radius:20px;padding:12px;box-shadow:0 8px 0 #1b1b1b,0 0 40px rgba(255,200,60,.25)}
+.shopfeat .showstage{height:clamp(210px,36vh,340px)}
+.shopfeat .ribbon{position:absolute;top:12px;left:-6px;z-index:2;font:400 16px "Lilita One",system-ui;color:#fff;background:#d23a1f;border:3px solid #1b1b1b;border-radius:0 999px 999px 0;padding:2px 14px;text-shadow:0 1px 0 #1b1b1b}
+.shopfeat h3{margin:0;font:400 30px/1 "Lilita One",system-ui;color:#d23a1f;-webkit-text-stroke:1px #1b1b1b}
+.shopfeat .who{font:800 13px Nunito,sans-serif;color:#5a3418}
+.shopfeat p{margin:0;font:700 13.5px/1.4 Nunito,sans-serif}
+.shopfeat p i{font-style:normal;font-weight:800;color:#9a3a12}
+.shopfeat .stats{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;font:800 12.5px Nunito,sans-serif}
+.buybtn{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(22px,2.4vw,28px);padding:10px 18px;background:linear-gradient(#7be07a,#3fae49 60%,#2f8a38);color:#fff;text-shadow:0 2px 0 #1b1b1b;-webkit-text-stroke:0;border-width:5px;border-radius:14px;box-shadow:0 6px 0 #1b1b1b,0 0 24px rgba(80,220,100,.45)}
+.buybtn small{font:400 .7em "Lilita One",system-ui;background:rgba(0,0,0,.3);border-radius:8px;padding:2px 8px}
+.buybtn[disabled]{background:#c9b38a;opacity:1;color:#3b2010;text-shadow:none;box-shadow:0 6px 0 #1b1b1b}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
+.scard{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;min-height:0;background:#fff6e2;color:#3b2010;border-radius:16px;box-shadow:0 6px 0 #1b1b1b;transition:transform .15s,box-shadow .15s;animation:pedIn .45s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i,0)*40ms)}
+.scard:hover,html.navmode .scard.nf{transform:translateY(-4px) rotate(-1deg)}
+.scard .art{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,var(--c1,#ffe9a8),var(--c2,#c98a3a));border-bottom:4px solid #1b1b1b;overflow:hidden}
+.scard .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scard .art::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) -170% 0/60% 100% no-repeat;transition:background-position .6s}
+.scard:hover .art::after,html.navmode .scard.nf .art::after{background-position:270% 0}
+.scard .txt{display:block;padding:6px 10px 2px;font:400 20px/1.05 "Lilita One",system-ui}
+.scard .txt small{display:block;font:800 11.5px Nunito,sans-serif;color:#9a3a12}
+.scard .ab{display:block;padding:0 10px 4px;font:800 11.5px Nunito,sans-serif;color:#5a3418}
+.scard .price{margin:4px 8px 9px;align-self:flex-start;font:400 17px "Lilita One",system-ui;color:#1b1b1b;background:linear-gradient(#ffe06a,#f2a22a);border:3px solid #1b1b1b;border-radius:10px;padding:1px 10px;box-shadow:0 3px 0 #1b1b1b}
+.scard.own .price{background:#3fae49;color:#fff;text-shadow:0 1px 0 #1b1b1b}
+.scard.sel{outline:5px solid #ffcf3f;outline-offset:2px}
+.scard .tagnew{position:absolute;top:8px;right:8px;z-index:1;font:400 13px "Lilita One",system-ui;color:#fff;background:#d23a1f;border:3px solid #1b1b1b;border-radius:999px;padding:0 8px}
+.shopnote{font:800 12.5px Nunito,sans-serif;color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b;margin:0;flex:1;text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-20px;left:var(--x);width:10px;height:16px;background:var(--c);border:2px solid #1b1b1b;border-radius:3px;animation:conf var(--d) cubic-bezier(.3,.6,.6,1) var(--w) forwards}
+@keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+.unlockpop{position:fixed;left:50%;top:40%;z-index:51;transform:translate(-50%,-50%);font:400 clamp(30px,5vw,58px) "Lilita One",system-ui;color:#ffcf3f;-webkit-text-stroke:2px #1b1b1b;text-shadow:4px 5px 0 #1b1b1b;pointer-events:none;animation:unlockPop 1.8s cubic-bezier(.2,1.4,.4,1) forwards;white-space:nowrap}
+@keyframes unlockPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}28%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.ped,.scard,.hubpane,.confetti,.menu .shopbtn .newtag{animation:none!important}}
+
 #ov:has(#press:not(.hide)){background:#000;padding:0}
 #ov:has(#title:not(.hide)){background:rgba(20,10,5,.3)}
 /* la pantalla de inicio: ilustración a pantalla completa con el mensaje encima, legible sobre cualquier parte */
@@ -241,31 +400,50 @@ html.pad .kbonly{display:none}html.pad .padonly{display:inline}
 .pressart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
 #press::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(20,10,5,0) 45%,rgba(20,10,5,.78))}
 #press .tag,#press .blink{position:relative;z-index:2;max-width:min(900px,92vw);text-align:center}
-#press .tag{margin:0 0 6px;font-size:clamp(17px,2.4vw,24px);animation:textIn .9s ease 1.7s both}
-#press .blink{margin:0 0 clamp(28px,6vh,60px);animation:textIn .9s ease 2.3s both,bl 1.3s ease-in-out 3.2s infinite}
-/* el logo cae del cielo, rebota y se queda balanceándose; al caer sacude un poco la pantalla */
-.presslogo{position:relative;z-index:2;align-self:center;margin:clamp(14px,4vh,44px) 0 auto;width:min(380px,58vw,46vh)}
-.presslogo img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 0 rgba(27,27,27,.9)) drop-shadow(0 22px 36px rgba(0,0,0,.55));transform-origin:50% 80%;animation:logoFall 1.5s cubic-bezier(.25,.6,.4,1) both,logoSway 3.8s ease-in-out 1.6s infinite}
-.presslogo .ring{position:absolute;left:50%;bottom:6%;width:60%;aspect-ratio:3;margin-left:-30%;border-radius:50%;border:5px solid rgba(255,236,170,.9);opacity:0;animation:ringOut .8s ease-out .85s both}
-#press{animation:pressShake .5s ease .85s both}
-@keyframes logoFall{0%{transform:translateY(-130vh) rotate(-16deg) scale(.9);opacity:0}12%{opacity:1}55%{transform:translateY(5vh) rotate(4deg) scale(1.04,.96)}70%{transform:translateY(-2.5vh) rotate(-2deg) scale(.98,1.03)}85%{transform:translateY(.8vh) rotate(1deg)}100%{transform:none;opacity:1}}
-@keyframes logoSway{50%{transform:rotate(-1.4deg) translateY(-5px)}}
-@keyframes ringOut{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(1.7)}}
-@keyframes pressShake{0%,100%{transform:none}20%{transform:translate(-4px,5px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-2px,2px)}80%{transform:translate(2px,-1px)}}
+#press .tag{margin:0 0 6px;font-size:clamp(17px,2.4vw,24px);animation:textIn .9s ease 2.4s both}
+#press .blink{margin:0 0 clamp(28px,6vh,60px);animation:textIn .9s ease 2.9s both,bl 1.3s ease-in-out 3.8s infinite}
+/* el título cae del cielo, rebota tres veces aplastándose contra el suelo (polvo y sacudida) y se queda balanceándose con un brillo */
+.presslogo{position:relative;z-index:2;align-self:center;margin:clamp(8px,2.5vh,36px) 0 auto;width:min(620px,74vw,78vh);animation:logoSway 4.2s ease-in-out 2.6s infinite}
+.presslogo img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 0 rgba(27,27,27,.85)) drop-shadow(0 22px 36px rgba(0,0,0,.6));transform-origin:50% 100%;animation:titleBounce 2.4s linear both}
+.presslogo .shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(img/titulo.webp) center/100% 100% no-repeat;mask:url(img/titulo.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.85) 48%,transparent 60%) -150% 0/60% 100% no-repeat;animation:shine 4.5s ease-in-out 2.7s infinite}
+.presslogo .ring{position:absolute;left:50%;bottom:2%;width:70%;aspect-ratio:4;margin-left:-35%;border-radius:50%;border:6px solid rgba(255,236,170,.9);opacity:0;animation:ringOut .8s ease-out .77s both}
+.presslogo .ring.r2{animation-delay:1.58s;width:50%;margin-left:-25%;border-width:4px}
+.presslogo .puff{position:absolute;bottom:0;width:22%;aspect-ratio:1.6;border-radius:50%;background:radial-gradient(closest-side,rgba(245,225,185,.95),rgba(220,190,140,.55) 60%,transparent);opacity:0;animation:puffL .9s ease-out .77s both}
+.presslogo .puff.l{left:4%}.presslogo .puff.r{right:4%;animation-name:puffR}
+.presslogo .puff.s{width:14%;animation-delay:1.58s}
+#press{animation:pressShake .55s ease .77s both}
+@keyframes titleBounce{
+ 0%{transform:translateY(-125vh) scale(.9,1.12) rotate(-7deg);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 6%{opacity:1}
+ 32%{transform:translateY(0) scale(1.24,.7) rotate(2deg);animation-timing-function:cubic-bezier(.2,.8,.4,1)}
+ 37%{transform:translateY(-3vh) scale(.9,1.12) rotate(0);animation-timing-function:cubic-bezier(.1,.6,.4,1)}
+ 52%{transform:translateY(-21vh) scale(.98,1.03) rotate(-3deg);animation-timing-function:cubic-bezier(.6,0,1,.6)}
+ 66%{transform:translateY(0) scale(1.14,.82) rotate(1.5deg);animation-timing-function:cubic-bezier(.2,.8,.4,1)}
+ 71%{transform:translateY(-1.5vh) scale(.96,1.05)}
+ 78%{transform:translateY(-7vh) scale(1,1) rotate(-1deg);animation-timing-function:cubic-bezier(.6,0,1,.6)}
+ 86%{transform:translateY(0) scale(1.06,.93) rotate(0);animation-timing-function:ease-out}
+ 93%{transform:translateY(-1.2vh) scale(.99,1.01)}
+ 100%{transform:none;opacity:1}}
+@keyframes logoSway{50%{transform:rotate(-1.2deg) translateY(-6px)}}
+@keyframes shine{0%{background-position:-150% 0}35%,100%{background-position:250% 0}}
+@keyframes ringOut{from{opacity:.95;transform:scale(.2)}to{opacity:0;transform:scale(1.8)}}
+@keyframes puffL{from{opacity:.95;transform:translate(30%,10%) scale(.3)}to{opacity:0;transform:translate(-60%,-30%) scale(1.5)}}
+@keyframes puffR{from{opacity:.95;transform:translate(-30%,10%) scale(.3)}to{opacity:0;transform:translate(60%,-30%) scale(1.5)}}
+@keyframes pressShake{0%,100%{transform:none}15%{transform:translate(-7px,9px)}30%{transform:translate(6px,-5px)}50%{transform:translate(-4px,3px)}70%{transform:translate(3px,-2px)}85%{transform:translate(-1px,1px)}}
 @keyframes textIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 /* todos los paneles entran con un fundido suave; los botones del menú principal, uno tras otro */
 .sign,.screen{animation:panelIn .4s ease both}
 @keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
 #press{animation-name:pressShake}
 .menu button{animation:btnIn .5s cubic-bezier(.2,1.2,.4,1) both}
-.menu button:nth-child(1){animation-delay:.12s}.menu button:nth-child(2){animation-delay:.22s}.menu button:nth-child(3){animation-delay:.32s}.menu button:nth-child(4){animation-delay:.42s}
+.menu button:nth-child(1){animation-delay:.12s}.menu button:nth-child(2){animation-delay:.22s}.menu button:nth-child(3){animation-delay:.32s}.menu button:nth-child(4){animation-delay:.42s}.menu button:nth-child(5){animation-delay:.52s}
 @keyframes btnIn{from{opacity:0;transform:translateX(-26px)}to{opacity:1}}
-.logoimg.small{animation:logoDrop .9s cubic-bezier(.3,1.4,.5,1) both,logo 3.4s ease-in-out .9s infinite}
-@keyframes logoDrop{from{transform:translateY(-60vh) rotate(-10deg);opacity:0}30%{opacity:1}to{transform:none}}
-@media (prefers-reduced-motion:reduce){.presslogo img,.presslogo .ring,#press,#press .tag,#press .blink,.sign,.screen,.menu button,.logoimg.small{animation:none!important}}
+.logoimg.small{transform-origin:50% 100%;animation:titleBounceS 1.3s linear both,logo 3.4s ease-in-out 1.3s infinite}
+@keyframes titleBounceS{0%{transform:translateY(-70vh) scale(.92,1.1);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.45)}8%{opacity:1}40%{transform:scale(1.18,.78);animation-timing-function:cubic-bezier(.2,.8,.4,1)}62%{transform:translateY(-6vh) scale(.98,1.03);animation-timing-function:cubic-bezier(.6,0,1,.6)}80%{transform:scale(1.06,.93);animation-timing-function:ease-out}90%{transform:translateY(-1vh)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.presslogo,.presslogo img,.presslogo .ring,.presslogo .puff,.presslogo .shine,#press,#press .tag,#press .blink,.sign,.screen,.menu button,.logoimg.small{animation:none!important}}
 #ov:has(#loading:not(.hide)){background:#000;padding:0}
 .logoimg{display:block;width:min(400px,62vw,50vh);height:auto;filter:drop-shadow(0 10px 0 rgba(27,27,27,.9)) drop-shadow(0 20px 40px rgba(0,0,0,.5));animation:logo 3.4s ease-in-out infinite}
-.logoimg.small{width:min(270px,44vw,34vh)}
+.logoimg.small{width:min(560px,74vw,58vh)}
 @keyframes logo{50%{transform:rotate(-1.5deg) translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.logoimg{animation:none}}
 #ov.hide,.hide{display:none!important}
@@ -314,20 +492,32 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
 <body>
 <canvas id="game" aria-label="Run Rooster Run!: juego de plataformas cooperativo"></canvas>
 <div id="ov">
+  <!-- arranque: logo del estudio y video de introducción -->
+  <div class="screen boot hide" id="studio" aria-label="Renderk Studio presenta">
+    <div class="studiologo"><i class="glow" aria-hidden="true"></i><img src="img/renderk.webp" alt="Renderk Studio"><i class="sweep" aria-hidden="true"></i></div>
+    <p class="studiotxt">presenta</p>
+    <p class="skiphint" id="studioHint"></p>
+  </div>
+  <div class="screen boot hide" id="intro">
+    <video id="introVid" playsinline preload="none" aria-label="Video de introducción de Run! Rooster Run!"></video>
+    <div class="introui"><button type="button" class="hide" id="introSound">🔊 Activar sonido</button><button type="button" id="introSkip">Omitir <span id="introSkipGl"></span></button></div>
+    <div class="introbar" aria-hidden="true"><i id="introProg"></i></div>
+  </div>
   <!-- pantalla de inicio -->
-  <div class="screen" id="press" data-nav>
+  <div class="screen hide" id="press" data-nav>
     <img class="pressart" src="img/inicio.jpg" alt="La bandada de aves escapa de la granja al amanecer, perseguida por el granjero" fetchpriority="high">
-    <div class="presslogo"><img src="img/logo.webp" alt="Run! Rooster Run!"><i class="ring" aria-hidden="true"></i></div>
+    <div class="presslogo"><img src="img/titulo.webp" alt="Run! Rooster Run!"><i class="shine" aria-hidden="true"></i><i class="ring" aria-hidden="true"></i><i class="ring r2" aria-hidden="true"></i><i class="puff l" aria-hidden="true"></i><i class="puff r" aria-hidden="true"></i><i class="puff s l" aria-hidden="true"></i><i class="puff s r" aria-hidden="true"></i></div>
     <p class="tag">La noche del Gran Cacareo: escapen de la granja antes del amanecer</p>
     <p class="blink" id="pressHint">Pulsa cualquier tecla, haz clic o pulsa un botón del mando</p>
   </div>
   <!-- menú principal -->
   <div class="screen hide" id="title">
     <div class="topbar"><span class="chip padchip" id="padChip" role="status"></span><button type="button" class="chip" id="profileChip" title="Cuenta y alias"></button></div>
-    <img class="logoimg small" src="img/logo.webp" alt="Run! Rooster Run!">
+    <img class="logoimg small" src="img/titulo.webp" alt="Run! Rooster Run!">
     <nav class="menu" aria-label="Menú principal">
       <button type="button" id="mLocal" autofocus>Jugar en local</button>
       <button type="button" id="mOnline">Jugar online</button>
+      <button type="button" id="mShop" class="shopbtn"><span aria-hidden="true">🛒</span> Tienda <b class="newtag">¡Nuevo!</b></button>
       <button type="button" id="mOptions" class="alt">Opciones</button>
       <button type="button" id="mAccount" class="alt">Cuenta y alias</button>
     </nav>
@@ -348,30 +538,61 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
     <p class="note" id="accNote" role="status"></p>
     <div class="btns"><button type="button" id="accSave">Crear cuenta</button><button type="button" class="alt" id="accOsk">Teclado en pantalla</button><button type="button" class="alt back" id="accBack">Volver</button></div>
   </div>
-  <!-- juego local -->
-  <div class="sign wide farm hide" id="lobby">
-    <header class="plank"><h1>Prepara la bandada</h1></header>
-    <p class="sub" id="lobbySub"></p>
-    <div class="hubgrid">
-      <section class="hubmain">
-        <h2>Jugadores</h2>
-        <div class="seg" id="pcount"></div>
-        <p class="note" id="lobbyNote"></p>
-        <div class="pslots" id="slots"></div>
-        <div class="pick">
-          <div><h2 id="rosterTitle">Elige tu ave</h2><div class="roster" id="roster"></div></div>
-          <aside class="binfo" id="birdInfo" aria-live="polite"></aside>
+  <!-- juego local: selección a pantalla completa con pestañas -->
+  <div class="screen hub hide" id="lobby">
+    <header class="hubtop">
+      <div class="plank"><h1>Prepara la bandada</h1></div>
+      <nav class="hubtabs" role="tablist" aria-label="Secciones de la selección">
+        <span id="tabPrevGl" aria-hidden="true"></span>
+        <button type="button" role="tab" data-tab="lobby" id="tabBtnLobby">Lobby <span class="tabn" id="tabLobbyN"></span></button>
+        <button type="button" role="tab" data-tab="aves" id="tabBtnAves">Personajes</button>
+        <button type="button" role="tab" data-tab="opciones" id="tabBtnOpc">Opciones</button>
+        <span id="tabNextGl" aria-hidden="true"></span>
+      </nav>
+      <div class="hubcount"><small>Jugadores</small><div class="seg" id="pcount"></div></div>
+    </header>
+    <section class="hubpane" id="tabLobby" role="tabpanel" aria-labelledby="tabBtnLobby">
+      <p class="sub" id="lobbySub"></p>
+      <div class="stagewrap"><div class="stagebg" id="stageBg"></div><div class="stage" id="slots"></div><p class="stagehint" id="lobbyNote"></p></div>
+    </section>
+    <section class="hubpane hide" id="tabAves" role="tabpanel" aria-labelledby="tabBtnAves">
+      <div class="avesgrid">
+        <div>
+          <div class="whopick" id="whoPick"></div>
+          <h2 id="rosterTitle">Elige tu ave</h2>
+          <div class="roster big" id="roster"></div>
         </div>
-      </section>
-      <aside class="hubside">
-        <h2>Partida</h2>
-        <button type="button" class="cfgcard" id="cfgLevel" aria-label="Elegir el escenario"></button>
-        <button type="button" class="cfgcard" id="cfgChaser" aria-label="Elegir el perseguidor"></button>
-        <label class="check"><input type="checkbox" id="optPractice"> Modo práctica (sin muerte por caída)</label>
-        <div class="needs" id="needs"></div>
-      </aside>
+        <aside class="showcase">
+          <div class="showstage"><canvas data-bird="0" data-key="show" id="showCv" aria-hidden="true"></canvas><div class="lockbig hide" id="showLock"></div></div>
+          <div class="binfo noimg" id="birdInfo" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+    <section class="hubpane hide" id="tabOpc" role="tabpanel" aria-labelledby="tabBtnOpc">
+      <div class="opcgrid">
+        <div><h2>Escenario</h2><div class="bigcards" id="lvlGrid"></div></div>
+        <aside class="opcside">
+          <h2>Perseguidor del nivel</h2>
+          <button type="button" class="cfgcard" id="cfgChaser" aria-label="Ver los perseguidores"></button>
+          <label class="check"><input type="checkbox" id="optPractice"> Modo práctica (sin muerte por caída)</label>
+          <div class="binfo wideinfo" id="lvlInfo" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+    <footer class="runbar"><button type="button" class="alt back" id="lobbyBack">Volver</button><div class="hubsum" id="hubSum"></div><button type="button" class="runbtn" id="btnPlay"></button></footer>
+  </div>
+  <!-- tienda -->
+  <div class="screen hub shop hide" id="shop">
+    <header class="hubtop shoptop">
+      <div class="plank"><h1>Tienda de la granja</h1></div>
+      <p class="shoptitle">Nuevas aves para tu bandada</p>
+      <div class="coins" id="shopOwned"></div>
+    </header>
+    <div class="shopmain">
+      <section class="shopfeat" id="shopFeat" aria-live="polite"></section>
+      <div class="shopgrid" id="shopGrid"></div>
     </div>
-    <div class="runbar"><button type="button" class="alt back" id="lobbyBack">Volver</button><button type="button" class="runbtn" id="btnPlay"></button></div>
+    <footer class="runbar"><button type="button" class="alt back" id="shopBack">Volver</button><p class="shopnote">Prototipo: las compras son simuladas y no se cobra dinero real. Cada ave cuesta $5.000 COP y queda guardada en tu cuenta de este equipo.</p><button type="button" class="alt" id="shopReset">Reiniciar compras (prueba)</button></footer>
   </div>
   <div class="sign wide farm hide" id="pickLevel">
     <header class="plank"><h1>Elige el escenario</h1></header>
@@ -2241,7 +2462,8 @@ function menuDemo(dt){
 let menuPadPrev={};
 function menuPads(){const list=(navigator.getGamepads?[...navigator.getGamepads()]:[]).filter(Boolean);
  list.forEach((gp,k)=>{const pv=menuPadPrev[gp.index]||[],edge=i=>gp.buttons[i]&&gp.buttons[i].pressed&&!pv[i];
-  if(curPanel==='press'&&gp.buttons.some((b,i)=>edge(i)))pressStart();
+  if((curPanel==='studio'||curPanel==='intro')&&[0,1,9].some(edge))bootSkip();
+  else if(curPanel==='press'&&gp.buttons.some((b,i)=>edge(i)))pressStart();
   else if(bindCap&&bindCap.kind==='pad'){if(bindCap.armed){const i=gp.buttons.findIndex((b,j)=>edge(j));if(i>=0)assignBind(i);}}
   else if(curPanel==='lobby'&&edge(9)&&performance.now()-shownAt>300){const dev='gp'+k,n=lobby.count;if(!lobby.slots.slice(0,n).some(s=>s.dev===dev)){
     if(n<6){lobby.count=n+1;lobby.slots[n].dev=dev;lobby.active=n;}else{const j=lobby.slots.findIndex((s,i)=>i>0&&i<n&&!s.dev.startsWith('gp'));if(j>0){lobby.slots[j].dev=dev;lobby.active=j;}}renderLobby();RRAudio.blip('ok');
@@ -2250,28 +2472,29 @@ function menuPads(){const list=(navigator.getGamepads?[...navigator.getGamepads(
 
 /* ---------- pantallas ---------- */
 const ov=document.getElementById('ov'),$=id=>document.getElementById(id);
-const PANELS={press:'press',title:'menu',account:'menu',lobby:'menu',online:'menu',room:'menu',pickLevel:'menu',pickChaser:'menu',confirm:'menu',reconnect:'menu',options:'menu',loading:'loading',pause:'pause',win:'win',caught:'caught'};
+const PANELS={studio:'press',intro:'press',press:'press',shop:'menu',title:'menu',account:'menu',lobby:'menu',online:'menu',room:'menu',pickLevel:'menu',pickChaser:'menu',confirm:'menu',reconnect:'menu',options:'menu',loading:'loading',pause:'pause',win:'win',caught:'caught'};
 const panels={};for(const k in PANELS)panels[k]=$(k);
 let curPanel='press',optReturn='title';
 let shownAt=0;
 function show(name,keepState){curPanel=name;shownAt=performance.now();RRNav.reset();if(!keepState)state=PANELS[name];for(const k in panels)panels[k].classList.toggle('hide',k!==name);ov.classList.remove('hide');ov.scrollTop=0;renderPrompts();if(name==='pause'){$('pauseCtl').innerHTML=ctlHtml();renderVoice();}
- if(name==='title'||name==='account'||(name==='options'&&optReturn==='title'))RRAudio.play('menu');
+ if(name==='title'||name==='account'||name==='shop'||(name==='options'&&optReturn==='title'))RRAudio.play('menu');
  else if(name==='lobby'||name==='online'||name==='room')RRAudio.play('escenario1');
- if(name!=='press'&&name!=='loading')setTimeout(()=>{if(curPanel===name&&(!document.activeElement||!panels[name].contains(document.activeElement)))RRNav.first();},30);}
+ if(PANELS[name]!=='press'&&name!=='loading')setTimeout(()=>{if(curPanel===name&&(!document.activeElement||!panels[name].contains(document.activeElement)))RRNav.first();},30);}
 function hideOv(){ov.classList.add('hide');$('prompts').classList.remove('on');if(document.activeElement)document.activeElement.blur();last=performance.now();}
-RRNav.init({root:()=>panels[curPanel],active:()=>!ov.classList.contains('hide')&&curPanel!=='press'&&curPanel!=='loading'&&!bindCap,back:goBack,
- tab:(d,k)=>{if(curPanel==='options')switchTab(d);else if(curPanel==='lobby')padCycle(k,d);else if(curPanel==='room')roomCycle(d);},
+RRNav.init({root:()=>panels[curPanel],active:()=>!ov.classList.contains('hide')&&PANELS[curPanel]!=='press'&&curPanel!=='loading'&&!bindCap,back:goBack,
+ tab:(d,k)=>{if(curPanel==='options')switchTab(d);else if(curPanel==='lobby')switchHubTab(d);else if(curPanel==='room')roomCycle(d);},
  btn:(i,k)=>{if(i===9&&curPanel==='pause'){resume();return true;}
   if((curPanel==='lobby'||curPanel==='room')&&i===3){pressRun();return true;} // Y / △ / X (Switch): ¡a correr!
-  if(curPanel==='lobby'){if(i===2)padCycle(k,0);return i===9||i===2;}return false;}});
+  if(curPanel==='lobby'){if(i===2)padCycle(k,0);else if(i===6||i===7)padCycle(k,i===6?-1:1);return i===9||i===2||i===6||i===7;}return false;}});
 /* empezar o marcar «listo»: botón Y/△ del mando o la tecla R */
 function pressRun(){if(curPanel==='lobby'){if(!$('btnPlay').disabled)$('btnPlay').click();}else if(curPanel==='room'){const b=netRole()==='host'?$('roomStart'):$('roomReady');if(!b.disabled&&!b.classList.contains('hide'))b.click();}}
 addEventListener('keydown',e=>{if(e.repeat||(curPanel!=='lobby'&&curPanel!=='room'))return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'&&a.type==='text'||a.tagName==='SELECT'))return;
- if((RRConfig.settings.keys.sys.ready||[]).includes(e.code)){e.preventDefault();pressRun();}});
+ if((RRConfig.settings.keys.sys.ready||[]).includes(e.code)){e.preventDefault();pressRun();}
+ else if(curPanel==='lobby'&&['KeyQ','KeyE','PageUp','PageDown'].includes(e.code)){e.preventDefault();switchHubTab(e.code==='KeyQ'||e.code==='PageUp'?-1:1);}});
 /* barra de botones abajo (solo cuando se usa el mando) y textos de ayuda con los botones del estilo elegido */
-function renderPrompts(){const el=$('prompts'),on=!ov.classList.contains('hide')&&!!curPanel&&curPanel!=='loading'&&curPanel!=='press'&&RRPad.count>0;el.classList.toggle('on',on);if(!on)return;
+function renderPrompts(){const el=$('prompts'),on=!ov.classList.contains('hide')&&!!curPanel&&curPanel!=='loading'&&PANELS[curPanel]!=='press'&&RRPad.count>0;el.classList.toggle('on',on);if(!on)return;
  const g=i=>RRPad.html(i),items=[[g(12)+g(13)+g(14)+g(15),'Moverse']];
- if(curPanel==='lobby')items.push([g(4)+g(5),'Cambiar ave'],[g(2),'Al azar'],[g(3),'¡A correr!'],[g(9),'Sumar mando']);
+ if(curPanel==='lobby')items.push([g(4)+g(5),'Pestaña'],[g(6)+g(7),'Cambiar ave'],[g(2),'Al azar'],[g(3),'¡A correr!'],[g(9),'Sumar mando']);
  if(curPanel==='room')items.push([g(4)+g(5),'Cambiar ave'],[g(3),netRole()==='host'?'¡A correr!':'Listo']);
  if(curPanel==='options')items.push([g(4)+g(5),'Pestaña']);
  items.push([g(RRPad.confirmIdx()),'Aceptar']);
@@ -2282,7 +2505,7 @@ function renderHints(){const has=RRPad.count>0,g=i=>RRPad.html(i),A=RRPad.confir
  $('pressHint').innerHTML=has?`Pulsa cualquier tecla, haz clic o pulsa ${g(A)} en el mando`:'Pulsa cualquier tecla o haz clic';
  $('titleHint').innerHTML=(has?`<span class="padonly">${g(12)}${g(13)} moverse · ${g(A)} aceptar · ${g(B)} volver</span>`:'')+`<span class="kbonly">Flechas para moverte · Enter aceptar · Esc volver</span>`;
  $('optHint').innerHTML=has?`Con mando: ${g(4)} ${g(5)} cambian de pestaña.`:'';}
-function refreshPadUi(){renderHints();renderPrompts();renderPadChip();if(curPanel==='lobby')renderLobby();else if(curPanel==='room')renderRoom();else if(curPanel==='options')renderOptions();else if(curPanel==='pause')$('pauseCtl').innerHTML=ctlHtml();}
+function refreshPadUi(){renderHints();renderPrompts();renderPadChip();if(curPanel==='lobby')renderLobby();else if(curPanel==='room')renderRoom();else if(curPanel==='options')renderOptions();else if(curPanel==='pause')$('pauseCtl').innerHTML=ctlHtml();else if(curPanel==='studio'||curPanel==='intro')bootHints();}
 RRPad.on('device',()=>{renderPrompts();if(curPanel==='lobby')$('btnPlay').innerHTML=runHtml('¡A correr!');else if(curPanel==='room')renderRoom();if(curPanel==='pause')$('pauseCtl').innerHTML=ctlHtml();});
 RRPad.on('change',e=>{refreshPadUi();
  if(!e.connected&&state==='play'&&players.some(p=>p.dev.startsWith('gp')&&!RRPad.list()[padIdxOf(p.dev)])){openPause();$('pauseSub').textContent='Se desconectó un mando ('+e.info.name+'). Reconéctalo y pulsa Continuar.';}});
@@ -2297,9 +2520,9 @@ function ctlHtml(){const M=RRConfig.settings.pad.map,kl=c=>`<span class="gl key"
   let out=row(p,'teclado',keyRows(p.dev==='local'?'kb1':p.dev));
   if(p.dev==='kb1'||p.dev==='local')for(const k of freePadIdx())out+=row(p,RRPad.detect(pads[k]).name,padRows(RRPad.style(k)));
   return out;}).join('');}
-function goBack(){if(curPanel==='account'){if(RRConfig.active())show('title');}else if(curPanel==='lobby'||curPanel==='online')show('title');else if(curPanel==='room')askLeaveRoom();else if(curPanel==='pickLevel'||curPanel==='pickChaser')pickDone();else if(curPanel==='confirm')closeConfirm(false);else if(curPanel==='reconnect')cancelReconnect();
+function goBack(){if(curPanel==='account'){if(RRConfig.active())show('title');}else if(curPanel==='lobby'||curPanel==='online')show('title');else if(curPanel==='shop'){show(shopReturn);if(shopReturn==='lobby')renderLobby();}else if(curPanel==='room')askLeaveRoom();else if(curPanel==='pickLevel'||curPanel==='pickChaser')pickDone();else if(curPanel==='confirm')closeConfirm(false);else if(curPanel==='reconnect')cancelReconnect();
  else if(curPanel==='options'){if(optReturn==='pause')openPause(true);else show('title');}else if(curPanel==='pause')resume();}
-function pressStart(){if(curPanel!=='press')return;RRAudio.blip('ok');RRAudio.play('menu');if(RRConfig.active())show('title');else{show('account');renderAccount();}}
+function pressStart(){if(curPanel!=='press'||(bootDone&&performance.now()-shownAt<600))return;RRAudio.blip('ok');RRAudio.play('menu');if(RRConfig.active())show('title');else{show('account');renderAccount();}}
 addEventListener('keydown',e=>{if(curPanel==='press'&&!['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight','MetaLeft','MetaRight'].includes(e.code)){e.preventDefault();pressStart();}});
 panels.press.addEventListener('pointerdown',pressStart);
 
@@ -2309,15 +2532,15 @@ function renderPadChip(){const pads=RRPad.list(),c=$('padChip');c.classList.togg
  c.textContent=pads.length?'🎮 '+(pads.length>1?pads.length+' mandos':RRPad.detect(pads[0]).name):'🎮 Sin mando (pulsa un botón)';c.title=pads.map((g,k)=>'Mando '+(k+1)+': '+g.id).join(' · ')||'Conecta un mando y pulsa cualquier botón para que el navegador lo detecte.';}
 $('profileChip').addEventListener('click',()=>{show('account');renderAccount();});
 $('mAccount').addEventListener('click',()=>{show('account');renderAccount();});
-$('mLocal').addEventListener('click',()=>{const p=RRConfig.active();if(p&&!lobby.touched){const o=lobby.slots.findIndex(q=>q.char===p.fav);if(o>0)lobby.slots[o].char=lobby.slots[0].char;lobby.slots[0].char=p.fav;}renderLobby();show('lobby');});
+$('mLocal').addEventListener('click',()=>{const p=RRConfig.active();setHubTab('lobby');if(p&&!lobby.touched&&owns(p.fav)){const o=lobby.slots.findIndex(q=>q.char===p.fav);if(o>0)lobby.slots[o].char=lobby.slots[0].char;lobby.slots[0].char=p.fav;}renderLobby();show('lobby');});
 $('mOnline').addEventListener('click',()=>{if(!RRConfig.active()){show('account');renderAccount('Para jugar online primero crea tu cuenta y tu alias.');return;}renderOnline();show('online');});
 $('mOptions').addEventListener('click',()=>{optReturn='title';renderOptions();show('options');});
 
 /* ---------- cuenta y alias ---------- */
 let editId=null;
 const thumb=d=>d.portrait;
-$('favIn').innerHTML=DEFS.map((d,i)=>`<option value="${i}">${d.name} · ${d.role}</option>`).join('');
-function renderAccount(msg){const list=$('profList');list.textContent='';const act=RRConfig.active();
+function favOptions(){const v=$('favIn').value;$('favIn').innerHTML=DEFS.map((d,i)=>`<option value="${i}"${owns(i)?'':' disabled'}>${d.name} · ${d.role}${owns(i)?'':' (🔒 en la tienda)'}</option>`).join('');if(v!==''&&owns(+v))$('favIn').value=v;else if(!owns(+$('favIn').value))$('favIn').value='2';}
+function renderAccount(msg){favOptions();const list=$('profList');list.textContent='';const act=RRConfig.active();
  for(const p of RRConfig.profiles()){const div=document.createElement('div');div.className='prof'+(act&&act.id===p.id?' on':'');
   const img=document.createElement('img');img.src=thumb(DEFS[p.fav]||DEFS[2]);img.alt='';const b=document.createElement('b');b.textContent=p.alias+(p.pin?' 🔒':'');div.append(img,b);
   const mk=(txt,fn,alt)=>{const bt=document.createElement('button');bt.type='button';bt.textContent=txt;if(alt)bt.className='alt';bt.addEventListener('click',fn);div.append(bt);};
@@ -2345,6 +2568,18 @@ function buildOsk(el,set){const chars=set==='code'?'ABCDEFGHJKLMNPQRSTUVWXYZ2345
  add('⌫ Borrar',()=>{const t=tgt();t.value=t.value.slice(0,-1);},'wide');}
 buildOsk($('osk'));buildOsk($('oskCode'),'code');$('oskCode').classList.add('on');
 
+/* ---------- aves disponibles: 10 de serie y el resto se compran en la tienda (se guarda por cuenta en este navegador) ---------- */
+const FREE_BIRDS=new Set([0,1,2,3,4,5,7,8,9,16]),BIRD_PRICE=5000; // Nugget, Rocko, Cluck, Pico, Cumbre, Sparky, Nube, Sombra, Chispa y Capitán Cuack
+const SHOP_BIRDS=DEFS.map((d,k)=>k).filter(k=>!FREE_BIRDS.has(k));
+const copFmt=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' COP';
+let ownCache=null;
+const ownKey=()=>{const p=RRConfig.active();return p?p.id:'invitado';};
+function ownedMap(){try{const v=JSON.parse(localStorage.getItem('rrr.owned')||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return{};}}
+function ownedSet(){const k=ownKey();if(!ownCache||ownCache.k!==k){const v=ownedMap()[k];ownCache={k,s:new Set(Array.isArray(v)?v.filter(i=>Number.isInteger(i)&&DEFS[i]&&!FREE_BIRDS.has(i)):[])};}return ownCache.s;}
+const owns=k=>FREE_BIRDS.has(k)||ownedSet().has(k);
+function buyBird(k){if(!DEFS[k]||owns(k))return false;const m=ownedMap(),st=ownedSet();st.add(k);m[ownKey()]=[...st];try{localStorage.setItem('rrr.owned',JSON.stringify(m));}catch(e){}return true;}
+function resetPurchases(){const m=ownedMap();delete m[ownKey()];try{localStorage.setItem('rrr.owned',JSON.stringify(m));}catch(e){}ownCache=null;}
+function freeOwned(used){const L=DEFS.map((d,k)=>k).filter(owns);return L.find(k=>!used.has(k))??L[0];}
 /* ---------- juego local: subnivel, perseguidor y aves ---------- */
 const shortName=d=>({'Capitán Cuack':'Cuack','Maestro Pluma':'Pluma','Diva Esmeralda':'Diva','Compa Rey':'Compa'})[d.name]||d.name;
 const lvLabel=(l,i)=>`${l.sub||i+1} · ${l.name}`;
@@ -2357,51 +2592,137 @@ function needsHtml(LV,team,chKey){const K=CHASERS[chKey],animals=[...new Set(LV.
   return`<span class="need ${who.length?'yes':'no'}">${who.length?'✓':'✗'} ${ROLE[r]}${who.length?' ('+who.map(shortName).join(', ')+')':''}</span>`;}).join('')+
   `<small>Cada reto tiene una ruta cooperativa sin habilidades (pirámide de pollos saltando a la vez, empujar entre varios, jalar la cuerda), pero es más lenta y el perseguidor no espera.</small>`;}
 /* fichas de las aves con su retrato ilustrado; badges = jugadores que la tienen */
-function rosterHtml(sel,attrs,taken,badges){return DEFS.map((d,k)=>`<button type="button" class="rt${k===sel?' on':''}" ${attrs(k)} ${taken&&taken.has(k)&&k!==sel?'disabled':''} aria-label="${esc(d.name+', '+d.role)}" aria-pressed="${k===sel}"><img src="${d.portrait}" alt="" loading="lazy"><span>${esc(shortName(d))}</span>${badges?`<b class="bd">${badges(k)}</b>`:''}</button>`).join('');}
+function rosterHtml(sel,attrs,taken,badges){return DEFS.map((d,k)=>{const lk=!owns(k);return`<button type="button" class="rt${k===sel?' on':''}${lk?' locked':''}" ${attrs(k)} ${taken&&taken.has(k)&&k!==sel?'disabled':''} aria-label="${esc(d.name+', '+d.role+(lk?', bloqueada: consíguela en la tienda':''))}" aria-pressed="${k===sel}"><img src="${d.portrait}" alt="" loading="lazy"><span>${esc(shortName(d))}</span>${lk?`<b class="lock" aria-hidden="true">🔒</b><em class="price">${copFmt(BIRD_PRICE).replace(' COP','')}</em>`:''}${badges?`<b class="bd">${badges(k)}</b>`:''}</button>`;}).join('');}
 const STAT=[['Velocidad',d=>d.spd,.9,1.25],['Salto',d=>d.jmp,.95,1.12],['Aleteo',d=>d.stam,.9,1.5],['Planeo',d=>GLIDE_VY/d.glide,1,2.3],['Fuerza',d=>d.push,1,2.5],['Anclaje',d=>d.maxHang,3,6]];
 const pips=(v,a,b)=>{const n=1+Math.round(clamp((v-a)/(b-a),0,1)*4);return'<span class="pips" aria-label="'+n+' de 5">'+[0,1,2,3,4].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')+'</span>';};
-function birdInfoHtml(D){const A=AB[D.ab];return`<img src="${D.portrait}" alt=""><h3>${esc(D.name)}</h3><div class="who">${esc(D.role)} · ${D.gen==='F'?'hembra':'macho'}</div>
+function birdInfoHtml(D,where){const A=AB[D.ab],k=DEFS.indexOf(D),lk=!owns(k);return`<img src="${D.portrait}" alt=""><h3>${esc(D.name)}</h3><div class="who">${esc(D.role)} · ${D.gen==='F'?'hembra':'macho'}</div>
  <div class="stats">${STAT.map(([l,f,a,b])=>`<span>${l}</span>${pips(f(D),a,b)}`).join('')}</div>
  <p><i>Habilidad · ${A.n}:</i> ${A.d}${A.ch?' ('+A.ch+' por nido)':''}.</p><p><i>Pasiva:</i> ${esc(D.pas)}.</p>
- <div class="tagl">${D.tags.map(t=>`<span>${ROLE[t]}</span>`).join('')}</div>`;}
-const pcount=$('pcount'),slotsEl=$('slots'),noteEl=$('lobbyNote'),needsEl=$('needs');
+ <div class="tagl">${D.tags.map(t=>`<span>${ROLE[t]}</span>`).join('')}</div>`+
+ (lk?`<div class="locknote"><b>🔒 Bloqueada</b>Consigue a ${esc(D.name)} en la Tienda por ${copFmt(BIRD_PRICE)}.${where==='room'?'':`<button type="button" data-shop="${k}">🛒 Ver en la tienda</button>`}</div>`:'');}
+const pcount=$('pcount'),slotsEl=$('slots'),noteEl=$('lobbyNote');
 pcount.innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
 pcount.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lobby.count=+b.dataset.n;renderLobby();refocus(`#pcount [data-n="${lobby.count}"]`);});
 function devLabel(dev){if(dev.startsWith('gp')){const g=RRPad.list()[padIdxOf(dev)];return g?'🎮 '+RRPad.detect(g).name:'🎮 sin conectar';}return dev==='kb2'?'⌨️ flechas':'⌨️ WASD';}
-function renderLobby(){
+/* pestañas de la selección: Lobby (las aves de cada jugador), Personajes y Opciones (escenario y perseguidor) */
+const HUB_TABS=['lobby','aves','opciones'],HUB_PANE={lobby:'tabLobby',aves:'tabAves',opciones:'tabOpc'};
+lobby.tab='lobby';
+function setHubTab(t,dir,focusIn){if(!HUB_PANE[t])return;const prev=lobby.tab;lobby.tab=t;
+ for(const b of document.querySelectorAll('#lobby .hubtabs button'))b.setAttribute('aria-selected',String(b.dataset.tab===t));
+ for(const k in HUB_PANE)$(HUB_PANE[k]).classList.toggle('hide',k!==t);
+ const pane=$(HUB_PANE[t]),fw=dir?dir>0:HUB_TABS.indexOf(t)>=HUB_TABS.indexOf(prev);pane.style.setProperty('--dx',(fw?26:-26)+'px');
+ pane.style.animation='none';void pane.offsetWidth;pane.style.animation='';
+ if(t==='aves')renderRoster();else if(t==='opciones')renderOpc();
+ if(focusIn)setTimeout(()=>refocus(t==='aves'?`#roster [data-c="${lobby.slots[lobby.active].char}"]`:t==='opciones'?`#lvlGrid [data-l="${levelIdx}"]`:`#slots [data-act="${lobby.active}"]`),30);}
+function switchHubTab(d){setHubTab(HUB_TABS[(HUB_TABS.indexOf(lobby.tab)+d+HUB_TABS.length)%HUB_TABS.length],d,true);RRAudio.blip();}
+document.querySelector('#lobby .hubtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b){setHubTab(b.dataset.tab);refocus('#'+b.id);}});
+/* las aves bloqueadas no se pueden usar: si una casilla tiene una (por ejemplo al cambiar de cuenta) se cambia por una libre */
+function fixSlots(){lobby.slots.forEach(s=>{if(!owns(s.char))s.char=freeOwned(new Set(lobby.slots.map(q=>q.char)));});}
+const ORD=[0,1,-1,2,-2,3]; // J1 en el centro, J2 a su derecha, J3 a su izquierda…
+const slotCol=i=>i<lobby.count?PCOLORS[i]:'#8a6a4a',slotLab=i=>i<lobby.count?'J'+(i+1):'IA';
+function renderLobby(){fixSlots();
  for(const b of pcount.children)b.classList.toggle('on',+b.dataset.n===lobby.count);
  const n=Math.max(2,lobby.count),pads=RRPad.list(),LV=LEVELS[levelIdx];if(lobby.active>=n)lobby.active=0;
- $('cfgLevel').innerHTML=cfgLevelBtn(levelIdx);$('cfgChaser').innerHTML=cfgChaserBtn(LV,lobby.chaser);$('btnPlay').innerHTML=runHtml('¡A correr!');
- needsEl.innerHTML=needsHtml(LV,lobby.slots.slice(0,n).map(s=>DEFS[s.char]),chEff(LV,lobby.chaser));
- $('lobbySub').innerHTML=RRPad.count>0?`Hasta 6 jugadores en el mismo equipo. Pulsa ${RRPad.html(9)} en un mando para sumarlo; cada mando cambia su propia ave con ${RRPad.html(4)} ${RRPad.html(5)}.`:'Hasta 6 jugadores en el mismo equipo. Conecta un mando (y pulsa un botón) para sumar más jugadores.';
+ $('btnPlay').innerHTML=runHtml('¡A correr!');
+ $('tabLobbyN').textContent=lobby.count;
+ const pad=RRPad.count>0;$('tabPrevGl').innerHTML=pad?RRPad.html(4):'<span class="gl key">Q</span>';$('tabNextGl').innerHTML=pad?RRPad.html(5):'<span class="gl key">E</span>';
+ $('lobbySub').innerHTML=pad?`Hasta 6 jugadores en el mismo equipo. Pulsa ${RRPad.html(9)} en un mando para sumarlo; cada mando cambia su propia ave con ${RRPad.html(6)} ${RRPad.html(7)}, y ${RRPad.html(4)} ${RRPad.html(5)} cambian de pestaña.`:'Hasta 6 jugadores en el mismo equipo. Haz clic en un ave para cambiarla. Conecta un mando (y pulsa un botón) para sumar más jugadores.';
  noteEl.textContent=(lobby.count===1?'Con 1 jugador controlas 2 aves y cambias entre ellas. ':'')+(pads.length?'Mandos conectados: '+pads.map((g,k)=>(k+1)+' · '+RRPad.detect(g).name).join(', ')+'. Los mandos sin jugador manejan a J1; pulsa Start en uno para sumarlo como jugador nuevo.':'Ningún mando conectado (pulsa un botón del mando para que el navegador lo detecte).');
+ $('stageBg').style.backgroundImage=`url(${LV_IMG(LV)})`;
  const devs=[['kb1','Teclado WASD + mandos libres'],['kb2','Teclado der. (flechas)']].concat([0,1,2,3,4,5].map(k=>['gp'+k,'Mando '+(k+1)+(pads[k]?' · '+RRPad.detect(pads[k]).name:' (sin conectar)')]));
- slotsEl.innerHTML=lobby.slots.slice(0,n).map((s,i)=>{const human=i<lobby.count,col=human?PCOLORS[i]:'#8a6a4a',D=DEFS[s.char];
-  const head=human?`<div class="ph"><b>J${i+1}</b><em>${esc(devLabel(s.dev))}</em></div><select data-i="${i}" aria-label="Control del jugador ${i+1}">${devs.map(([v,l])=>`<option value="${v}"${v===s.dev?' selected':''}>${esc(l)}</option>`).join('')}</select>`:`<div class="ph"><b>Compañero</b><em>cambia de ave para usarlo</em></div>`;
-  return`<div class="pslot${i===lobby.active?' act':''}${human?'':' bot'}" style="--pc:${col}">${head}<button type="button" class="pp" data-act="${i}" aria-label="Elegir el ave de ${human?'J'+(i+1):'tu compañero'} (ahora ${esc(D.name)})"><img src="${D.portrait}" alt=""><i>${esc(D.name)}</i></button>
-   <div class="row"><button type="button" class="alt" data-cyc="-1" data-i="${i}" aria-label="Ave anterior">◀</button><button type="button" class="alt" data-rnd="${i}" aria-label="Ave al azar">🎲</button><button type="button" class="alt" data-cyc="1" data-i="${i}" aria-label="Ave siguiente">▶</button></div></div>`;}).join('');
- renderRoster();}
+ slotsEl.innerHTML=lobby.slots.slice(0,n).map((s,i)=>{const human=i<lobby.count,D=DEFS[s.char],o=ORD[i];
+  const tag=human?`<div class="pedtag"><b>J${i+1}</b>${esc(devLabel(s.dev))}</div>`:`<div class="pedtag"><b>IA</b>Compañero</div>`;
+  const sel=human?`<select data-i="${i}" aria-label="Control del jugador ${i+1}">${devs.map(([v,l])=>`<option value="${v}"${v===s.dev?' selected':''}>${esc(l)}</option>`).join('')}</select>`:'';
+  return`<div class="ped${i===0?' me':''}${i===lobby.active?' act':''}${human?'':' bot'}" style="--pc:${slotCol(i)};order:${o};animation-delay:${Math.abs(o)*70}ms">${tag}
+   <button type="button" class="pedbird" data-act="${i}" aria-label="Cambiar el ave de ${human?'J'+(i+1):'tu compañero'} (ahora ${esc(D.name)})"><canvas data-bird="${s.char}" data-key="ped${i}" data-face="${o>0?-1:1}"></canvas></button><i class="pedbase" aria-hidden="true"></i>
+   <div class="pedname">${esc(D.name)}<small>${esc(D.role)}</small></div>
+   <div class="row"><button type="button" class="alt" data-cyc="-1" data-i="${i}" aria-label="Ave anterior">◀</button><button type="button" class="alt" data-rnd="${i}" aria-label="Ave al azar">🎲</button><button type="button" class="alt" data-cyc="1" data-i="${i}" aria-label="Ave siguiente">▶</button></div>${sel}</div>`;}).join('');
+ renderSum();if(lobby.tab==='aves')renderRoster();else if(lobby.tab==='opciones')renderOpc();}
+function renderSum(){const LV=LEVELS[levelIdx],K=CHASERS[chEff(LV,lobby.chaser)],n=Math.max(2,lobby.count);
+ $('hubSum').innerHTML=`<span><img src="${LV_IMG(LV)}" alt="">${esc(LV.sub)} · ${esc(LV.name)}</span>`+(K?`<span><img src="${K.portrait}" alt="">${esc(K.name)}</span>`:'')+
+  `<span>${lobby.slots.slice(0,n).map(s=>`<img src="${DEFS[s.char].portrait}" alt="${esc(DEFS[s.char].name)}">`).join('')}</span>`;}
 function renderRoster(){const n=Math.max(2,lobby.count),act=lobby.active,sel=lobby.slots[act].char,owners={};
  lobby.slots.slice(0,n).forEach((s,i)=>{(owners[s.char]||(owners[s.char]=[])).push(i);});
+ $('whoPick').innerHTML=lobby.slots.slice(0,n).map((s,i)=>`<button type="button" data-who="${i}" class="${i===act?'on':''}" style="--pc:${slotCol(i)}" aria-pressed="${i===act}"><img src="${DEFS[s.char].portrait}" alt="">${slotLab(i)}</button>`).join('');
  $('rosterTitle').textContent='Elige el ave de '+(act<lobby.count?'J'+(act+1):'tu compañero');
- $('roster').style.setProperty('--pc',act<lobby.count?PCOLORS[act]:'#8a6a4a');
- $('roster').innerHTML=rosterHtml(sel,k=>`data-c="${k}"`,null,k=>(owners[k]||[]).map(i=>`<i style="--pc:${i<lobby.count?PCOLORS[i]:'#8a6a4a'}">${i<lobby.count?'J'+(i+1):'C'}</i>`).join(''));
- $('birdInfo').innerHTML=birdInfoHtml(DEFS[sel]);}
-function setBird(i,c){const n=Math.max(2,lobby.count);lobby.touched=true;const other=lobby.slots.findIndex((s,j)=>j!==i&&j<n&&s.char===c);if(other>=0)lobby.slots[other].char=lobby.slots[i].char;lobby.slots[i].char=c;}
-function cycleBird(i,d){const c=d?(lobby.slots[i].char+d+DEFS.length)%DEFS.length:Math.floor(Math.random()*DEFS.length);setBird(i,c);}
-/* LB/RB (o Y al azar) del mando k cambian el ave de su jugador, aunque el foco esté en otra parte */
+ $('roster').style.setProperty('--pc',slotCol(act));
+ $('roster').innerHTML=rosterHtml(sel,k=>`data-c="${k}"`,null,k=>(owners[k]||[]).map(i=>`<i style="--pc:${slotCol(i)}">${slotLab(i)}</i>`).join(''));
+ showBird(sel);}
+/* vitrina de Personajes: el ave seleccionada (o la que se señala) en idle, con sus estadísticas */
+function showBird(k){$('showCv').dataset.bird=k;$('birdInfo').innerHTML=birdInfoHtml(DEFS[k]);const lk=!owns(k);$('showLock').classList.toggle('hide',!lk);if(lk)$('showLock').textContent='🔒 Disponible en la tienda';}
+function lvCardHtml(l,i,sel){const K=CHASERS[l.chaser];return`<button type="button" class="lvbig${i===sel?' on':''}" data-l="${i}" aria-pressed="${i===sel}"><span class="art" style="background-image:url(${LV_IMG(l)})"></span>${K?`<img class="ch" src="${K.portrait}" alt="" title="Lo persigue ${esc(K.name)}">`:''}<span class="txt"><small>${esc(l.sub)} · Escenario ${l.esc}</small>${esc(l.name)}</span></button>`;}
+const lobbyTeam=()=>lobby.slots.slice(0,Math.max(2,lobby.count)).map(s=>DEFS[s.char]);
+function renderOpc(){const LV=LEVELS[levelIdx];$('lvlGrid').innerHTML=LEVELS.map((l,i)=>lvCardHtml(l,i,levelIdx)).join('');
+ $('cfgChaser').innerHTML=cfgChaserBtn(LV,lobby.chaser);$('lvlInfo').innerHTML=levelInfoHtml(levelIdx,lobbyTeam());}
+function setBird(i,c){if(!owns(c))return false;const n=Math.max(2,lobby.count);lobby.touched=true;const other=lobby.slots.findIndex((s,j)=>j!==i&&j<n&&s.char===c);if(other>=0)lobby.slots[other].char=lobby.slots[i].char;lobby.slots[i].char=c;return true;}
+function cycleBird(i,d){const L=DEFS.map((x,k)=>k).filter(owns);let c;
+ if(d){const at=L.indexOf(lobby.slots[i].char);c=L[((at<0?0:at)+d+L.length)%L.length];}else c=L[Math.floor(Math.random()*L.length)];setBird(i,c);}
+/* LT/RT (o X al azar) del mando k cambian el ave de su jugador, aunque el foco esté en otra parte */
 function padCycle(k,d){const n=Math.max(2,lobby.count);let j=lobby.slots.slice(0,lobby.count).findIndex(s=>s.dev==='gp'+k);if(j<0)j=lobby.active;
- lobby.active=Math.min(j,n-1);cycleBird(lobby.active,d);const keep=document.activeElement&&document.activeElement.closest('#lobby')?document.activeElement.id:null;renderLobby();RRAudio.blip();if(keep)refocus('#'+keep);}
+ lobby.active=Math.min(j,n-1);cycleBird(lobby.active,d);const a=document.activeElement,keep=a&&a.closest('#lobby')&&a.id?'#'+a.id:null;renderLobby();RRAudio.blip();if(keep)refocus(keep);}
 slotsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.act!==undefined){lobby.active=+b.dataset.act;renderLobby();refocus(`#roster [data-c="${lobby.slots[lobby.active].char}"]`);return;}
+ if(b.dataset.act!==undefined){lobby.active=+b.dataset.act;setHubTab('aves',1,true);RRAudio.blip('ok');return;}
  const i=+(b.dataset.i??b.dataset.rnd);lobby.active=i;cycleBird(i,b.dataset.rnd!==undefined?0:+b.dataset.cyc);renderLobby();
  refocus(b.dataset.rnd!==undefined?`#slots [data-rnd="${i}"]`:`#slots [data-cyc="${b.dataset.cyc}"][data-i="${i}"]`);});
 slotsEl.addEventListener('change',e=>{const s=e.target.closest('select');if(s){lobby.slots[+s.dataset.i].dev=s.value;renderLobby();refocus(`#slots select[data-i="${s.dataset.i}"]`);}});
-$('roster').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=+b.dataset.c;setBird(lobby.active,c);renderLobby();refocus(`#roster [data-c="${c}"]`);});
-for(const ev of['focusin','mouseover'])$('roster').addEventListener(ev,e=>{const b=e.target.closest('button[data-c]');if(b)$('birdInfo').innerHTML=birdInfoHtml(DEFS[+b.dataset.c]);});
-$('roster').addEventListener('mouseleave',()=>{if(curPanel==='lobby')$('birdInfo').innerHTML=birdInfoHtml(DEFS[lobby.slots[lobby.active].char]);});
+$('whoPick').addEventListener('click',e=>{const b=e.target.closest('button[data-who]');if(!b)return;lobby.active=+b.dataset.who;renderRoster();refocus(`#whoPick [data-who="${lobby.active}"]`);});
+$('roster').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=+b.dataset.c;
+ if(!owns(c)){showBird(c);RRAudio.blip('back');return;} // bloqueada: solo se ve su ficha y el botón de la tienda
+ setBird(lobby.active,c);renderLobby();refocus(`#roster [data-c="${c}"]`);});
+for(const ev of['focusin','mouseover'])$('roster').addEventListener(ev,e=>{const b=e.target.closest('button[data-c]');if(b&&+$('showCv').dataset.bird!==+b.dataset.c)showBird(+b.dataset.c);});
+$('roster').addEventListener('mouseleave',()=>{if(curPanel==='lobby')showBird(lobby.slots[lobby.active].char);});
+$('birdInfo').addEventListener('click',e=>{const b=e.target.closest('button[data-shop]');if(b)openShop(+b.dataset.shop,'lobby');});
+$('lvlGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;levelIdx=+b.dataset.l;RRAudio.blip('ok');renderLobby();refocus(`#lvlGrid [data-l="${levelIdx}"]`);});
+for(const ev of['focusin','mouseover'])$('lvlGrid').addEventListener(ev,e=>{const b=e.target.closest('button[data-l]');if(b)$('lvlInfo').innerHTML=levelInfoHtml(+b.dataset.l,lobbyTeam());});
+$('lvlGrid').addEventListener('mouseleave',()=>{if(curPanel==='lobby')$('lvlInfo').innerHTML=levelInfoHtml(levelIdx,lobbyTeam());});
 $('btnPlay').addEventListener('click',()=>{practice=$('optPractice').checked;loadLevel(()=>realStart());});
-$('cfgLevel').addEventListener('click',()=>openPick('level','local'));$('cfgChaser').addEventListener('click',()=>openPick('chaser','local'));
+$('cfgChaser').addEventListener('click',()=>openPick('chaser','local'));
+
+/* ---------- tienda: las aves que no vienen de serie se compran (por ahora es una compra simulada) ---------- */
+let shopSel=SHOP_BIRDS[0],shopReturn='title';
+function openShop(k,from){shopReturn=from||'title';if(SHOP_BIRDS.includes(k))shopSel=k;renderShop();show('shop');setTimeout(()=>refocus(`#shopGrid [data-k="${shopSel}"]`),40);}
+function renderShop(){const own=SHOP_BIRDS.filter(owns).length;
+ $('shopOwned').innerHTML=`Tienes <b>${own}/${SHOP_BIRDS.length}</b> aves de la tienda`;
+ $('shopGrid').innerHTML=SHOP_BIRDS.map((k,j)=>{const D=DEFS[k],o=owns(k),A=AB[D.ab];
+  return`<button type="button" class="scard${o?' own':''}${k===shopSel?' sel':''}" data-k="${k}" style="--i:${j};--c1:${D.wing};--c2:${D.col}" aria-label="${esc(D.name+', '+D.role+', '+(o?'ya es tuya':copFmt(BIRD_PRICE)))}">${o?'':'<b class="tagnew">Nueva</b>'}<span class="art"><img src="${D.portrait}" alt="" loading="lazy"></span><span class="txt"><small>${esc(D.role)}</small>${esc(D.name)}</span><span class="ab">✨ ${esc(A.n)}</span><span class="price">${o?'✓ Tuya':copFmt(BIRD_PRICE)}</span></button>`;}).join('');
+ renderShopFeat(shopSel);}
+function renderShopFeat(k){const D=DEFS[k],A=AB[D.ab],o=owns(k);
+ $('shopFeat').innerHTML=`<div class="showstage"><span class="ribbon">${o?'✓ En tu bandada':'¡Disponible!'}</span><canvas data-bird="${k}" data-key="shop" aria-hidden="true"></canvas></div>
+  <h3>${esc(D.name)}</h3><div class="who">${esc(D.role)} · ${D.gen==='F'?'hembra':'macho'}</div>
+  <div class="stats">${STAT.map(([l,f,a,b])=>`<span>${l}</span>${pips(f(D),a,b)}`).join('')}</div>
+  <p><i>Habilidad · ${A.n}:</i> ${A.d}${A.ch?' ('+A.ch+' por nido)':''}.</p><p><i>Pasiva:</i> ${esc(D.pas)}.</p>
+  <button type="button" class="buybtn" id="buyBtn" data-k="${k}"${o?' disabled':''}>${o?'✓ Ya es tuya':`🛒 Comprar <small>${copFmt(BIRD_PRICE)}</small>`}</button>`;}
+function celebrate(txt){const box=document.createElement('div');box.className='confetti';const cols=['#ffcf3f','#d23a1f','#3fae49','#2f7bff','#ff8a00','#fff6e2'];
+ for(let i=0;i<80;i++){const p=document.createElement('i');p.style.cssText=`--x:${Math.random()*100}vw;--c:${cols[i%cols.length]};--d:${1.4+Math.random()*1.4}s;--w:${Math.random()*.4}s;--dx:${(Math.random()-.5)*30}vw;--r:${(Math.random()-.5)*1440}deg`;box.append(p);}
+ const t=document.createElement('div');t.className='unlockpop';t.textContent=txt;document.body.append(box,t);setTimeout(()=>{box.remove();t.remove();},3200);}
+$('shopGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;shopSel=+b.dataset.k;for(const c of $('shopGrid').children)c.classList.toggle('sel',c===b);renderShopFeat(shopSel);RRAudio.blip('ok');
+ if(!owns(shopSel))setTimeout(()=>refocus('#buyBtn'),20);});
+for(const ev of['focusin','mouseover'])$('shopGrid').addEventListener(ev,e=>{const b=e.target.closest('button[data-k]');if(b&&+$('buyBtn').dataset.k!==+b.dataset.k)renderShopFeat(+b.dataset.k);});
+$('shopGrid').addEventListener('mouseleave',()=>{if(curPanel==='shop')renderShopFeat(shopSel);});
+$('shopFeat').addEventListener('click',e=>{const b=e.target.closest('#buyBtn');if(!b||b.disabled)return;const k=+b.dataset.k,D=DEFS[k];
+ askConfirm('¿Comprar a '+D.name+'?',D.name+' ('+D.role+') se une a tu bandada por '+copFmt(BIRD_PRICE)+'. Prototipo: la compra es simulada y no se cobra dinero real.','Comprar','Cancelar',()=>{
+  buyBird(k);shopSel=k;show('shop');renderShop();idleBirds.delete('shop');celebrate('¡'+D.name+' se une a la bandada!');RRAudio.blip('ok');renderLobby();setTimeout(()=>refocus(`#shopGrid [data-k="${k}"]`),40);});});
+$('shopBack').addEventListener('click',goBack);
+$('shopReset').addEventListener('click',()=>askConfirm('¿Reiniciar las compras?','Las aves compradas en esta cuenta vuelven a quedar bloqueadas (solo para pruebas).','Reiniciar','Cancelar',()=>{resetPurchases();show('shop');renderShop();renderLobby();}));
+$('mShop').addEventListener('click',()=>openShop(undefined,'title'));
+
+/* ---------- aves animadas en los menús (lobby, personajes y tienda): el idle se dibuja con el mismo motor del juego ---------- */
+const idleBirds=new Map(),IDLE_OFF=-100000;let idleErr=false;
+const easeBack=k=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
+function drawIdleCanvas(cv,now){const di=+cv.dataset.bird,D=DEFS[di];if(!D)return;
+ const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(w*dpr),H=Math.round(h*dpr);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+ const key=cv.dataset.key||'';let o=idleBirds.get(key);if(!o||o.di!==di){o={di,c:makeChicken(0,di),t0:now};idleBirds.set(key,o);}
+ const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+ const c=o.c,F=D.frames.idle||{},Hh=F.h||62,Wd=F.w||Hh,k=Math.min(1,(now-o.t0)/.55),pop=k<1?Math.max(.01,easeBack(k)):1,sc=Math.min(H*.8/Hh,W*.82/Wd)*pop,gy=H*.93;
+ g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(W/2,gy,Math.max(1,Wd*sc*.42),Math.max(1,Wd*sc*.09),0,0,Math.PI*2);g.fill();
+ c.st='idle';c.anim=now;c._rst='idle';c._rt0=clock;c.face=cv.dataset.face==='-1'?-1:1;c.x=IDLE_OFF;c.y=-R;
+ const sv=ctx;ctx=g;try{ctx.save();ctx.translate(W/2,gy);ctx.scale(sc,sc);ctx.translate(-IDLE_OFF,0);drawChicken(c);ctx.restore();}
+ catch(err){if(!idleErr){idleErr=true;console.warn('[menú] no se pudo dibujar el ave',D.name,err);}}finally{ctx=sv;}}
+function idleLoop(now){requestAnimationFrame(idleLoop);if(ov.classList.contains('hide')||!['lobby','shop','room'].includes(curPanel))return;
+ const t=now/1000;for(const cv of panels[curPanel].querySelectorAll('canvas[data-bird]'))if(cv.offsetParent!==null)drawIdleCanvas(cv,t);}
+requestAnimationFrame(idleLoop);
+
 
 /* ---------- pantallas propias de escenario y perseguidor (se abren desde la selección de personajes) ---------- */
 // perseguidores desbloqueados: se guardan en el navegador al ganar un nivel que trae a ese perseguidor
@@ -2520,7 +2841,7 @@ $('reconCancel').addEventListener('click',cancelReconnect);
 /* ---------- online: salas P2P ---------- */
 const room={players:[],level:0,chaser:'nivel',practice:false,started:false,hostAlias:''};
 const myAlias=()=>{const p=RRConfig.active();return p?p.alias:'Invitado';};
-const myFav=()=>{const p=RRConfig.active();return p?p.fav:2;};
+const myFav=()=>{const p=RRConfig.active();return p&&owns(p.fav)?p.fav:2;};
 // ficha por navegador: si el mismo navegador entra otra vez a la sala, reemplaza su entrada en vez de sumar otra
 const netTok=(()=>{let t=null;try{t=localStorage.getItem('rrr.netTok');if(!t||!/^[a-z0-9]{8,24}$/.test(t)){t=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,16);localStorage.setItem('rrr.netTok',t);}}catch(e){t=t||Math.random().toString(36).slice(2,14);}return t;})();
 const seenAt={};let sweepT=0,pingT=0;
@@ -2545,7 +2866,7 @@ $('roomLeave').addEventListener('click',()=>leaveRoom());
 $('roomCopy').addEventListener('click',()=>{const c=RRNet.code||'';if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>{$('roomNote').textContent='Código '+c+' copiado.';}).catch(()=>{$('roomNote').textContent='Código: '+c;});});
 function lobbyMsg(){return{t:'lobby',players:room.players.map(p=>({id:p.id,alias:p.alias,char:p.char,ready:p.ready,v:p.voz?1:0,m:p.mic===false?0:1})),level:room.level,chaser:room.chaser,practice:room.practice,started:room.started};}
 function broadcastLobby(){if(netRole()!=='host')return;RRNet.broadcast(lobbyMsg());if(curPanel==='room')renderRoom();voiceRoster();}
-function freeChar(want){const used=new Set(room.players.map(p=>p.char));if(!used.has(want))return want;for(let k=0;k<DEFS.length;k++)if(!used.has(k))return k;return want;}
+function freeChar(want){const used=new Set(room.players.map(p=>p.char));if(!used.has(want))return want;for(const k of[...FREE_BIRDS,...DEFS.keys()])if(!used.has(k))return k;return want;}
 function uniqueAlias(a){let n=a,k=2;while(room.players.some(p=>p.alias.toLowerCase()===n.toLowerCase()))n=a.slice(0,13)+' '+(k++);return n;}
 function hostMsg(id,d){
  seenAt[id]=performance.now();if(d.t==='ping')return;
@@ -2618,7 +2939,7 @@ function renderRoom(){const host=netRole()==='host';$('roomCode').textContent=RR
  const me=room.players.find(p=>p.id===myId),taken=new Set(room.players.filter(p=>p!==me).map(p=>p.char));
  const owner={};room.players.forEach((p,i)=>{owner[p.char]=i;});
  $('roomChars').innerHTML=rosterHtml(me?me.char:-1,k=>`data-c="${k}"`,taken,k=>owner[k]!==undefined?`<i style="--pc:${PCOLORS[owner[k]]}">${esc(room.players[owner[k]].alias.slice(0,6))}</i>`:'');
- $('roomChars').style.setProperty('--pc',PCOLORS[Math.max(0,room.players.indexOf(me))]);$('roomCharInfo').innerHTML=me?birdInfoHtml(DEFS[me.char]):'';
+ $('roomChars').style.setProperty('--pc',PCOLORS[Math.max(0,room.players.indexOf(me))]);$('roomCharInfo').innerHTML=me?birdInfoHtml(DEFS[me.char],'room'):'';
  const others=room.players.filter(p=>p.id!=='host');$('roomStart').classList.toggle('hide',!host);$('roomReady').classList.toggle('hide',host);
  const allReady=others.every(p=>p.ready);$('roomStart').disabled=!allReady;$('roomStart').innerHTML=runHtml(allReady?'¡A correr!':'Esperando a que estén listos');
  if(!host&&me)$('roomReady').innerHTML=runHtml(me.ready?'Ya no estoy listo':'¡Estoy listo!');
@@ -2626,13 +2947,14 @@ function renderRoom(){const host=netRole()==='host';$('roomCode').textContent=RR
 $('roomCfgLevel').addEventListener('click',()=>openPick('level','room'));$('roomCfgChaser').addEventListener('click',()=>openPick('chaser','room'));
 $('roomPractice').addEventListener('change',e=>{room.practice=e.target.checked;broadcastLobby();});
 $('roomChars').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=+b.dataset.c;
+ if(!owns(c)){$('roomCharInfo').innerHTML=birdInfoHtml(DEFS[c],'room');RRAudio.blip('back');return;}
  if(netRole()==='host'){if(!room.players.some(p=>p.id!=='host'&&p.char===c)){room.players[0].char=c;broadcastLobby();}}else RRNet.toHost({t:'pick',char:c});});
 $('roomReady').addEventListener('click',()=>{const me=room.players.find(p=>p.id===RRNet.myId);RRNet.toHost({t:'ready',v:!(me&&me.ready)});});
 $('roomStart').addEventListener('click',hostStart);
-for(const ev of['focusin','mouseover'])$('roomChars').addEventListener(ev,e=>{const b=e.target.closest('button[data-c]');if(b)$('roomCharInfo').innerHTML=birdInfoHtml(DEFS[+b.dataset.c]);});
+for(const ev of['focusin','mouseover'])$('roomChars').addEventListener(ev,e=>{const b=e.target.closest('button[data-c]');if(b)$('roomCharInfo').innerHTML=birdInfoHtml(DEFS[+b.dataset.c],'room');});
 /* LB/RB en la sala: la siguiente ave libre */
 function roomCycle(d){const myId=netRole()==='host'?'host':RRNet.myId,me=room.players.find(p=>p.id===myId);if(!me)return;const used=new Set(room.players.filter(p=>p!==me).map(p=>p.char));
- let c=me.char;for(let k=0;k<DEFS.length;k++){c=(c+d+DEFS.length)%DEFS.length;if(!used.has(c))break;}
+ let c=me.char;for(let k=0;k<DEFS.length;k++){c=(c+d+DEFS.length)%DEFS.length;if(!used.has(c)&&owns(c))break;}
  if(netRole()==='host'){me.char=c;broadcastLobby();}else RRNet.toHost({t:'pick',char:c});RRAudio.blip();}
 /* ---------- chat de voz ---------- */
 // avisa al anfitrión (y por él a todos) de si tengo el chat activado y el micrófono abierto
@@ -2801,8 +3123,37 @@ addEventListener('keydown',e=>{if(!bindCap||bindCap.kind!=='key')return;e.preven
 addEventListener('keydown',e=>{if(bindCap&&bindCap.kind==='pad'&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();bindCap=null;renderOptions();}},true);
 document.addEventListener('fullscreenchange',()=>{RRConfig.settings.video.full=!!document.fullscreenElement;RRConfig.saveSettings();setTimeout(resize,50);if(curPanel==='options'&&optTab==='video')renderOptions();});
 
+/* ---------- arranque: logo de Renderk Studio → video de introducción → pantalla de inicio ---------- */
+const INTRO_SRC='video/Intro%20Run%20Rooster%20Run.mp4',introVid=$('introVid');
+let bootTimer=0,introBad=false,bootDone=false;
+function bootHints(){const pad=RRPad.count>0,A=RRPad.html(RRPad.confirmIdx());$('studioHint').innerHTML=(pad?A:'<span class="gl key">Enter</span>')+' Saltar';$('introSkipGl').innerHTML=pad?A:'<span class="gl key">Enter</span>';}
+function bootStudio(){show('studio');bootHints();const st=panels.studio;st.classList.remove('go','out');void st.offsetWidth;st.classList.add('go');
+ introVid.preload='auto';introVid.src=INTRO_SRC;try{introVid.load();}catch(e){}
+ clearTimeout(bootTimer);bootTimer=setTimeout(leaveStudio,3700);}
+function leaveStudio(){if(curPanel!=='studio'||panels.studio.classList.contains('out'))return;clearTimeout(bootTimer);panels.studio.classList.add('out');bootTimer=setTimeout(playIntro,500);}
+function playIntro(){if(curPanel!=='studio')return;panels.studio.classList.remove('out');if(introBad){toPress();return;}
+ show('intro');bootHints();$('introSound').classList.add('hide');$('introProg').style.width='0';
+ try{introVid.currentTime=0;}catch(e){}introVid.muted=false;introVid.volume=Math.max(0,Math.min(1,RRConfig.settings.audio.master));
+ // sin un clic previo el navegador no deja reproducir con sonido: se reproduce en silencio y se ofrece activar el sonido
+ const pr=introVid.play();if(pr&&pr.catch)pr.catch(()=>{if(curPanel!=='intro')return;introVid.muted=true;$('introSound').classList.remove('hide');introVid.play().catch(()=>toPress());});
+ clearTimeout(bootTimer);bootTimer=setTimeout(()=>{if(curPanel==='intro'&&introVid.currentTime<.05)endIntro();},8000);}
+function endIntro(){if(curPanel!=='intro'||panels.intro.classList.contains('out'))return;clearTimeout(bootTimer);panels.intro.classList.add('out');setTimeout(toPress,550);}
+function toPress(){clearTimeout(bootTimer);try{introVid.pause();introVid.removeAttribute('src');introVid.load();}catch(e){}panels.intro.classList.remove('out');bootDone=true;if(PANELS[curPanel]==='press')show('press');}
+function bootSkip(){if(curPanel==='studio')leaveStudio();else if(curPanel==='intro')endIntro();}
+introVid.addEventListener('ended',endIntro);
+introVid.addEventListener('error',()=>{if(!introVid.getAttribute('src'))return;introBad=true;if(curPanel==='intro')toPress();});
+introVid.addEventListener('timeupdate',()=>{if(introVid.duration)$('introProg').style.width=(introVid.currentTime/introVid.duration*100).toFixed(2)+'%';});
+const unmuteIntro=()=>{introVid.muted=false;$('introSound').classList.add('hide');};
+$('introSkip').addEventListener('click',e=>{e.stopPropagation();endIntro();});
+$('introSound').addEventListener('click',e=>{e.stopPropagation();unmuteIntro();});
+introVid.addEventListener('pointerdown',()=>{if(introVid.muted)unmuteIntro();});
+panels.studio.addEventListener('pointerdown',leaveStudio);
+addEventListener('keydown',e=>{if(curPanel!=='studio'&&curPanel!=='intro')return;
+ if(['Enter','NumpadEnter','Space','Escape'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)bootSkip();}
+ else if(e.code==='KeyM'&&curPanel==='intro'){introVid.muted=!introVid.muted;$('introSound').classList.toggle('hide',!introVid.muted);}},true);
+
 /* ---------- arranque ---------- */
-renderTitle();renderHints();renderLobby();show('press');
+renderTitle();renderHints();renderLobby();if(location.hash==='#debug')show('press');else bootStudio();
 requestAnimationFrame(frame);
 // gancho de pruebas automáticas: solo con #debug en la URL
 if(location.hash==='#debug')window.RRR={
