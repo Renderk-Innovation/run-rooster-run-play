@@ -60,5 +60,17 @@ function tick(dt,danger,near){
 const unlock=()=>{ctx();if(blocked)resume();};
 addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
 
-window.RRAudio={play,stop,resume,applyVolume,current,tick,blip,heartbeat,step,TRACKS,_endForTest(){if(cur)cur.els[cur.idx].dispatchEvent(new Event('ended'));},get blocked(){return blocked;}};
+/* título de inicio: caída con silbido y tres impactos (estruendo) sincronizados con los rebotes de titleBounce (2.4 s) */
+function slam(t,vol,big){const a=ctx(),v=cfg().master*cfg().sfx*vol;if(!a||v<=.002)return;
+ const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
+ s.buffer=noise;f.type='lowpass';f.frequency.value=big?900:520;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+(big?.45:.2));s.connect(f).connect(g).connect(a.destination);s.start(t);s.stop(t+.5);
+ thump(t,big?46:64,v*(big?1.1:.7),big?.4:.22);}
+function titleDrop(){const a=ctx();if(!a)return;const v=cfg().master*cfg().sfx;if(v<=.002)return;const t0=a.currentTime+.02;
+ // silbido de caída: ruido con filtro que sube de tono hasta el primer golpe
+ const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=noise;f.type='bandpass';f.Q.value=.8;
+ f.frequency.setValueAtTime(300,t0);f.frequency.exponentialRampToValueAtTime(2400,t0+.72);
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v*.35,t0+.1);g.gain.linearRampToValueAtTime(0,t0+.76);
+ s.connect(f).connect(g).connect(a.destination);s.start(t0);s.stop(t0+.8);
+ slam(t0+.77,.95,true);slam(t0+1.58,.5,false);slam(t0+2.06,.3,false);}
+window.RRAudio={titleDrop,play,stop,resume,applyVolume,current,tick,blip,heartbeat,step,TRACKS,_endForTest(){if(cur)cur.els[cur.idx].dispatchEvent(new Event('ended'));},get blocked(){return blocked;}};
 })();

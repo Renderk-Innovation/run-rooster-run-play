@@ -43,16 +43,17 @@ async function hashPin(pin){const txt='rrr-pin:'+pin;
  try{if(crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}}catch(e){}
  let h=2166136261;for(let i=0;i<txt.length;i++){h^=txt.charCodeAt(i);h=Math.imul(h,16777619);}return'f'+(h>>>0).toString(16);}
 function persist(){save('profiles',profiles);save('active',activeId);}
-async function createProfile(alias,pin,fav){alias=cleanAlias(alias);const err=aliasError(alias);if(err)throw new Error(err);
+const cleanCountry=c=>typeof c==='string'&&/^[a-z]{2}$/.test(c)?c:null;
+async function createProfile(alias,pin,fav,country){alias=cleanAlias(alias);const err=aliasError(alias);if(err)throw new Error(err);
  if(pin&&!/^\d{4}$/.test(pin))throw new Error('El PIN debe tener 4 números.');
- const p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),alias,fav:fav|0,pin:pin?await hashPin(pin):null,created:Date.now()};
+ const p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),alias,fav:fav|0,country:cleanCountry(country),pin:pin?await hashPin(pin):null,created:Date.now()};
  profiles.push(p);activeId=p.id;persist();return p;}
 async function selectProfile(id,pin){const p=profiles.find(q=>q.id===id);if(!p)throw new Error('Perfil no encontrado.');
  if(p.pin&&(await hashPin(pin||''))!==p.pin)throw new Error('PIN incorrecto.');activeId=id;persist();return p;}
 function removeProfile(id){profiles=profiles.filter(p=>p.id!==id);if(activeId===id)activeId=null;persist();}
-function updateProfile(id,ch){const p=profiles.find(q=>q.id===id);if(!p)return;if(ch.alias!==undefined){const a=cleanAlias(ch.alias);if(a.toLowerCase()!==p.alias.toLowerCase()){const e=aliasError(a);if(e)throw new Error(e);}p.alias=a;}if(ch.fav!==undefined)p.fav=ch.fav|0;persist();}
+function updateProfile(id,ch){const p=profiles.find(q=>q.id===id);if(!p)return;if(ch.alias!==undefined){const a=cleanAlias(ch.alias);if(a.toLowerCase()!==p.alias.toLowerCase()){const e=aliasError(a);if(e)throw new Error(e);}p.alias=a;}if(ch.fav!==undefined)p.fav=ch.fav|0;if(ch.country!==undefined)p.country=cleanCountry(ch.country);persist();}
 const active=()=>profiles.find(p=>p.id===activeId)||null;
 
 window.RRConfig={settings,saveSettings,resetSection,KEY_ACTIONS,SYS_ACTIONS,PAD_ACTIONS,keyLabel,padLabel,hasKey,
- profiles:()=>profiles.slice(),active,createProfile,selectProfile,removeProfile,updateProfile,aliasError,cleanAlias};
+ profiles:()=>profiles.slice(),active,createProfile,selectProfile,removeProfile,updateProfile,aliasError,cleanAlias,cleanCountry};
 })();

@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Run Rooster Run">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Run Rooster Run!</title>
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
@@ -266,6 +270,9 @@ html.pad .kbonly{display:none}html.pad .padonly{display:inline}
 .introui button{display:inline-flex;align-items:center;gap:8px;font-size:clamp(16px,1.8vw,20px);padding:7px 18px;min-height:44px;background:rgba(255,246,226,.92);box-shadow:0 4px 0 #1b1b1b}
 .introui button:hover{background:#ffcf3f}
 .introui .gl{font-size:15px;margin:0}
+.introwait{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.55);color:#fff3d6;text-align:center;cursor:pointer;animation:bl 1.6s ease-in-out infinite}
+.introwait b{font:400 clamp(24px,4vw,44px) "Lilita One",system-ui;color:#ffcf3f;-webkit-text-stroke:1.5px #1b1b1b;text-shadow:3px 4px 0 #1b1b1b}
+.introwait span{font:800 clamp(14px,1.6vw,18px) Nunito,sans-serif;color:#ffe9c2}
 .introbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.12);z-index:2}
 .introbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcf3f,#ff8a00)}
 @media (prefers-reduced-motion:reduce){.boot,#studio.go *{animation:none!important;opacity:1!important}}
@@ -276,6 +283,11 @@ html.pad .kbonly{display:none}html.pad .padonly{display:inline}
 .hub h2{color:#ffd978;text-shadow:0 2px 0 #1b1b1b;margin:4px 0 8px}
 .hub .sub,.hub .note,.hub .fine{color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b;margin:0}
 .hub .check{color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b}
+.hub .card{color:#3b2010;text-shadow:none;background:linear-gradient(#fff6e2,#f3e2bd);border:4px solid #1b1b1b;box-shadow:0 7px 0 #1b1b1b;padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
+.hub .card h2{color:#d23a1f;text-shadow:none;margin:0;font-size:clamp(22px,2.6vw,30px)}
+.hub .card p{margin:0;font:700 14px/1.4 Nunito,sans-serif;color:#3b2010;text-shadow:none}
+.hub .card .field{color:#3b2010;text-shadow:none}
+.hub .card button{margin-top:auto}
 .hub :is(.binfo,.needs,.cfgcard,.lvbig,.chbig){color:#3b2010}
 .hubtop{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;padding:12px clamp(12px,2.4vw,30px);background:linear-gradient(rgba(18,8,2,.97),rgba(18,8,2,.82));border-bottom:4px solid #1b1b1b;box-shadow:0 3px 0 rgba(232,207,138,.35),0 10px 30px rgba(0,0,0,.4)}
 .hubtop .plank{justify-self:start;margin:0}
@@ -321,6 +333,13 @@ html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
 .ped .row button{flex:1;font-size:16px;padding:2px 0;min-height:38px;box-shadow:0 3px 0 #1b1b1b}
 .ped select{width:100%;color:#3b2010;font:800 12px Nunito,sans-serif;min-height:32px;border:3px solid #1b1b1b;border-radius:8px;background:#fff6e2}
 .ped.bot .pedtag{border-style:dashed}
+.pedtag .devsvg{width:24px;height:16px;flex:none;color:#fff}
+.pedtag .devsvg.dim{opacity:.4}
+.pedtag{display:flex;align-items:center;gap:6px}
+.devpick{display:flex;align-items:center;gap:10px;font:800 15px Nunito,sans-serif;color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b;margin:0 0 6px}
+.devpick b{font:400 18px "Lilita One",system-ui;color:#ffcf3f}
+.devpick select{min-width:260px;min-height:40px;font:800 15px Nunito,sans-serif;color:#3b2010;background:#fff6e2;border:3px solid #1b1b1b;border-radius:10px;padding:2px 8px}
+.devpick select:disabled{opacity:.5}
 .ped.act .pedbase{opacity:1}
 .ped.act .pedname{color:#ffcf3f}
 .stagehint{position:relative;z-index:1;text-align:center;font:800 13px Nunito,sans-serif;color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b;margin:0 0 10px;padding:0 12px}
@@ -346,6 +365,16 @@ html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
 .binfo .locknote b{font:400 18px "Lilita One",system-ui;color:#ffcf3f}
 .binfo .locknote button{align-self:flex-start;font-size:16px;padding:4px 14px;min-height:38px;background:linear-gradient(#ffe06a,#f2a22a);box-shadow:0 3px 0 #1b1b1b}
 /* opciones */
+/* opciones: pantalla completa, ajustes en filas dentro de una tarjeta */
+.opts .optpane{gap:12px;max-width:1100px;width:100%;margin:0 auto}
+.opts .optcard{gap:14px;padding:18px clamp(14px,2vw,26px)}
+.opts .optgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,340px);gap:12px 22px;align-items:center}
+.opts .optgrid label{font:800 15px/1.3 Nunito,sans-serif;color:#3b2010}
+.opts .optgrid select{width:100%;color:#3b2010;background:#fffdf6;border:3px solid #1b1b1b;border-radius:10px;padding:8px 10px;font:700 15px Nunito,sans-serif}
+.opts .optgrid input[type=range]{width:100%}
+.opts .optcard h2{margin:6px 0 0}
+.opts .optcard .btns{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:700px){.opts .optgrid{grid-template-columns:1fr}.opts .hubtop{grid-template-columns:minmax(0,1fr)}.opts .hubtabs{flex-wrap:wrap;gap:6px}.opts .hubtabs button{min-height:40px;font-size:16px;padding:5px 10px}}
 .opcgrid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:16px;align-items:start}
 @media (max-width:900px){.opcgrid{grid-template-columns:1fr}}
 .opcside{position:sticky;top:0;display:flex;flex-direction:column;gap:10px}
@@ -353,11 +382,90 @@ html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
 .menu .shopbtn{position:relative;background:linear-gradient(#ffe06a,#f2a22a 60%,#d9821c);box-shadow:0 6px 0 #1b1b1b,0 0 24px rgba(255,200,60,.55)}
 .menu .shopbtn .newtag{position:absolute;top:-12px;right:-10px;font:400 14px "Lilita One",system-ui;background:#d23a1f;color:#fff;border:3px solid #1b1b1b;border-radius:999px;padding:1px 9px;transform:rotate(8deg);animation:tagPulse 1.6s ease-in-out infinite;-webkit-text-stroke:0}
 @keyframes tagPulse{50%{transform:rotate(8deg) scale(1.12)}}
+
+/* ---------- teléfono y tableta: controles en pantalla, márgenes seguros y ajuste a la pantalla ---------- */
+.touchpad{display:none;position:fixed;inset:0;z-index:6;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
+html.touchui.playing .touchpad{display:block}
+.tgroup{position:absolute;display:flex;gap:clamp(8px,2vw,16px);pointer-events:none}
+.tgroup.tl{left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));align-items:flex-end}
+.tgroup.tr{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));flex-wrap:wrap;justify-content:flex-end;align-items:flex-end;max-width:54vw}
+.tgroup.tt{top:max(10px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;gap:8px}
+.tbtn{pointer-events:auto;touch-action:none;width:clamp(44px,min(8.5vw,15vh),80px);height:clamp(44px,min(8.5vw,15vh),80px);border-radius:50%;border:4px solid rgba(27,27,27,.85);background:rgba(255,246,226,.28);color:#fff;font:400 clamp(20px,3vw,28px) "Lilita One",system-ui;text-shadow:0 2px 0 #1b1b1b;box-shadow:0 5px 0 rgba(27,27,27,.7),inset 0 0 14px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;padding:0;min-height:0;transform:none;-webkit-text-stroke:0}
+.tbtn.on,.tbtn:active{background:rgba(255,207,63,.75);transform:translateY(3px);box-shadow:0 2px 0 rgba(27,27,27,.7)}
+.tbtn.tbig{width:clamp(56px,min(11vw,21vh),104px);height:clamp(56px,min(11vw,21vh),104px);font-size:clamp(24px,min(4vw,7vh),38px);background:rgba(255,207,63,.4)}
+.tbtn.tsm{width:clamp(40px,min(6.5vw,11vh),58px);height:clamp(40px,min(6.5vw,11vh),58px);font-size:clamp(15px,min(2.2vw,4vh),22px);background:rgba(20,10,5,.45)}
+.tbtn.tj{order:1}.tbtn.tdown{order:2}.tbtn.tpush{order:3}.tbtn.thit{order:4}.tbtn.tab{order:5}
+html.touchui #ov{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+html.touchui .menu button,html.touchui .hubtabs button,html.touchui .roster .rt,html.touchui .cfgcard{min-height:48px}
+html.touchui .sign,html.touchui .screen{max-width:100%}
+/* ---------- jugar online a pantalla completa ---------- */
+.codechip{display:inline-flex;align-items:center;gap:10px;background:#1b1b1b;color:#ffcf3f;border:3px solid #ffcf3f;border-radius:12px;padding:4px 14px;min-height:48px;box-shadow:0 4px 0 #000;-webkit-text-stroke:0;transform:none}
+.hubtop .codechip,.codechip{background:#1b1b1b;color:#ffcf3f}
+.codechip small{font:800 12px Nunito,sans-serif;color:#ffe9c2;text-transform:uppercase;letter-spacing:.08em}
+.codechip b{font:400 clamp(20px,2.4vw,30px) "Lilita One",system-ui;letter-spacing:.2em;color:#ffcf3f}
+.codechip:hover{background:#2a2a2a}
+.roomcfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+ul.stage{flex:1;position:relative;z-index:1;list-style:none;margin:0;padding:10px clamp(8px,2vw,24px) 14px;display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.2vw,18px);flex-wrap:nowrap;min-width:0}
+.rstage{list-style:none}
+.rstage.talk .pedbird canvas{filter:drop-shadow(0 0 12px #3fd56a) drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.rstage .vbadge{position:absolute;top:0;right:4px;font-size:20px;filter:drop-shadow(0 2px 0 #1b1b1b)}
+.rstage .pedname small.st{display:block;font:800 12px Nunito,sans-serif;color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b}
+.rstage .pedname small.st.ok{color:#8dff9b}
+/* ---------- cuenta y alias a pantalla completa ---------- */
+.acc .accmain{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,460px);gap:18px;padding:16px clamp(12px,2.4vw,30px);align-items:start;overflow:auto;min-height:0}
+@media (max-width:900px){.acc .accmain{grid-template-columns:1fr}}
+.accleft,.accright{background:linear-gradient(#fff6e2,#f3e2bd);color:#3b2010;border:5px solid #1b1b1b;border-radius:20px;box-shadow:0 8px 0 #1b1b1b,0 0 30px rgba(255,200,60,.2);padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.accleft h2,.accright h2{margin:0;color:#d23a1f;text-shadow:none;-webkit-text-stroke:0;font-size:clamp(22px,2.6vw,30px)}
+.acc .field{color:#3b2010;text-shadow:none;font:800 14px Nunito,sans-serif;gap:6px}
+.acc .field span small{font-weight:700;color:#7a3a12}
+.acc .field input{font:800 20px Nunito,sans-serif;min-height:48px;background:#fff;border-radius:10px}
+.acc .osk{margin-top:0}
+.acc .note{font:800 13.5px Nunito,sans-serif;color:#9a3a12;margin:0;min-height:20px}
+.accbtns{display:flex;gap:10px;flex-wrap:wrap}
+.accbtns button{font-size:20px;padding:8px 18px;min-height:48px}
+.accbtns button.alt{background:#fff6e2}
+.proflist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:0}
+.prof{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:4px solid #1b1b1b;border-radius:16px;padding:10px;box-shadow:0 5px 0 #1b1b1b;color:#3b2010}
+.prof.on{background:linear-gradient(#d9f7c4,#b6e99a);border-color:#2c7a33}
+.prof img{width:64px;height:64px;object-fit:cover;border:3px solid #1b1b1b;border-radius:12px;background:#f7efd9}
+/* banderas en círculo (perfil, cuentas, sala online) y selector de país */
+.flagc{display:inline-block;flex:none;width:1.25em;height:1.25em;border-radius:50%;background:#ddd center/cover no-repeat;border:2px solid #1b1b1b;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.35);vertical-align:-.25em;margin-right:.35em}
+.flagc.big{width:44px;height:44px;margin:0;border-width:3px}
+.flagc.none{display:inline-flex;align-items:center;justify-content:center;background:#f3e2bd;font:400 22px "Lilita One",system-ui;color:#7a3a12;font-style:normal}
+.pav{position:relative;flex:none;display:inline-block;line-height:0}
+.pav .flagc.badge{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;margin:0;border-width:3px}
+#profileChip .flagc{width:24px;height:24px}
+.pedtag .flagc{width:18px;height:18px;margin:0 2px 0 0;border-width:2px}
+.ctypick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctycur{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 200px}
+.ctycur b{font:400 22px/1.1 "Lilita One",system-ui;color:#3b2010}
+.ctypick input{flex:1 1 180px;min-width:0}
+.ctygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:min(34vh,260px);overflow:auto;padding:6px;margin-top:4px;background:rgba(59,32,16,.08);border:3px solid #1b1b1b;border-radius:12px;overscroll-behavior:contain}
+.ctygrid h3{grid-column:1/-1;margin:6px 2px 0;font:400 16px "Lilita One",system-ui;color:#d23a1f}
+.ctygrid .ctynone{grid-column:1/-1;margin:8px}
+.ctychip{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 8px;margin:0;text-align:left;font:800 14px/1.15 Nunito,sans-serif;color:#3b2010;background:#fffdf6;border:3px solid #1b1b1b;border-radius:999px;box-shadow:0 3px 0 #1b1b1b;-webkit-text-stroke:0;text-shadow:none}
+.ctychip .flagc{width:28px;height:28px;margin:0}
+.ctychip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctychip:hover{background:#fff1c9}
+.ctychip.on{background:linear-gradient(#ffe06a,#f2a22a);box-shadow:0 3px 0 #1b1b1b,0 0 0 3px #fff6e2 inset}
+.prof b{flex:1;min-width:0;font:400 22px/1.05 "Lilita One",system-ui;color:#3b2010;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof .on-tag{font:800 12px Nunito,sans-serif;color:#2c7a33;display:block}
+.prof button{font-size:15px;padding:4px 12px;min-height:38px;box-shadow:0 3px 0 #1b1b1b}
+.favgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:min(34vh,300px);overflow:auto;padding:4px}
+.favchip{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 4px 6px;background:#fff;border:3px solid #c9b38a;border-radius:12px;box-shadow:0 3px 0 #1b1b1b;font:800 11.5px Nunito,sans-serif;color:#3b2010;min-height:0}
+.favchip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:2px solid #1b1b1b;background:#f7efd9}
+.favchip.on{border-color:#ffcf3f;background:#ffe9a6;box-shadow:0 0 0 3px #ffcf3f,0 3px 0 #1b1b1b}
+.favchip.locked img{filter:grayscale(.9) brightness(.6)}
+.favchip .lk{position:absolute;top:6px;right:6px;font-size:14px;background:#fff6e2;border:2px solid #1b1b1b;border-radius:8px;padding:0 2px}
+.favchip:disabled{opacity:.85}
+html.navmode .favchip.nf{transform:scale(1.04)}
 /* ---------- tienda ---------- */
 .shop{background:radial-gradient(ellipse at 30% 0,rgba(255,200,90,.25),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(210,58,31,.22),transparent 50%),linear-gradient(rgba(26,12,4,.7),rgba(12,5,1,.95)),url(tex/wood.jpg) center/420px}
 .shoptop .coins{justify-self:end;display:flex;align-items:center;gap:8px;font:800 14px Nunito,sans-serif;color:#ffe9c2}
 .shoptop .coins b{font:400 20px "Lilita One",system-ui;color:#ffcf3f;text-shadow:0 2px 0 #1b1b1b}
 .shoptop .shoptitle{justify-self:center;font:400 clamp(15px,1.6vw,18px) "Lilita One",system-ui;color:#ffe9c2;text-align:center;text-shadow:0 2px 0 #1b1b1b;margin:0}
+/* cuenta en teléfono: título arriba, subtítulo debajo, sin que la tabla se monte sobre el texto */
+@media (max-width:620px){.acc .hubtop{grid-template-columns:minmax(0,1fr) auto}.acc .hubtop .shoptitle{grid-column:1/-1;justify-self:start;text-align:left;font-size:14px}}
 .shopmain{flex:1;display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:18px;align-items:start;padding:16px clamp(12px,2.4vw,30px) 8px}
 @media (max-width:900px){.shopmain{grid-template-columns:1fr}}
 .shopfeat{position:sticky;top:0;display:flex;flex-direction:column;gap:10px;background:linear-gradient(#fff6e2,#f3e2bd);color:#3b2010;border:5px solid #1b1b1b;border-radius:20px;padding:12px;box-shadow:0 8px 0 #1b1b1b,0 0 40px rgba(255,200,60,.25)}
@@ -497,10 +605,11 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
     <div class="studiologo"><i class="glow" aria-hidden="true"></i><img src="img/renderk.webp" alt="Renderk Studio"><i class="sweep" aria-hidden="true"></i></div>
     <p class="studiotxt">presenta</p>
     <p class="skiphint" id="studioHint"></p>
+    <div class="introui hide" id="studioNextBox"><button type="button" id="studioNext">Siguiente <span id="studioNextGl"></span></button></div>
   </div>
   <div class="screen boot hide" id="intro">
-    <video id="introVid" playsinline preload="none" aria-label="Video de introducción de Run! Rooster Run!"></video>
-    <div class="introui"><button type="button" class="hide" id="introSound">🔊 Activar sonido</button><button type="button" id="introSkip">Omitir <span id="introSkipGl"></span></button></div>
+    <video id="introVid" playsinline preload="auto" aria-label="Video de introducción de Run! Rooster Run!"></video>
+    <div class="introui"><button type="button" id="introSkip">Omitir <span id="introSkipGl"></span></button></div>
     <div class="introbar" aria-hidden="true"><i id="introProg"></i></div>
   </div>
   <!-- pantalla de inicio -->
@@ -523,20 +632,35 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
     </nav>
     <p class="hint" id="titleHint"></p>
   </div>
-  <!-- cuenta -->
-  <div class="sign hide" id="account">
-    <h1>Tu cuenta</h1>
-    <p class="sub">Tu alias es como te van a llamar en el juego y en las salas online. Las cuentas se guardan en este navegador.</p>
-    <div id="profList" class="proflist"></div>
-    <h2 id="accFormTitle">Crear cuenta nueva</h2>
-    <div class="form">
-      <label class="field">Alias (3 a 16 caracteres)<input type="text" id="aliasIn" maxlength="16" autocomplete="nickname" spellcheck="false"></label>
-      <label class="field">PIN opcional (4 números, protege tu cuenta en este equipo)<input type="password" id="pinIn" maxlength="4" inputmode="numeric" autocomplete="off"></label>
-      <label class="field">Ave favorita<select id="favIn"></select></label>
+  <!-- cuenta: pantalla completa con las cuentas del equipo y el formulario -->
+  <div class="screen hub acc hide" id="account">
+    <header class="hubtop">
+      <div class="plank"><h1>Tu cuenta</h1></div>
+      <p class="shoptitle">Tu alias es como te llamarán en el juego y en las salas online</p>
+      <div class="coins" id="accCount"></div>
+    </header>
+    <div class="accmain">
+      <section class="accleft" aria-labelledby="accListTitle">
+        <h2 id="accListTitle">Cuentas en este equipo</h2>
+        <div id="profList" class="proflist"></div>
+      </section>
+      <section class="accright">
+        <h2 id="accFormTitle">Crear cuenta nueva</h2>
+        <label class="field">Alias (3 a 16 caracteres)<input type="text" id="aliasIn" maxlength="16" autocomplete="nickname" spellcheck="false"></label>
+        <label class="field" id="pinField">PIN opcional (4 números, protege tu cuenta en este equipo)<input type="password" id="pinIn" maxlength="4" inputmode="numeric" autocomplete="off"></label>
+        <div class="field ctyfield"><span>País <small>(tu bandera sale en tu perfil y en las salas online)</small></span>
+          <div class="ctypick"><div class="ctycur" id="ctyCur" aria-live="polite"></div><input type="search" id="ctySearch" placeholder="Buscar país…" autocomplete="off" spellcheck="false" aria-label="Buscar país"></div>
+          <div class="ctygrid" id="ctyGrid" role="group" aria-label="País"></div>
+          <input type="hidden" id="ctyIn">
+        </div>
+        <div class="field"><span>Ave favorita <small>(solo las que tienes)</small></span><div class="favgrid" id="favGrid" role="group" aria-label="Ave favorita"></div></div>
+        <select id="favIn" class="hide" tabindex="-1" aria-hidden="true"></select>
+        <div class="osk" id="osk" data-target="aliasIn"></div>
+        <p class="note" id="accNote" role="status"></p>
+        <div class="accbtns"><button type="button" id="accSave">Crear cuenta</button><button type="button" class="alt" id="accOsk">Teclado en pantalla</button></div>
+      </section>
     </div>
-    <div class="osk" id="osk" data-target="aliasIn"></div>
-    <p class="note" id="accNote" role="status"></p>
-    <div class="btns"><button type="button" id="accSave">Crear cuenta</button><button type="button" class="alt" id="accOsk">Teclado en pantalla</button><button type="button" class="alt back" id="accBack">Volver</button></div>
+    <footer class="runbar"><button type="button" class="alt back hide" id="accBack">Volver</button></footer>
   </div>
   <!-- juego local: selección a pantalla completa con pestañas -->
   <div class="screen hub hide" id="lobby">
@@ -558,6 +682,7 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
     <section class="hubpane hide" id="tabAves" role="tabpanel" aria-labelledby="tabBtnAves">
       <div class="avesgrid">
         <div>
+          <div class="devpick"><label>Control de <b id="devWho">J1</b> <select id="devSel"></select></label></div>
           <div class="whopick" id="whoPick"></div>
           <h2 id="rosterTitle">Elige tu ave</h2>
           <div class="roster big" id="roster"></div>
@@ -604,63 +729,119 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
     <div class="pickgrid"><div class="bigcards" id="pickChGrid"></div><aside class="binfo wideinfo" id="pickChInfo" aria-live="polite"></aside></div>
     <div class="runbar"><button type="button" class="alt back" id="pickChaserBack">Volver</button></div>
   </div>
-  <!-- online -->
-  <div class="sign hide" id="online">
-    <h1>Jugar online</h1>
-    <p class="sub" id="onlineWho"></p>
-    <div class="cols">
-      <section class="card">
-        <h2>Crear sala</h2>
-        <p>Recibes un código de 5 letras para que tus amigos se unan. Tu equipo simula la partida.</p>
-        <button type="button" id="onCreate">Crear sala</button>
-      </section>
-      <section class="card">
-        <h2>Unirse a una sala</h2>
-        <label class="field">Código de la sala<input type="text" id="codeIn" maxlength="5" autocomplete="off" spellcheck="false" class="code"></label>
-        <div class="osk" id="oskCode" data-target="codeIn" data-set="code"></div>
-        <button type="button" id="onJoin">Unirse</button>
-      </section>
-    </div>
-    <p class="note" id="onlineNote" role="status"></p>
-    <p class="fine">Conexión directa entre jugadores (WebRTC). Los integrantes de una sala pueden ver la dirección IP de los demás: juega solo con amigos.</p>
-    <div class="btns"><button type="button" class="alt back" id="onlineBack">Volver</button></div>
-  </div>
-  <!-- sala -->
-  <div class="sign wide farm hide" id="room">
-    <header class="plank"><h1>Sala <span id="roomCode" class="codebig"></span></h1></header>
-    <p class="sub" id="roomSub"></p>
-    <div class="btns tight"><button type="button" class="alt" id="roomCopy">Copiar código</button></div>
-    <div class="hubgrid">
-      <section class="hubmain">
-        <h2>Jugadores</h2>
-        <ul class="players" id="roomPlayers"></ul>
-        <section class="voice" id="roomVoice" aria-label="Chat de voz"></section>
-        <div class="pick">
-          <div><h2>Tu ave</h2><div class="roster" id="roomChars"></div></div>
-          <aside class="binfo" id="roomCharInfo" aria-live="polite"></aside>
+  <!-- online: pantalla completa con lobby, personajes y opciones (igual que el juego local) -->
+  <div class="screen hub hide" id="online">
+    <header class="hubtop">
+      <div class="plank"><h1>Jugar online</h1></div>
+      <nav class="hubtabs" role="tablist" aria-label="Secciones de jugar online">
+        <button type="button" role="tab" data-tab="lobby" aria-selected="true">Lobby</button>
+        <button type="button" role="tab" data-tab="aves" aria-selected="false">Personajes</button>
+        <button type="button" role="tab" data-tab="opciones" aria-selected="false">Opciones</button>
+      </nav>
+      <div class="hubcount"><small>Jugarás como</small><b id="onlineWho"></b></div>
+    </header>
+    <section class="hubpane" data-pane="lobby">
+      <p class="sub">Crea una sala para tus amigos o únete con su código. Hasta 6 jugadores; cada uno con su ave.</p>
+      <div class="cols">
+        <section class="card">
+          <h2>Crear sala</h2>
+          <p>Recibes un código de 5 letras para que tus amigos se unan. Tu equipo simula la partida.</p>
+          <button type="button" id="onCreate">Crear sala</button>
+        </section>
+        <section class="card">
+          <h2>Unirse a una sala</h2>
+          <label class="field">Código de la sala<input type="text" id="codeIn" maxlength="5" autocomplete="off" spellcheck="false" class="code"></label>
+          <div class="osk" id="oskCode" data-target="codeIn" data-set="code"></div>
+          <button type="button" id="onJoin">Unirse</button>
+        </section>
+      </div>
+      <p class="note" id="onlineNote" role="status"></p>
+      <p class="fine">Conexión directa entre jugadores (WebRTC). Los integrantes de una sala pueden ver la dirección IP de los demás: juega solo con amigos.</p>
+    </section>
+    <section class="hubpane hide" data-pane="aves">
+      <div class="avesgrid">
+        <div>
+          <h2>Tu ave para la sala</h2>
+          <div class="roster big" id="onRoster"></div>
         </div>
-      </section>
-      <aside class="hubside">
-        <h2>Partida</h2>
-        <button type="button" class="cfgcard" id="roomCfgLevel" aria-label="Elegir el escenario"></button>
-        <button type="button" class="cfgcard" id="roomCfgChaser" aria-label="Elegir el perseguidor"></button>
-        <label class="check"><input type="checkbox" id="roomPractice"> Modo práctica</label>
-        <div class="needs" id="roomNeeds"></div>
-      </aside>
-    </div>
-    <p class="note" id="roomNote" role="status"></p>
-    <div class="runbar"><button type="button" class="alt back" id="roomLeave">Salir de la sala</button><button type="button" class="runbtn" id="roomStart"></button><button type="button" class="runbtn" id="roomReady"></button></div>
+        <aside class="showcase">
+          <div class="showstage"><canvas data-bird="2" data-key="onshow" id="onShowCv" aria-hidden="true"></canvas></div>
+          <div class="binfo noimg" id="onBirdInfo" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+    <section class="hubpane hide" data-pane="opciones">
+      <div class="opcgrid">
+        <div><h2>Escenario de la sala</h2><div class="bigcards" id="onLvlGrid"></div></div>
+        <aside class="opcside">
+          <h2>Chat de voz</h2>
+          <p class="fine">El chat de voz se activa dentro de la sala, en su pestaña Opciones, cuando todos estén juntos.</p>
+        </aside>
+      </div>
+    </section>
+    <footer class="runbar"><button type="button" class="alt back" id="onlineBack">Volver</button><div class="hubsum" id="onSum"></div></footer>
+  </div>
+  <!-- sala: pantalla completa con el lobby (jugadores y código), personajes y opciones -->
+  <div class="screen hub hide" id="room">
+    <header class="hubtop">
+      <div class="plank"><h1>Sala online</h1></div>
+      <nav class="hubtabs" role="tablist" aria-label="Secciones de la sala">
+        <button type="button" role="tab" data-tab="lobby" aria-selected="true">Lobby</button>
+        <button type="button" role="tab" data-tab="aves" aria-selected="false">Personajes</button>
+        <button type="button" role="tab" data-tab="opciones" aria-selected="false">Opciones</button>
+      </nav>
+      <div class="hubcount"><button type="button" class="codechip" id="roomCopy" aria-label="Copiar el código de la sala"><small>Código</small><b id="roomCode"></b></button></div>
+    </header>
+    <section class="hubpane" data-pane="lobby">
+      <p class="sub" id="roomSub"></p>
+      <div class="stagewrap"><div class="stagebg" id="roomBg"></div><ul class="stage" id="roomPlayers" aria-label="Jugadores de la sala"></ul><p class="stagehint" id="roomNote" role="status"></p></div>
+    </section>
+    <section class="hubpane hide" data-pane="aves">
+      <div class="avesgrid">
+        <div>
+          <h2>Tu ave</h2>
+          <div class="roster big" id="roomChars"></div>
+        </div>
+        <aside class="showcase">
+          <div class="showstage"><canvas data-bird="2" data-key="roomshow" id="roomShowCv" aria-hidden="true"></canvas></div>
+          <div class="binfo noimg" id="roomCharInfo" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+    <section class="hubpane hide" data-pane="opciones">
+      <div class="opcgrid">
+        <div>
+          <h2>Partida</h2>
+          <div class="roomcfg">
+            <button type="button" class="cfgcard" id="roomCfgLevel" aria-label="Elegir el escenario"></button>
+            <button type="button" class="cfgcard" id="roomCfgChaser" aria-label="Elegir el perseguidor"></button>
+          </div>
+          <label class="check"><input type="checkbox" id="roomPractice"> Modo práctica</label>
+          <div class="needs" id="roomNeeds"></div>
+        </div>
+        <aside class="opcside">
+          <h2>Chat de voz</h2>
+          <section class="voice" id="roomVoice" aria-label="Chat de voz"></section>
+        </aside>
+      </div>
+    </section>
+    <footer class="runbar"><button type="button" class="alt back" id="roomLeave">Salir de la sala</button><div class="hubsum" id="roomSum"></div><button type="button" class="runbtn" id="roomStart"></button><button type="button" class="runbtn" id="roomReady"></button></footer>
   </div>
   <!-- opciones -->
-  <div class="sign hide" id="options">
-    <h1>Opciones</h1>
-    <div class="tabs" role="tablist" id="optTabs">
-      <button type="button" role="tab" data-tab="video">Video</button><button type="button" role="tab" data-tab="audio">Audio</button><button type="button" role="tab" data-tab="keys">Teclado y mouse</button><button type="button" role="tab" data-tab="pad">Mando</button>
+  <div class="screen hub opts hide" id="options">
+    <header class="hubtop">
+      <div class="plank"><h1>Opciones</h1></div>
+      <div class="hubtabs" role="tablist" id="optTabs" aria-label="Secciones de opciones">
+        <button type="button" role="tab" data-tab="video">Video</button><button type="button" role="tab" data-tab="audio">Audio</button><button type="button" role="tab" data-tab="keys">Teclado y mouse</button><button type="button" role="tab" data-tab="pad">Mando</button>
+      </div>
+      <div></div>
+    </header>
+    <div class="hubpane optpane">
+      <p class="hint" id="optHint"></p>
+      <div class="card optcard" id="optBody"></div>
+      <p class="note" id="optNote" role="status"></p>
     </div>
-    <p class="hint" id="optHint"></p>
-    <div id="optBody"></div>
-    <p class="note" id="optNote" role="status"></p>
-    <div class="btns"><button type="button" class="alt" id="optReset">Restaurar esta pestaña</button><button type="button" class="alt back" id="optBack">Volver</button></div>
+    <footer class="runbar"><button type="button" class="alt" id="optReset">Restaurar esta pestaña</button><button type="button" class="alt back" id="optBack">Volver</button></footer>
   </div>
   <!-- carga -->
   <div class="hide" id="loading" role="status">
@@ -707,6 +888,7 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
   </div>
 </div>
 <div id="prompts" aria-hidden="true"></div>
+<script src="js/paises.js"></script>
 <script src="js/ajustes.js"></script>
 <script src="js/mando.js"></script>
 <script src="js/audio.js"></script>
@@ -714,16 +896,21 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
 <script src="js/voz.js"></script>
 <script src="js/nav.js"></script>
 
+<div id="touch" class="touchpad" aria-hidden="true">
+ <div class="tgroup tl"><button type="button" class="tbtn tl-l" data-act="l" aria-label="Izquierda">◀</button><button type="button" class="tbtn tl-r" data-act="r" aria-label="Derecha">▶</button></div>
+ <div class="tgroup tr"><button type="button" class="tbtn tbig tj" data-act="jump" aria-label="Saltar o aletear">▲</button><button type="button" class="tbtn tdown" data-act="down" aria-label="Anclar o bajar">▼</button><button type="button" class="tbtn tab" data-act="ab" aria-label="Habilidad">✨</button><button type="button" class="tbtn thit" data-act="hit" aria-label="Golpear">💥</button><button type="button" class="tbtn tpush" data-act="push" aria-label="Empujar">✊</button><button type="button" class="tbtn tsm tprev" data-act="prev" aria-label="Ave anterior">⟨</button><button type="button" class="tbtn tsm tnext" data-act="next" aria-label="Ave siguiente">⟩</button></div>
+ <div class="tgroup tt"><button type="button" class="tbtn tsm" data-act="pause" aria-label="Pausa">❚❚</button></div>
+</div>
 <script>
 {
 'use strict';
 const cv=document.getElementById('game');let ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
-const ASPECTS={libre:0,'16:9':16/9,'16:10':1.6,'21:9':21/9,'4:3':4/3},RES_H={auto:0,'720':720,'900':900,'1080':1080,'1440':1440};
-function resize(){const v=RRConfig.settings.video,ar=ASPECTS[v.aspect]||0;let bw=innerWidth,bh=innerHeight;if(ar){if(bw/bh>ar)bw=Math.round(bh*ar);else bh=Math.round(bw/ar);}
+const ASPECTS={libre:0,'16:9':16/9,'16:10':1.6,'21:9':21/9,'4:3':4/3},RES_H={auto:0,'720':720,'900':900,'1080':1080,'1440':1440,'2160':2160};
+function resize(){const v=RRConfig.settings.video,ar=ASPECTS[v.aspect]||0;const vv=window.visualViewport;let bw=Math.round(vv?vv.width:innerWidth),bh=Math.round(vv?vv.height:innerHeight);if(ar){if(bw/bh>ar)bw=Math.round(bh*ar);else bh=Math.round(bw/ar);}
  W=bw;H=bh;cv.style.width=bw+'px';cv.style.height=bh+'px';cv.style.left=Math.round((innerWidth-bw)/2)+'px';cv.style.top=Math.round((innerHeight-bh)/2)+'px';
  const rh=RES_H[v.res]||0;DPR=rh?Math.max(.4,Math.min(3,rh/bh)):Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);}
-resize();addEventListener('resize',resize);
+resize();addEventListener('resize',resize);if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 
 /* ---------- constantes ---------- */
 const G=1800,R=18,JUMP=680,SPEED=300,LETHAL=1150,REST=70,MAXL=150,MINL=46,STAMINA=0.8,GLIDE_VY=140,K_SPRING=22,C_DAMP=3,MAX_HANG=3,DT=1/240;
@@ -2374,7 +2561,7 @@ function drawHUD(){
  if(practice)hudText('MODO PRÁCTICA',26,106,12,'#9cff8a');
  if(netRole()&&RRVoice.on){const vs=RRVoice.state();hudText(vs.live?(vs.mic?'🎙 Voz: micrófono abierto':'🔇 Voz: micrófono silenciado'):'🎧 Voz: solo escuchas',26,134,13,vs.live&&vs.mic?'#9cff8a':'#ffd0c4');if(talkNames.length)hudText('🗣 '+talkNames.slice(0,3).join(', '),26,152,13,'#fff');}
  {const M=RRConfig.settings.pad.map,S=RRConfig.settings.keys.sys,pad=RRPad.device==='pad'&&RRPad.list().length;
-  drawHints(W-16,26,[[pad?{pad:M.pause[0]??9}:{key:RRConfig.keyLabel(S.pause[0])},'pausa'],...(netRole()?[]:[[pad?{pad:M.nest[0]??8}:{key:RRConfig.keyLabel(S.nest[0])},'nido (−10 %)']])],15);}
+  if(!TOUCH_UI)drawHints(W-16,26,[[pad?{pad:M.pause[0]??9}:{key:RRConfig.keyLabel(S.pause[0])},'pausa'],...(netRole()?[]:[[pad?{pad:M.nest[0]??8}:{key:RRConfig.keyLabel(S.nest[0])},'nido (−10 %)']])],15);}
  drawBloodBar();drawChaserHud(clock);drawAlert(clock);
  const gap=8,cw=Math.min(162,(W-24-gap*(N-1))/N),ch=88,tot=N*cw+gap*(N-1),x0=(W-tot)/2,y0=H-ch-12;
  chickens.forEach((c,i)=>{const x=x0+i*(cw+gap),pl=players.find(p=>p.sel===i),ctrlP=pl||players[0];
@@ -2462,7 +2649,8 @@ function menuDemo(dt){
 let menuPadPrev={};
 function menuPads(){const list=(navigator.getGamepads?[...navigator.getGamepads()]:[]).filter(Boolean);
  list.forEach((gp,k)=>{const pv=menuPadPrev[gp.index]||[],edge=i=>gp.buttons[i]&&gp.buttons[i].pressed&&!pv[i];
-  if((curPanel==='studio'||curPanel==='intro')&&[0,1,9].some(edge))bootSkip();
+  if(curPanel==='intro'&&introWaiting&&[0,1,9].some(edge))introGesture();
+  else if((curPanel==='studio'||curPanel==='intro')&&[0,1,9].some(edge))bootSkip();
   else if(curPanel==='press'&&gp.buttons.some((b,i)=>edge(i)))pressStart();
   else if(bindCap&&bindCap.kind==='pad'){if(bindCap.armed){const i=gp.buttons.findIndex((b,j)=>edge(j));if(i>=0)assignBind(i);}}
   else if(curPanel==='lobby'&&edge(9)&&performance.now()-shownAt>300){const dev='gp'+k,n=lobby.count;if(!lobby.slots.slice(0,n).some(s=>s.dev===dev)){
@@ -2472,25 +2660,29 @@ function menuPads(){const list=(navigator.getGamepads?[...navigator.getGamepads(
 
 /* ---------- pantallas ---------- */
 const ov=document.getElementById('ov'),$=id=>document.getElementById(id);
+/* pantalla táctil (teléfono o tableta): se muestran los controles en pantalla */
+const TOUCH_UI=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
 const PANELS={studio:'press',intro:'press',press:'press',shop:'menu',title:'menu',account:'menu',lobby:'menu',online:'menu',room:'menu',pickLevel:'menu',pickChaser:'menu',confirm:'menu',reconnect:'menu',options:'menu',loading:'loading',pause:'pause',win:'win',caught:'caught'};
 const panels={};for(const k in PANELS)panels[k]=$(k);
 let curPanel='press',optReturn='title';
 let shownAt=0;
-function show(name,keepState){curPanel=name;shownAt=performance.now();RRNav.reset();if(!keepState)state=PANELS[name];for(const k in panels)panels[k].classList.toggle('hide',k!==name);ov.classList.remove('hide');ov.scrollTop=0;renderPrompts();if(name==='pause'){$('pauseCtl').innerHTML=ctlHtml();renderVoice();}
+function show(name,keepState){document.documentElement.classList.remove('playing');curPanel=name;if(name==='press')RRAudio.titleDrop();shownAt=performance.now();RRNav.reset();if(!keepState)state=PANELS[name];for(const k in panels)panels[k].classList.toggle('hide',k!==name);ov.classList.remove('hide');ov.scrollTop=0;renderPrompts();if(name==='pause'){$('pauseCtl').innerHTML=ctlHtml();renderVoice();}
  if(name==='title'||name==='account'||name==='shop'||(name==='options'&&optReturn==='title'))RRAudio.play('menu');
  else if(name==='lobby'||name==='online'||name==='room')RRAudio.play('escenario1');
  if(PANELS[name]!=='press'&&name!=='loading')setTimeout(()=>{if(curPanel===name&&(!document.activeElement||!panels[name].contains(document.activeElement)))RRNav.first();},30);}
-function hideOv(){ov.classList.add('hide');$('prompts').classList.remove('on');if(document.activeElement)document.activeElement.blur();last=performance.now();}
+function hideOv(){document.documentElement.classList.add('playing');ov.classList.add('hide');$('prompts').classList.remove('on');if(document.activeElement)document.activeElement.blur();last=performance.now();}
 RRNav.init({root:()=>panels[curPanel],active:()=>!ov.classList.contains('hide')&&PANELS[curPanel]!=='press'&&curPanel!=='loading'&&!bindCap,back:goBack,
- tab:(d,k)=>{if(curPanel==='options')switchTab(d);else if(curPanel==='lobby')switchHubTab(d);else if(curPanel==='room')roomCycle(d);},
+ tab:(d,k)=>{if(curPanel==='options')switchTab(d);else if(curPanel==='lobby')switchHubTab(d);else if(curPanel==='room'||curPanel==='online')cycleHubTab(curPanel,d);},
  btn:(i,k)=>{if(i===9&&curPanel==='pause'){resume();return true;}
   if((curPanel==='lobby'||curPanel==='room')&&i===3){pressRun();return true;} // Y / △ / X (Switch): ¡a correr!
+  if(curPanel==='room'&&(i===6||i===7)){roomCycle(i===6?-1:1);return true;} // LT / RT: cambia tu ave en la sala
   if(curPanel==='lobby'){if(i===2)padCycle(k,0);else if(i===6||i===7)padCycle(k,i===6?-1:1);return i===9||i===2||i===6||i===7;}return false;}});
 /* empezar o marcar «listo»: botón Y/△ del mando o la tecla R */
 function pressRun(){if(curPanel==='lobby'){if(!$('btnPlay').disabled)$('btnPlay').click();}else if(curPanel==='room'){const b=netRole()==='host'?$('roomStart'):$('roomReady');if(!b.disabled&&!b.classList.contains('hide'))b.click();}}
 addEventListener('keydown',e=>{if(e.repeat||(curPanel!=='lobby'&&curPanel!=='room'))return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'&&a.type==='text'||a.tagName==='SELECT'))return;
  if((RRConfig.settings.keys.sys.ready||[]).includes(e.code)){e.preventDefault();pressRun();}
- else if(curPanel==='lobby'&&['KeyQ','KeyE','PageUp','PageDown'].includes(e.code)){e.preventDefault();switchHubTab(e.code==='KeyQ'||e.code==='PageUp'?-1:1);}});
+ else if(curPanel==='lobby'&&['KeyQ','KeyE','PageUp','PageDown'].includes(e.code)){e.preventDefault();switchHubTab(e.code==='KeyQ'||e.code==='PageUp'?-1:1);}
+ else if((curPanel==='room'||curPanel==='online')&&['KeyQ','KeyE','PageUp','PageDown'].includes(e.code)&&!(document.activeElement&&document.activeElement.tagName==='INPUT')){e.preventDefault();cycleHubTab(curPanel,e.code==='KeyQ'||e.code==='PageUp'?-1:1);}});
 /* barra de botones abajo (solo cuando se usa el mando) y textos de ayuda con los botones del estilo elegido */
 function renderPrompts(){const el=$('prompts'),on=!ov.classList.contains('hide')&&!!curPanel&&curPanel!=='loading'&&PANELS[curPanel]!=='press'&&RRPad.count>0;el.classList.toggle('on',on);if(!on)return;
  const g=i=>RRPad.html(i),items=[[g(12)+g(13)+g(14)+g(15),'Moverse']];
@@ -2502,7 +2694,7 @@ function renderPrompts(){const el=$('prompts'),on=!ov.classList.contains('hide')
  else if(!['title','win','caught'].includes(curPanel))items.push([g(RRPad.backIdx()),'Volver']);
  el.innerHTML=items.map(([h,l])=>`<span>${h} ${l}</span>`).join('');}
 function renderHints(){const has=RRPad.count>0,g=i=>RRPad.html(i),A=RRPad.confirmIdx(),B=RRPad.backIdx();
- $('pressHint').innerHTML=has?`Pulsa cualquier tecla, haz clic o pulsa ${g(A)} en el mando`:'Pulsa cualquier tecla o haz clic';
+ $('pressHint').innerHTML=TOUCH_UI&&!has?'Toca la pantalla para empezar':has?`Pulsa cualquier tecla, haz clic o pulsa ${g(A)} en el mando`:'Pulsa cualquier tecla o haz clic';
  $('titleHint').innerHTML=(has?`<span class="padonly">${g(12)}${g(13)} moverse · ${g(A)} aceptar · ${g(B)} volver</span>`:'')+`<span class="kbonly">Flechas para moverte · Enter aceptar · Esc volver</span>`;
  $('optHint').innerHTML=has?`Con mando: ${g(4)} ${g(5)} cambian de pestaña.`:'';}
 function refreshPadUi(){renderHints();renderPrompts();renderPadChip();if(curPanel==='lobby')renderLobby();else if(curPanel==='room')renderRoom();else if(curPanel==='options')renderOptions();else if(curPanel==='pause')$('pauseCtl').innerHTML=ctlHtml();else if(curPanel==='studio'||curPanel==='intro')bootHints();}
@@ -2527,7 +2719,7 @@ addEventListener('keydown',e=>{if(curPanel==='press'&&!['ShiftLeft','ShiftRight'
 panels.press.addEventListener('pointerdown',pressStart);
 
 /* ---------- menú principal ---------- */
-function renderTitle(){const p=RRConfig.active();$('profileChip').textContent=p?'👤 '+p.alias:'👤 Crear cuenta';renderPadChip();}
+function renderTitle(){const p=RRConfig.active();$('profileChip').innerHTML=p?(p.country&&PAIS.has(p.country)?flagHtml(p.country):'👤 ')+esc(p.alias):'👤 Crear cuenta';renderPadChip();}
 function renderPadChip(){const pads=RRPad.list(),c=$('padChip');c.classList.toggle('off',!pads.length);
  c.textContent=pads.length?'🎮 '+(pads.length>1?pads.length+' mandos':RRPad.detect(pads[0]).name):'🎮 Sin mando (pulsa un botón)';c.title=pads.map((g,k)=>'Mando '+(k+1)+': '+g.id).join(' · ')||'Conecta un mando y pulsa cualquier botón para que el navegador lo detecte.';}
 $('profileChip').addEventListener('click',()=>{show('account');renderAccount();});
@@ -2539,23 +2731,45 @@ $('mOptions').addEventListener('click',()=>{optReturn='title';renderOptions();sh
 /* ---------- cuenta y alias ---------- */
 let editId=null;
 const thumb=d=>d.portrait;
-function favOptions(){const v=$('favIn').value;$('favIn').innerHTML=DEFS.map((d,i)=>`<option value="${i}"${owns(i)?'':' disabled'}>${d.name} · ${d.role}${owns(i)?'':' (🔒 en la tienda)'}</option>`).join('');if(v!==''&&owns(+v))$('favIn').value=v;else if(!owns(+$('favIn').value))$('favIn').value='2';}
-function renderAccount(msg){favOptions();const list=$('profList');list.textContent='';const act=RRConfig.active();
+/* país del jugador: banderas de img/banderas (flag-icons, MIT) con su nombre en español; se muestra en círculo en el perfil */
+const PAISES=window.RR_PAISES||[],PAIS=new Map(PAISES);
+const PAIS_TOP=new Set(['ar','bo','br','cl','co','cr','cu','do','ec','sv','gt','hn','mx','ni','pa','py','pe','pr','es','us','uy','ve','gq']);
+const flagSrc=c=>`img/banderas/${c}.svg`;
+const flagHtml=(c,cls)=>c&&PAIS.has(c)?`<i class="flagc${cls?' '+cls:''}" role="img" aria-label="${esc(PAIS.get(c))}" title="${esc(PAIS.get(c))}" style="background-image:url('${flagSrc(c)}')"></i>`:'';
+const cleanCty=c=>typeof c==='string'&&PAIS.has(c)?c:null;
+const normTxt=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function guessCountry(){for(const l of[...(navigator.languages||[]),navigator.language||'']){const m=/[-_]([A-Za-z]{2})$/.exec(l);if(m&&PAIS.has(m[1].toLowerCase()))return m[1].toLowerCase();}return '';}
+function renderCtyCur(){const c=$('ctyIn').value;$('ctyCur').innerHTML=c&&PAIS.has(c)?flagHtml(c,'big')+`<b>${esc(PAIS.get(c))}</b>`:'<i class="flagc big none" aria-hidden="true">?</i><b>Elige tu país</b>';}
+function renderCountries(){const q=normTxt($('ctySearch').value),cur=$('ctyIn').value,hit=PAISES.filter(([c,n])=>!q||normTxt(n).includes(q));
+ const btn=([c,n])=>`<button type="button" class="ctychip${c===cur?' on':''}" data-c="${c}" aria-pressed="${c===cur}"><i class="flagc" aria-hidden="true" style="background-image:url('${flagSrc(c)}')"></i><span>${esc(n)}</span></button>`;
+ const top=hit.filter(([c])=>PAIS_TOP.has(c));
+ $('ctyGrid').innerHTML=!hit.length?'<p class="ctynone">Ningún país coincide con la búsqueda.</p>':q?hit.map(btn).join(''):
+  `<h3>Latinoamérica, España y Estados Unidos</h3>${top.map(btn).join('')}<h3>Todos los países</h3>${hit.filter(([c])=>!PAIS_TOP.has(c)).map(btn).join('')}`;
+ renderCtyCur();}
+$('ctySearch').addEventListener('input',renderCountries);
+$('ctyGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;$('ctyIn').value=b.dataset.c;
+ for(const c of $('ctyGrid').querySelectorAll('button[data-c]')){const on=c===b;c.classList.toggle('on',on);c.setAttribute('aria-pressed',String(on));}renderCtyCur();RRAudio.blip();});
+function favOptions(){const cur=+$('favIn').value,sel=owns(cur)?cur:2;
+ $('favIn').innerHTML=DEFS.map((d,i)=>`<option value="${i}"${owns(i)?'':' disabled'}>${d.name}</option>`).join('');$('favIn').value=String(sel);
+ $('favGrid').innerHTML=DEFS.map((d,i)=>{const o=owns(i);return`<button type="button" class="favchip${i===sel?' on':''}${o?'':' locked'}" data-f="${i}" aria-pressed="${i===sel}" aria-label="${esc(d.name+', '+d.role+(o?'':', bloqueada: consíguela en la tienda'))}"${o?'':' disabled'}><img src="${d.portrait}" alt="" loading="lazy"><span>${esc(shortName(d))}</span>${o?'':'<b class="lk" aria-hidden="true">🔒</b>'}</button>`;}).join('');}
+$('favGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;$('favIn').value=b.dataset.f;for(const c of $('favGrid').children){const on=c===b;c.classList.toggle('on',on);c.setAttribute('aria-pressed',String(on));}RRAudio.blip();});
+function renderAccount(msg){favOptions();if(!editId&&!$('ctyIn').value)$('ctyIn').value=guessCountry();renderCountries();const list=$('profList');list.textContent='';const act=RRConfig.active();
  for(const p of RRConfig.profiles()){const div=document.createElement('div');div.className='prof'+(act&&act.id===p.id?' on':'');
-  const img=document.createElement('img');img.src=thumb(DEFS[p.fav]||DEFS[2]);img.alt='';const b=document.createElement('b');b.textContent=p.alias+(p.pin?' 🔒':'');div.append(img,b);
+  const av=document.createElement('span');av.className='pav';av.innerHTML=`<img src="${thumb(DEFS[p.fav]||DEFS[2])}" alt="">${flagHtml(p.country,'badge')}`;const b=document.createElement('b');b.textContent=p.alias+(p.pin?' 🔒':'');div.append(av,b);
   const mk=(txt,fn,alt)=>{const bt=document.createElement('button');bt.type='button';bt.textContent=txt;if(alt)bt.className='alt';bt.addEventListener('click',fn);div.append(bt);};
   if(!act||act.id!==p.id)mk('Usar',async()=>{try{await RRConfig.selectProfile(p.id,$('pinIn').value);$('pinIn').value='';renderAccount('Ahora juegas como '+p.alias+'.');renderTitle();}catch(err){renderAccount(err.message+(p.pin?' Escribe el PIN de '+p.alias+' en el campo PIN y pulsa Usar.':''));}});
-  else mk('Editar',()=>{editId=p.id;$('aliasIn').value=p.alias;$('favIn').value=p.fav;renderAccount('Cambia tu alias o tu ave favorita y pulsa Guardar.');},true);
+  else mk('Editar',()=>{editId=p.id;$('aliasIn').value=p.alias;$('favIn').value=p.fav;$('ctyIn').value=p.country||'';$('ctySearch').value='';renderAccount('Cambia tu alias, tu país o tu ave favorita y pulsa Guardar.');},true);
   mk('Borrar',()=>{if(confirm('¿Borrar la cuenta '+p.alias+' de este equipo?')){RRConfig.removeProfile(p.id);if(editId===p.id)editId=null;renderAccount();renderTitle();}},true);
   list.append(div);}
  if(!RRConfig.profiles().length){const p=document.createElement('p');p.textContent='Todavía no hay cuentas en este equipo. Crea la tuya:';list.append(p);}
  $('accFormTitle').textContent=editId?'Editar mi cuenta':'Crear cuenta nueva';$('accSave').textContent=editId?'Guardar cambios':'Crear cuenta';
  $('pinIn').closest('label').classList.toggle('hide',!!editId);
  $('accBack').classList.toggle('hide',!RRConfig.active());$('accNote').textContent=msg||'';
- const hasPad=(navigator.getGamepads?[...navigator.getGamepads()]:[]).some(Boolean);if(hasPad)$('osk').classList.add('on');}
-$('accSave').addEventListener('click',async()=>{const alias=$('aliasIn').value,fav=+$('favIn').value;
- try{if(editId){RRConfig.updateProfile(editId,{alias,fav});editId=null;renderAccount('Cambios guardados.');}
-  else{const p=await RRConfig.createProfile(alias,$('pinIn').value,fav);$('aliasIn').value='';$('pinIn').value='';renderAccount('¡Bienvenido, '+p.alias+'!');setTimeout(()=>{if(curPanel==='account')show('title');},700);}
+ const hasPad=(navigator.getGamepads?[...navigator.getGamepads()]:[]).some(Boolean);if(hasPad||TOUCH_UI)$('osk').classList.add('on');$('accCount').innerHTML=`Cuentas: <b>${RRConfig.profiles().length}</b>`;}
+$('accSave').addEventListener('click',async()=>{const alias=$('aliasIn').value,fav=+$('favIn').value,country=cleanCty($('ctyIn').value);
+ if(!country){$('accNote').textContent='Elige tu país en la lista de banderas.';$('ctySearch').focus();return;}
+ try{if(editId){RRConfig.updateProfile(editId,{alias,fav,country});editId=null;renderAccount('Cambios guardados.');}
+  else{const p=await RRConfig.createProfile(alias,$('pinIn').value,fav,country);$('aliasIn').value='';$('pinIn').value='';$('ctyIn').value='';$('ctySearch').value='';renderAccount('¡Bienvenido, '+p.alias+'!');setTimeout(()=>{if(curPanel==='account')show('title');},700);}
   renderTitle();RRAudio.blip('ok');}catch(err){$('accNote').textContent=err.message;}});
 $('accBack').addEventListener('click',goBack);
 $('accOsk').addEventListener('click',()=>$('osk').classList.toggle('on'));
@@ -2620,6 +2834,15 @@ document.querySelector('#lobby .hubtabs').addEventListener('click',e=>{const b=e
 function fixSlots(){lobby.slots.forEach(s=>{if(!owns(s.char))s.char=freeOwned(new Set(lobby.slots.map(q=>q.char)));});}
 const ORD=[0,1,-1,2,-2,3]; // J1 en el centro, J2 a su derecha, J3 a su izquierda…
 const slotCol=i=>i<lobby.count?PCOLORS[i]:'#8a6a4a',slotLab=i=>i<lobby.count?'J'+(i+1):'IA';
+const SVG_KB='<svg class="devsvg" viewBox="0 0 24 16" aria-hidden="true"><rect x="1" y="1" width="22" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 5h1.6M9.2 5h1.6M13.4 5h1.6M17.6 5h1.4M5 8.5h1.6M9.2 8.5h1.6M13.4 8.5h1.6M17.6 8.5h1.4M7 12h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const SVG_PAD='<svg class="devsvg" viewBox="0 0 24 16" aria-hidden="true"><path d="M6 2h12a5 5 0 0 1 4.8 6.4l-1 3.4A2.6 2.6 0 0 1 17 13.8l-2.2-2.6h-5.6L7 13.8a2.6 2.6 0 0 1-4.8-2l-1-3.4A5 5 0 0 1 6 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 5.5v4M4.5 7.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="6.2" r="1.1" fill="currentColor"/><circle cx="18.6" cy="8.6" r="1.1" fill="currentColor"/></svg>';
+/* icono del control de cada jugador: el dibujo del mando conectado o del teclado (sin desplegables) */
+const devIcon=dev=>dev.startsWith('gp')?(RRPad.list()[padIdxOf(dev)]?SVG_PAD:SVG_PAD.replace('class="devsvg"','class="devsvg dim"')):SVG_KB;
+function devShort(dev){if(dev.startsWith('gp')){const g=RRPad.list()[padIdxOf(dev)];return g?RRPad.detect(g).name:'Mando sin conectar';}return dev==='kb2'?'Flechas':'WASD';}
+function devOptions(){const pads=RRPad.list();return[['kb1','Teclado WASD + mandos libres'],['kb2','Teclado der. (flechas)']].concat([0,1,2,3,4,5].map(k=>['gp'+k,'Mando '+(k+1)+(pads[k]?' · '+RRPad.detect(pads[k]).name:' (sin conectar)')]));}
+/* tamaño de cada ave en el lobby: todas a una misma escala; los pollitos (Nugget, Yema, Chispa) salen más pequeños */
+/* escala de cada ave en los menús: todas miden lo mismo que Sparky y los pollitos son más pequeños */
+const IDLE_K={"Nugget":0.846,"Rocko":1.031,"Cluck":1.05,"Pico":1.128,"Cumbre":1.128,"Sparky":1.0,"Clara":1.031,"Nube":1.031,"Sombra":1.031,"Chispa":0.642,"Bunker":0.938,"Bandido":1.031,"Kira":1.031,"Tango":1.031,"Miel":1.031,"Yema":0.642,"Capitán Cuack":1.031,"Maestro Pluma":1.031,"Compa Rey":1.031,"Diva Esmeralda":1.031,"Perla":1.084,"Minho":1.031};
 function renderLobby(){fixSlots();
  for(const b of pcount.children)b.classList.toggle('on',+b.dataset.n===lobby.count);
  const n=Math.max(2,lobby.count),pads=RRPad.list(),LV=LEVELS[levelIdx];if(lobby.active>=n)lobby.active=0;
@@ -2631,12 +2854,10 @@ function renderLobby(){fixSlots();
  $('stageBg').style.backgroundImage=`url(${LV_IMG(LV)})`;
  const devs=[['kb1','Teclado WASD + mandos libres'],['kb2','Teclado der. (flechas)']].concat([0,1,2,3,4,5].map(k=>['gp'+k,'Mando '+(k+1)+(pads[k]?' · '+RRPad.detect(pads[k]).name:' (sin conectar)')]));
  slotsEl.innerHTML=lobby.slots.slice(0,n).map((s,i)=>{const human=i<lobby.count,D=DEFS[s.char],o=ORD[i];
-  const tag=human?`<div class="pedtag"><b>J${i+1}</b>${esc(devLabel(s.dev))}</div>`:`<div class="pedtag"><b>IA</b>Compañero</div>`;
-  const sel=human?`<select data-i="${i}" aria-label="Control del jugador ${i+1}">${devs.map(([v,l])=>`<option value="${v}"${v===s.dev?' selected':''}>${esc(l)}</option>`).join('')}</select>`:'';
+  const tag=human?`<div class="pedtag"><b>J${i+1}</b>${devIcon(s.dev)}${esc(devShort(s.dev))}</div>`:`<div class="pedtag"><b>IA</b>Compañero</div>`;
   return`<div class="ped${i===0?' me':''}${i===lobby.active?' act':''}${human?'':' bot'}" style="--pc:${slotCol(i)};order:${o};animation-delay:${Math.abs(o)*70}ms">${tag}
    <button type="button" class="pedbird" data-act="${i}" aria-label="Cambiar el ave de ${human?'J'+(i+1):'tu compañero'} (ahora ${esc(D.name)})"><canvas data-bird="${s.char}" data-key="ped${i}" data-face="${o>0?-1:1}"></canvas></button><i class="pedbase" aria-hidden="true"></i>
-   <div class="pedname">${esc(D.name)}<small>${esc(D.role)}</small></div>
-   <div class="row"><button type="button" class="alt" data-cyc="-1" data-i="${i}" aria-label="Ave anterior">◀</button><button type="button" class="alt" data-rnd="${i}" aria-label="Ave al azar">🎲</button><button type="button" class="alt" data-cyc="1" data-i="${i}" aria-label="Ave siguiente">▶</button></div>${sel}</div>`;}).join('');
+   <div class="pedname">${esc(D.name)}<small>${esc(D.role)}</small></div></div>`;}).join('');
  renderSum();if(lobby.tab==='aves')renderRoster();else if(lobby.tab==='opciones')renderOpc();}
 function renderSum(){const LV=LEVELS[levelIdx],K=CHASERS[chEff(LV,lobby.chaser)],n=Math.max(2,lobby.count);
  $('hubSum').innerHTML=`<span><img src="${LV_IMG(LV)}" alt="">${esc(LV.sub)} · ${esc(LV.name)}</span>`+(K?`<span><img src="${K.portrait}" alt="">${esc(K.name)}</span>`:'')+
@@ -2647,7 +2868,9 @@ function renderRoster(){const n=Math.max(2,lobby.count),act=lobby.active,sel=lob
  $('rosterTitle').textContent='Elige el ave de '+(act<lobby.count?'J'+(act+1):'tu compañero');
  $('roster').style.setProperty('--pc',slotCol(act));
  $('roster').innerHTML=rosterHtml(sel,k=>`data-c="${k}"`,null,k=>(owners[k]||[]).map(i=>`<i style="--pc:${slotCol(i)}">${slotLab(i)}</i>`).join(''));
- showBird(sel);}
+ showBird(sel);
+ const dv=$('devSel'),hum=act<lobby.count;$('devWho').textContent='J'+(act+1);dv.disabled=!hum;
+ if(hum){dv.innerHTML=devOptions().map(([v,l])=>`<option value="${v}"${v===lobby.slots[act].dev?' selected':''}>${esc(l)}</option>`).join('');}else dv.innerHTML='<option>Compañero (IA)</option>';}
 /* vitrina de Personajes: el ave seleccionada (o la que se señala) en idle, con sus estadísticas */
 function showBird(k){$('showCv').dataset.bird=k;$('birdInfo').innerHTML=birdInfoHtml(DEFS[k]);const lk=!owns(k);$('showLock').classList.toggle('hide',!lk);if(lk)$('showLock').textContent='🔒 Disponible en la tienda';}
 function lvCardHtml(l,i,sel){const K=CHASERS[l.chaser];return`<button type="button" class="lvbig${i===sel?' on':''}" data-l="${i}" aria-pressed="${i===sel}"><span class="art" style="background-image:url(${LV_IMG(l)})"></span>${K?`<img class="ch" src="${K.portrait}" alt="" title="Lo persigue ${esc(K.name)}">`:''}<span class="txt"><small>${esc(l.sub)} · Escenario ${l.esc}</small>${esc(l.name)}</span></button>`;}
@@ -2660,11 +2883,8 @@ function cycleBird(i,d){const L=DEFS.map((x,k)=>k).filter(owns);let c;
 /* LT/RT (o X al azar) del mando k cambian el ave de su jugador, aunque el foco esté en otra parte */
 function padCycle(k,d){const n=Math.max(2,lobby.count);let j=lobby.slots.slice(0,lobby.count).findIndex(s=>s.dev==='gp'+k);if(j<0)j=lobby.active;
  lobby.active=Math.min(j,n-1);cycleBird(lobby.active,d);const a=document.activeElement,keep=a&&a.closest('#lobby')&&a.id?'#'+a.id:null;renderLobby();RRAudio.blip();if(keep)refocus(keep);}
-slotsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.act!==undefined){lobby.active=+b.dataset.act;setHubTab('aves',1,true);RRAudio.blip('ok');return;}
- const i=+(b.dataset.i??b.dataset.rnd);lobby.active=i;cycleBird(i,b.dataset.rnd!==undefined?0:+b.dataset.cyc);renderLobby();
- refocus(b.dataset.rnd!==undefined?`#slots [data-rnd="${i}"]`:`#slots [data-cyc="${b.dataset.cyc}"][data-i="${i}"]`);});
-slotsEl.addEventListener('change',e=>{const s=e.target.closest('select');if(s){lobby.slots[+s.dataset.i].dev=s.value;renderLobby();refocus(`#slots select[data-i="${s.dataset.i}"]`);}});
+slotsEl.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;lobby.active=+b.dataset.act;setHubTab('aves',1,true);RRAudio.blip('ok');});
+$('devSel').addEventListener('change',e=>{if(lobby.active<lobby.count){lobby.slots[lobby.active].dev=e.target.value;renderLobby();refocus('#devSel');}});
 $('whoPick').addEventListener('click',e=>{const b=e.target.closest('button[data-who]');if(!b)return;lobby.active=+b.dataset.who;renderRoster();refocus(`#whoPick [data-who="${lobby.active}"]`);});
 $('roster').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=+b.dataset.c;
  if(!owns(c)){showBird(c);RRAudio.blip('back');return;} // bloqueada: solo se ve su ficha y el botón de la tienda
@@ -2714,12 +2934,12 @@ function drawIdleCanvas(cv,now){const di=+cv.dataset.bird,D=DEFS[di];if(!D)retur
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
  const key=cv.dataset.key||'';let o=idleBirds.get(key);if(!o||o.di!==di){o={di,c:makeChicken(0,di),t0:now};idleBirds.set(key,o);}
  const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
- const c=o.c,F=D.frames.idle||{},Hh=F.h||62,Wd=F.w||Hh,k=Math.min(1,(now-o.t0)/.55),pop=k<1?Math.max(.01,easeBack(k)):1,sc=Math.min(H*.8/Hh,W*.82/Wd)*pop,gy=H*.93;
+ const c=o.c,F=D.frames.idle||{},Hh=F.h||62,Wd=F.w||Hh,k=Math.min(1,(now-o.t0)/.55),pop=k<1?Math.max(.01,easeBack(k)):1,sc=H*.8/66*(IDLE_K[D.name]||1)*pop,gy=H*.93;
  g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(W/2,gy,Math.max(1,Wd*sc*.42),Math.max(1,Wd*sc*.09),0,0,Math.PI*2);g.fill();
  c.st='idle';c.anim=now;c._rst='idle';c._rt0=clock;c.face=cv.dataset.face==='-1'?-1:1;c.x=IDLE_OFF;c.y=-R;
  const sv=ctx;ctx=g;try{ctx.save();ctx.translate(W/2,gy);ctx.scale(sc,sc);ctx.translate(-IDLE_OFF,0);drawChicken(c);ctx.restore();}
  catch(err){if(!idleErr){idleErr=true;console.warn('[menú] no se pudo dibujar el ave',D.name,err);}}finally{ctx=sv;}}
-function idleLoop(now){requestAnimationFrame(idleLoop);if(ov.classList.contains('hide')||!['lobby','shop','room'].includes(curPanel))return;
+function idleLoop(now){requestAnimationFrame(idleLoop);if(ov.classList.contains('hide')||!['lobby','shop','room','online'].includes(curPanel))return;
  const t=now/1000;for(const cv of panels[curPanel].querySelectorAll('canvas[data-bird]'))if(cv.offsetParent!==null)drawIdleCanvas(cv,t);}
 requestAnimationFrame(idleLoop);
 
@@ -2832,7 +3052,7 @@ function startReconnect(){const code=RRNet.code;if(!code){leaveRoom('Se perdió 
  RRVoice.disable();reconn={code,tries:0,cancel:false};netMenu=true;show('reconnect',true);
  const attempt=async()=>{const r=reconn;if(!r||r.cancel)return;r.tries++;$('reconText').textContent='Se perdió la conexión con la sala '+code+'. Intento '+r.tries+' de 5…';
   try{await RRNet.join(code);if(reconn!==r||r.cancel){RRNet.leave();return;}rejoined=true;reconn=null;room.players=[];
-   RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),char:myFav(),tok:netTok});$('reconText').textContent='Conectado. Volviendo a la sala…';}
+   RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),cty:myCty(),char:onlineChar(),tok:netTok});$('reconText').textContent='Conectado. Volviendo a la sala…';}
   catch(err){if(!reconn||r.cancel)return;if(r.tries>=5){reconn=null;leaveRoom('No se pudo volver a la sala '+code+'. Puede que el anfitrión la haya cerrado.');}else setTimeout(attempt,2500);}};
  attempt();}
 function cancelReconnect(){if(reconn)reconn.cancel=true;reconn=null;leaveRoom();}
@@ -2841,6 +3061,7 @@ $('reconCancel').addEventListener('click',cancelReconnect);
 /* ---------- online: salas P2P ---------- */
 const room={players:[],level:0,chaser:'nivel',practice:false,started:false,hostAlias:''};
 const myAlias=()=>{const p=RRConfig.active();return p?p.alias:'Invitado';};
+const myCty=()=>{const p=RRConfig.active();return p&&cleanCty(p.country)||null;};
 const myFav=()=>{const p=RRConfig.active();return p&&owns(p.fav)?p.fav:2;};
 // ficha por navegador: si el mismo navegador entra otra vez a la sala, reemplaza su entrada en vez de sumar otra
 const netTok=(()=>{let t=null;try{t=localStorage.getItem('rrr.netTok');if(!t||!/^[a-z0-9]{8,24}$/.test(t)){t=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,16);localStorage.setItem('rrr.netTok',t);}}catch(e){t=t||Math.random().toString(36).slice(2,14);}return t;})();
@@ -2850,21 +3071,40 @@ function netSweep(dt){if(netRole()==='host'){sweepT-=dt;if(sweepT>0)return;sweep
  else if(netRole()==='client'){pingT-=dt;if(pingT<=0){pingT=2;RRNet.toHost({t:'ping'});}}}
 const intIn=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b?v:null;
 const cleanNetAlias=s=>{const a=RRConfig.cleanAlias(s).replace(/[^\p{L}\p{N} _.\-]/gu,'').slice(0,16);return a.length>=3?a:'Ave';};
-function renderOnline(){$('onlineWho').textContent='Jugarás como '+myAlias()+'. Hasta '+RRNet.MAX_PLAYERS+' jugadores por sala, un jugador por equipo.';$('onlineNote').textContent='';}
+/* ---------- jugar online: pestañas de pantalla completa (la misma estructura que el juego local) ---------- */
+const HUB_ORDER=['lobby','aves','opciones'],hubTab={online:'lobby',room:'lobby'};
+function setHubPane(root,t,dir,focus){const r=$(root);if(!r)return;hubTab[root]=t;
+ for(const b of r.querySelectorAll('.hubtabs button[data-tab]'))b.setAttribute('aria-selected',String(b.dataset.tab===t));
+ for(const pn of r.querySelectorAll(':scope > .hubpane'))pn.classList.toggle('hide',pn.dataset.pane!==t);
+ const pane=r.querySelector(`:scope > .hubpane[data-pane="${t}"]`);if(pane){pane.style.setProperty('--dx',(dir<0?-26:26)+'px');pane.style.animation='none';void pane.offsetWidth;pane.style.animation='';}
+ if(t==='aves'&&root==='online')renderOnRoster();
+ if(focus)setTimeout(()=>refocus(`#${root} .hubtabs [data-tab="${t}"]`),30);}
+function cycleHubTab(root,d){const t=HUB_ORDER[(HUB_ORDER.indexOf(hubTab[root])+d+3)%3];setHubPane(root,t,d,true);RRAudio.blip();}
+for(const root of['online','room'])document.querySelector(`#${root} .hubtabs`).addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;setHubPane(root,b.dataset.tab);refocus(`#${root} .hubtabs [data-tab="${b.dataset.tab}"]`);});
+let onlinePick=null; // ave que el jugador elige antes de crear o unirse a una sala
+const onlineChar=()=>onlinePick!==null&&owns(onlinePick)?onlinePick:myFav();
+function showOnBird(k){$('onShowCv').dataset.bird=k;$('onBirdInfo').innerHTML=birdInfoHtml(DEFS[k],'room');}
+function renderOnRoster(){const k=onlineChar();$('onRoster').innerHTML=rosterHtml(k,x=>`data-c="${x}"`,null,null);showOnBird(k);}
+$('onRoster').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=+b.dataset.c;
+ if(!owns(c)){showOnBird(c);RRAudio.blip('back');return;}onlinePick=c;renderOnRoster();RRAudio.blip('ok');refocus(`#onRoster [data-c="${c}"]`);});
+for(const ev of['focusin','mouseover'])$('onRoster').addEventListener(ev,e=>{const b=e.target.closest('button[data-c]');if(b&&+$('onShowCv').dataset.bird!==+b.dataset.c)showOnBird(+b.dataset.c);});
+$('onLvlGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;levelIdx=+b.dataset.l;RRAudio.blip('ok');renderOnlineLevels();refocus(`#onLvlGrid [data-l="${levelIdx}"]`);});
+function renderOnlineLevels(){$('onLvlGrid').innerHTML=LEVELS.map((l,i)=>lvCardHtml(l,i,levelIdx)).join('');const LV=LEVELS[levelIdx];$('onSum').innerHTML=`<span><img src="${LV_IMG(LV)}" alt="">${esc(LV.sub)} · ${esc(LV.name)}</span>`;}
+function renderOnline(){$('onlineWho').textContent=myAlias();$('onlineNote').textContent='';renderOnlineLevels();setHubPane('online','lobby');renderOnRoster();}
 $('onlineBack').addEventListener('click',goBack);
 $('onCreate').addEventListener('click',async()=>{$('onlineNote').textContent='Creando sala…';
- try{const code=await RRNet.host();Object.assign(room,{players:[{id:'host',alias:myAlias(),char:myFav(),ready:true}],level:levelIdx,chaser:'nivel',practice:false,started:false,hostAlias:myAlias()});
-  show('room');renderRoom();$('roomNote').textContent='Sala '+code+' creada. Pásales el código a tus amigos.';}
+ try{const code=await RRNet.host();Object.assign(room,{players:[{id:'host',alias:myAlias(),cty:myCty(),char:onlineChar(),ready:true}],level:levelIdx,chaser:'nivel',practice:false,started:false,hostAlias:myAlias()});
+  show('room');setHubPane('room','lobby');renderRoom();$('roomNote').textContent='Sala '+code+' creada. Pásales el código a tus amigos.';}
  catch(err){$('onlineNote').textContent=err.message||String(err);}});
 $('onJoin').addEventListener('click',async()=>{const code=RRNet.normCode($('codeIn').value);$('onlineNote').textContent='Buscando la sala '+code+'…';
- try{await RRNet.join(code);room.players=[];room.started=false;RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),char:myFav(),tok:netTok});$('onlineNote').textContent='Conectado. Entrando a la sala…';}
+ try{await RRNet.join(code);room.players=[];room.started=false;RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),cty:myCty(),char:onlineChar(),tok:netTok});$('onlineNote').textContent='Conectado. Entrando a la sala…';}
  catch(err){$('onlineNote').textContent=err.message||String(err);}});
 $('codeIn').addEventListener('input',e=>{e.target.value=RRNet.normCode(e.target.value);});
 let leavingRoom=false;
 function leaveRoom(msg){leavingRoom=true;if(reconn){reconn.cancel=true;reconn=null;}confirmCtx=null;rejoined=false;RRVoice.disable();vozSent='';RRNet.leave();leavingRoom=false;room.players=[];room.started=false;netMenu=false;for(const k in netIns)delete netIns[k];for(const k in clientIn.c)clientIn.c[k]=0;chickens=[];P=null;meIdx=0;renderOnline();show('online');if(msg)$('onlineNote').textContent=msg;}
 $('roomLeave').addEventListener('click',()=>leaveRoom());
 $('roomCopy').addEventListener('click',()=>{const c=RRNet.code||'';if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>{$('roomNote').textContent='Código '+c+' copiado.';}).catch(()=>{$('roomNote').textContent='Código: '+c;});});
-function lobbyMsg(){return{t:'lobby',players:room.players.map(p=>({id:p.id,alias:p.alias,char:p.char,ready:p.ready,v:p.voz?1:0,m:p.mic===false?0:1})),level:room.level,chaser:room.chaser,practice:room.practice,started:room.started};}
+function lobbyMsg(){return{t:'lobby',players:room.players.map(p=>({id:p.id,alias:p.alias,cty:p.cty||null,char:p.char,ready:p.ready,v:p.voz?1:0,m:p.mic===false?0:1})),level:room.level,chaser:room.chaser,practice:room.practice,started:room.started};}
 function broadcastLobby(){if(netRole()!=='host')return;RRNet.broadcast(lobbyMsg());if(curPanel==='room')renderRoom();voiceRoster();}
 function freeChar(want){const used=new Set(room.players.map(p=>p.char));if(!used.has(want))return want;for(const k of[...FREE_BIRDS,...DEFS.keys()])if(!used.has(k))return k;return want;}
 function uniqueAlias(a){let n=a,k=2;while(room.players.some(p=>p.alias.toLowerCase()===n.toLowerCase()))n=a.slice(0,13)+' '+(k++);return n;}
@@ -2875,7 +3115,7 @@ function hostMsg(id,d){
   // el mismo navegador reconectando: se quita la entrada vieja antes de aceptar la nueva
   if(tok)for(const q of room.players.filter(q=>q.tok===tok&&q.id!==id)){RRNet.kick(q.id);removePlayer(q.id);}
   if(room.players.some(p=>p.id===id))return;if(room.players.length>=RRNet.MAX_PLAYERS){RRNet.send(id,{t:'full'});return;}
-  const ch=freeChar(intIn(d.char,0,DEFS.length-1)??2);room.players.push({id,alias:uniqueAlias(cleanNetAlias(d.alias)),char:ch,ready:false,tok});
+  const ch=freeChar(intIn(d.char,0,DEFS.length-1)??2);room.players.push({id,alias:uniqueAlias(cleanNetAlias(d.alias)),cty:cleanCty(d.cty),char:ch,ready:false,tok});
   RRNet.send(id,{t:'welcome',id,hostAlias:room.hostAlias});broadcastLobby();return;}
  const p=room.players.find(q=>q.id===id);if(!p)return;
  if(d.t==='pick'){const ch=intIn(d.char,0,DEFS.length-1);if(ch!==null&&!room.players.some(q=>q!==p&&q.char===ch)){p.char=ch;p.ready=false;}broadcastLobby();}
@@ -2909,7 +3149,7 @@ RRNet.on('hostLost',()=>{if(netRole()==='client'&&!reconn&&!leavingRoom)startRec
 RRNet.on('error',msg=>{if(curPanel==='room')$('roomNote').textContent=msg;});
 function clientMsg(d){switch(d.t){
  case 'welcome':room.hostAlias=cleanNetAlias(d.hostAlias);break;
- case 'lobby':if(!Array.isArray(d.players))return;room.players=d.players.slice(0,6).map(p=>({id:String(p.id),alias:cleanNetAlias(p.alias),char:intIn(p.char,0,DEFS.length-1)??2,ready:!!p.ready,voz:!!p.v,mic:p.m!==0}));
+ case 'lobby':if(!Array.isArray(d.players))return;room.players=d.players.slice(0,6).map(p=>({id:String(p.id),alias:cleanNetAlias(p.alias),cty:cleanCty(p.cty),char:intIn(p.char,0,DEFS.length-1)??2,ready:!!p.ready,voz:!!p.v,mic:p.m!==0}));
   room.level=intIn(d.level,0,LEVELS.length-1)??0;room.chaser=typeof d.chaser==='string'?d.chaser:'nivel';room.practice=!!d.practice;
   if(rejoined){rejoined=false;toRoomLocal('Volviste a la sala'+(d.started?': hay una partida en curso, entrarás cuando termine.':'.'));voiceRoster();break;}
   if(state==='menu'&&curPanel!=='room')show('room');if(curPanel==='room')renderRoom();voiceRoster();break;
@@ -2927,10 +3167,12 @@ function clientMsg(d){switch(d.t){
 function renderRoom(){const host=netRole()==='host';$('roomCode').textContent=RRNet.code||'';
  $('roomSub').textContent=host?'Eres el anfitrión: tu equipo simula la partida. Comparte el código con tus amigos.':'Sala de '+(room.hostAlias||'tu amigo')+'. Elige tu ave y marca que estás listo.';
  const ul=$('roomPlayers');ul.textContent='';const myId=host?'host':RRNet.myId;
- room.players.forEach((p,i)=>{const li=document.createElement('li');li.style.setProperty('--pc',PCOLORS[i]);const img=document.createElement('img');img.src=thumb(DEFS[p.char]);img.alt='';
-  const b=document.createElement('span');b.textContent=p.alias+(p.id===myId?' (tú)':'')+' · '+DEFS[p.char].name;const st=document.createElement('span');st.className='st'+(p.ready||p.id==='host'?' ok':'');st.textContent=p.id==='host'?'anfitrión':p.ready?'listo':'eligiendo';
-  li.dataset.pid=p.id;if(p.voz){const vb=document.createElement('span');vb.className='vbadge';vb.textContent=p.mic===false?'🔇':'🎧';vb.title=p.mic===false?'Chat de voz con el micrófono silenciado':'Chat de voz activado';b.append(vb);}
-  li.append(img,b,st);ul.append(li);});
+ room.players.forEach((p,i)=>{const li=document.createElement('li');li.className='ped rstage';li.style.setProperty('--pc',PCOLORS[i]);li.dataset.pid=p.id;
+  const me=p.id===myId,ready=p.ready||p.id==='host',isHost=p.id==='host';
+  li.innerHTML=`<div class="pedtag"><b>${isHost?'Host':'J'+(i+1)}</b>${flagHtml(p.cty)}${esc(p.alias)}${me?' (tú)':''}</div><div class="pedbird"><canvas data-bird="${p.char}" data-key="rs${i}" data-face="${i%2?-1:1}"></canvas></div><i class="pedbase" aria-hidden="true"></i><div class="pedname">${esc(DEFS[p.char].name)}<small class="st${ready?' ok':''}">${isHost?'anfitrión':ready?'listo':'eligiendo'}</small></div>${p.voz?`<span class="vbadge" title="${p.mic===false?'Chat de voz con el micrófono silenciado':'Chat de voz activado'}">${p.mic===false?'🔇':'🎧'}</span>`:''}`;
+  ul.append(li);});
+ const meRoom=room.players.find(p=>p.id===myId);$('roomShowCv').dataset.bird=meRoom?meRoom.char:2;
+ $('roomSum').innerHTML=`<span>${esc(LEVELS[room.level].sub)} · ${esc(LEVELS[room.level].name)}</span><span>${room.players.length} jugador${room.players.length===1?'':'es'}</span>`;
  renderVoice();
  const LV=LEVELS[room.level];
  $('roomCfgLevel').innerHTML=cfgLevelBtn(room.level);$('roomCfgChaser').innerHTML=cfgChaserBtn(LV,room.chaser);
@@ -2939,7 +3181,7 @@ function renderRoom(){const host=netRole()==='host';$('roomCode').textContent=RR
  const me=room.players.find(p=>p.id===myId),taken=new Set(room.players.filter(p=>p!==me).map(p=>p.char));
  const owner={};room.players.forEach((p,i)=>{owner[p.char]=i;});
  $('roomChars').innerHTML=rosterHtml(me?me.char:-1,k=>`data-c="${k}"`,taken,k=>owner[k]!==undefined?`<i style="--pc:${PCOLORS[owner[k]]}">${esc(room.players[owner[k]].alias.slice(0,6))}</i>`:'');
- $('roomChars').style.setProperty('--pc',PCOLORS[Math.max(0,room.players.indexOf(me))]);$('roomCharInfo').innerHTML=me?birdInfoHtml(DEFS[me.char],'room'):'';
+ $('roomChars').style.setProperty('--pc',PCOLORS[Math.max(0,room.players.indexOf(me))]);$('roomCharInfo').innerHTML=me?birdInfoHtml(DEFS[me.char],'room'):'';$('roomShowCv').dataset.bird=me?me.char:2;
  const others=room.players.filter(p=>p.id!=='host');$('roomStart').classList.toggle('hide',!host);$('roomReady').classList.toggle('hide',host);
  const allReady=others.every(p=>p.ready);$('roomStart').disabled=!allReady;$('roomStart').innerHTML=runHtml(allReady?'¡A correr!':'Esperando a que estén listos');
  if(!host&&me)$('roomReady').innerHTML=runHtml(me.ready?'Ya no estoy listo':'¡Estoy listo!');
@@ -3047,7 +3289,7 @@ function renderOptions(){const S=RRConfig.settings,body=$('optBody');
  for(const b of $('optTabs').children)b.setAttribute('aria-selected',b.dataset.tab===optTab);
  if(optTab==='video'){const v=S.video;const opt=(list,cur)=>list.map(([val,l])=>`<option value="${val}"${val===cur?' selected':''}>${l}</option>`).join('');
   body.innerHTML=`<div class="optgrid">
-   <label for="oRes">Resolución de render</label><select id="oRes">${opt([['auto','Automática (pantalla)'],['720','720p (1280×720)'],['900','900p (1600×900)'],['1080','1080p (1920×1080)'],['1440','1440p (2560×1440)']],v.res)}</select>
+   <label for="oRes">Resolución de render</label><select id="oRes">${opt([['auto','Automática (pantalla)'],['720','720p (1280×720)'],['900','900p (1600×900)'],['1080','1080p (1920×1080)'],['1440','1440p (2560×1440)'],['2160','4K (3840×2160)']],v.res)}</select>
    <label for="oAsp">Aspecto</label><select id="oAsp">${opt([['libre','Libre (llenar ventana)'],['16:9','16:9'],['16:10','16:10'],['21:9','21:9 ultrapanorámico'],['4:3','4:3']],v.aspect)}</select>
    <label for="oFull">Pantalla completa</label><input type="checkbox" id="oFull"${document.fullscreenElement?' checked':''}>
    <label for="oLight">Iluminación y sombras</label><select id="oLight">${opt([['high','Alta (luz cálida, linterna y brillos)'],['low','Baja (solo luz y sombras)'],['off','Apagada']],v.light)}</select>
@@ -3123,34 +3365,63 @@ addEventListener('keydown',e=>{if(!bindCap||bindCap.kind!=='key')return;e.preven
 addEventListener('keydown',e=>{if(bindCap&&bindCap.kind==='pad'&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();bindCap=null;renderOptions();}},true);
 document.addEventListener('fullscreenchange',()=>{RRConfig.settings.video.full=!!document.fullscreenElement;RRConfig.saveSettings();setTimeout(resize,50);if(curPanel==='options'&&optTab==='video')renderOptions();});
 
-/* ---------- arranque: logo de Renderk Studio → video de introducción → pantalla de inicio ---------- */
+/* ---------- controles táctiles: en teléfonos y tabletas, los botones en pantalla simulan el teclado (y pausa) ---------- */
+document.documentElement.classList.toggle('touchui',TOUCH_UI);
+const touchCode=act=>{const k=RRConfig.settings.keys.kb1[act];return k&&k[0]?k[0]:null;};
+function touchDown(el,act){if(!document.documentElement.classList.contains('playing'))return;el.classList.add('on');
+ if(act==='pause'){if(state==='play')openPause();return;}
+ const code=touchCode(act);if(code){if(!keys[code])pressed[code]=true;keys[code]=true;}}
+function touchUp(el,act){el.classList.remove('on');const code=touchCode(act);if(code)keys[code]=false;}
+for(const b of document.querySelectorAll('#touch [data-act]')){
+ b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}touchDown(b,b.dataset.act);});
+ for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>touchUp(b,b.dataset.act));
+ b.addEventListener('contextmenu',e=>e.preventDefault());}
+
+/* ---------- arranque: logo de Renderk Studio → video de introducción (siempre con sonido) → pantalla de inicio ---------- */
 const INTRO_SRC='video/Intro%20Run%20Rooster%20Run.mp4',introVid=$('introVid');
-let bootTimer=0,introBad=false,bootDone=false;
-function bootHints(){const pad=RRPad.count>0,A=RRPad.html(RRPad.confirmIdx());$('studioHint').innerHTML=(pad?A:'<span class="gl key">Enter</span>')+' Saltar';$('introSkipGl').innerHTML=pad?A:'<span class="gl key">Enter</span>';}
+let bootTimer=0,introBad=false,bootDone=false,introWaiting=false;
+/* pantalla completa: el navegador solo la concede tras un gesto del usuario, así que se pide en el primer toque o tecla */
+let fsAsked=false;
+function autoFull(){if(fsAsked||document.fullscreenElement)return;fsAsked=true;const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;
+ if(rq){try{const p=rq.call(el,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+ try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}
+function bootHints(){const pad=RRPad.count>0,A=RRPad.html(RRPad.confirmIdx());$('studioHint').innerHTML=(pad?A:'<span class="gl key">Enter</span>')+' Saltar';$('introSkipGl').innerHTML=$('studioNextGl').innerHTML=pad?A:'<span class="gl key">Enter</span>';}
 function bootStudio(){show('studio');bootHints();const st=panels.studio;st.classList.remove('go','out');void st.offsetWidth;st.classList.add('go');
  introVid.preload='auto';introVid.src=INTRO_SRC;try{introVid.load();}catch(e){}
- clearTimeout(bootTimer);bootTimer=setTimeout(leaveStudio,3700);}
-function leaveStudio(){if(curPanel!=='studio'||panels.studio.classList.contains('out'))return;clearTimeout(bootTimer);panels.studio.classList.add('out');bootTimer=setTimeout(playIntro,500);}
+ studioWait=false;$('studioNextBox').classList.add('hide');$('studioHint').classList.remove('hide');clearTimeout(bootTimer);bootTimer=setTimeout(studioDone,3700);}
+/* el video solo puede sonar si la persona ya tocó la página: si tocó durante el logo, sigue solo; si no, el logo espera en «Siguiente» */
+let studioWait=false;
+const hasActivation=()=>!!(navigator.userActivation&&navigator.userActivation.hasBeenActive);
+function studioDone(){if(curPanel!=='studio')return;if(hasActivation()){leaveStudio();return;}
+ studioWait=true;$('studioHint').classList.add('hide');$('studioNextBox').classList.remove('hide');$('studioNext').focus({preventScroll:true});}
+function leaveStudio(){if(curPanel!=='studio'||panels.studio.classList.contains('out'))return;studioWait=false;$('studioNextBox').classList.add('hide');clearTimeout(bootTimer);panels.studio.classList.add('out');bootTimer=setTimeout(playIntro,500);}
 function playIntro(){if(curPanel!=='studio')return;panels.studio.classList.remove('out');if(introBad){toPress();return;}
- show('intro');bootHints();$('introSound').classList.add('hide');$('introProg').style.width='0';
- try{introVid.currentTime=0;}catch(e){}introVid.muted=false;introVid.volume=Math.max(0,Math.min(1,RRConfig.settings.audio.master));
- // sin un clic previo el navegador no deja reproducir con sonido: se reproduce en silencio y se ofrece activar el sonido
- const pr=introVid.play();if(pr&&pr.catch)pr.catch(()=>{if(curPanel!=='intro')return;introVid.muted=true;$('introSound').classList.remove('hide');introVid.play().catch(()=>toPress());});
+ show('intro');bootHints();introWaiting=false;$('introProg').style.width='0';
+ try{introVid.currentTime=0;}catch(e){}introVid.muted=false;introVid.volume=1; // siempre con sonido: no hay botón ni tecla para silenciarlo
+ startIntroPlayback();}
+function startIntroPlayback(){const pr=introVid.play();
+ if(pr&&pr.catch)pr.catch(err=>{if(curPanel!=='intro')return;
+  // el navegador no deja sonar un video antes de que el usuario toque algo: el video arranca igual, solo, y el sonido
+  // entra con el primer toque, clic o tecla (sin avisos ni pantallas intermedias)
+  if(err&&err.name==='NotAllowedError'){introWaiting=true;introVid.muted=true;const p2=introVid.play();if(p2&&p2.catch)p2.catch(()=>{if(curPanel==='intro')toPress();});}else toPress();});
  clearTimeout(bootTimer);bootTimer=setTimeout(()=>{if(curPanel==='intro'&&introVid.currentTime<.05)endIntro();},8000);}
+function introGesture(){if(!introWaiting)return;introWaiting=false;autoFull();introVid.muted=false;introVid.volume=1;
+ const p=introVid.play();if(p&&p.catch)p.catch(()=>{if(curPanel!=='intro')return;introWaiting=true;introVid.muted=true;introVid.play().catch(()=>{});});}
 function endIntro(){if(curPanel!=='intro'||panels.intro.classList.contains('out'))return;clearTimeout(bootTimer);panels.intro.classList.add('out');setTimeout(toPress,550);}
-function toPress(){clearTimeout(bootTimer);try{introVid.pause();introVid.removeAttribute('src');introVid.load();}catch(e){}panels.intro.classList.remove('out');bootDone=true;if(PANELS[curPanel]==='press')show('press');}
+function toPress(){clearTimeout(bootTimer);introWaiting=false;try{introVid.pause();introVid.removeAttribute('src');introVid.load();}catch(e){}panels.intro.classList.remove('out');bootDone=true;if(PANELS[curPanel]==='press')show('press');}
 function bootSkip(){if(curPanel==='studio')leaveStudio();else if(curPanel==='intro')endIntro();}
 introVid.addEventListener('ended',endIntro);
 introVid.addEventListener('error',()=>{if(!introVid.getAttribute('src'))return;introBad=true;if(curPanel==='intro')toPress();});
 introVid.addEventListener('timeupdate',()=>{if(introVid.duration)$('introProg').style.width=(introVid.currentTime/introVid.duration*100).toFixed(2)+'%';});
-const unmuteIntro=()=>{introVid.muted=false;$('introSound').classList.add('hide');};
 $('introSkip').addEventListener('click',e=>{e.stopPropagation();endIntro();});
-$('introSound').addEventListener('click',e=>{e.stopPropagation();unmuteIntro();});
-introVid.addEventListener('pointerdown',()=>{if(introVid.muted)unmuteIntro();});
+$('studioNext').addEventListener('click',e=>{e.stopPropagation();leaveStudio();});
+panels.intro.addEventListener('pointerdown',()=>{if(introWaiting)introGesture();});
 panels.studio.addEventListener('pointerdown',leaveStudio);
+for(const ev of['pointerdown','keydown'])addEventListener(ev,autoFull,true);
 addEventListener('keydown',e=>{if(curPanel!=='studio'&&curPanel!=='intro')return;
- if(['Enter','NumpadEnter','Space','Escape'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)bootSkip();}
- else if(e.code==='KeyM'&&curPanel==='intro'){introVid.muted=!introVid.muted;$('introSound').classList.toggle('hide',!introVid.muted);}},true);
+ if(curPanel==='studio'&&studioWait){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)leaveStudio();return;}
+ if(curPanel==='intro'&&introWaiting){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)introGesture();return;}
+ if(['Enter','NumpadEnter','Space','Escape'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)bootSkip();}},true);
 
 /* ---------- arranque ---------- */
 renderTitle();renderHints();renderLobby();if(location.hash==='#debug')show('press');else bootStudio();
@@ -3165,7 +3436,8 @@ if(location.hash==='#debug')window.RRR={
  rigPreview(cv,list){const sv=ctx;ctx=cv.getContext('2d');try{for(const it of list){ctx.save();ctx.translate(it.x,it.y);ctx.scale(it.s||1,it.s||1);
    if(it.chaser){const K=CHASERS[it.chaser],p={K,h:K.h,face:1,vx:it.moving?200:0,grounded:true,walk:it.walk||0,state:it.state||'chase'};drawChaserSpr(p,it.t||0);}
    else{const d=DEFS[it.def],q=legPose({vy:it.vy||0},it.st,it.t||0);drawRig(d.rig,d.frames.idle.h,.5,.22,q[0],q[1],q[2],q[3]);}ctx.restore();}}finally{ctx=sv;}},
- cuts:()=>({aves:DEFS.filter(d=>d.cut).map(d=>({name:d.name,img:d.frames.idle.img})),perseguidores:Object.values(CHASERS).filter(K=>K.spr).map(K=>({name:K.name,img:K.spr.img}))}),
+ defs:()=>DEFS.map(d=>[d.name,d.frames.idle&&d.frames.idle.w,d.frames.idle&&d.frames.idle.h,d.frames.idle&&d.frames.idle.cx,!!d.fullAnim,!!d.look]),
+ renderRoom,renderOnline,cuts:()=>({aves:DEFS.filter(d=>d.cut).map(d=>({name:d.name,img:d.frames.idle.img})),perseguidores:Object.values(CHASERS).filter(K=>K.spr).map(K=>({name:K.name,img:K.spr.img}))}),
  use:c=>useAbility(c),kill:(c,how)=>kill(c,how),capture:c=>capture(c),pause(){state='pause';},show,snapshot,applySnap,LEVELS};
 }
 </script>
