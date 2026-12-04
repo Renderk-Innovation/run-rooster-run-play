@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<script>
+/* Celular o tableta (Android, iPhone, iPad): el juego se maqueta con un tamaño de pantalla de computador (mín. 1280×720,
+   en horizontal) y el navegador lo escala al dispositivo, así se ve igual que en un PC. ?movil=1 lo fuerza para probar. */
+(function(){var ua=navigator.userAgent,force=/[?&]movil=1/.test(location.search),
+ m=force||(navigator.userAgentData&&navigator.userAgentData.mobile)||/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ window.RR_MOBILE=!!m;if(!m)return;document.documentElement.classList.add('mobile','touchui');
+ var lw=Math.max(screen.width,screen.height),lh=Math.min(screen.width,screen.height)||1,vw=Math.max(1280,Math.ceil(720*lw/lh));
+ window.RR_PAGE_SCALE=Math.min(1,lw/vw);
+ document.querySelector('meta[name=viewport]').setAttribute('content','width='+vw+',user-scalable=no,viewport-fit=cover');})();
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Run Rooster Run">
@@ -318,8 +328,15 @@ html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
 .stagebg{position:absolute;inset:0;background:#2a160a center/cover no-repeat;filter:blur(3px) brightness(.5) saturate(1.1);transform:scale(1.06)}
 .stagewrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(255,226,150,.28),transparent 55%),linear-gradient(transparent 60%,rgba(10,4,0,.7))}
 .stage{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.2vw,18px);padding:10px clamp(8px,2vw,24px) 14px}
-.ped{position:relative;flex:1 1 0;max-width:250px;display:flex;flex-direction:column;align-items:center;gap:6px;animation:pedIn .5s cubic-bezier(.2,1.3,.4,1) both}
-.ped.me{max-width:290px}
+.stage[data-n="1"] .ped,.stage[data-n="2"] .ped{max-width:420px}
+.stage[data-n="1"] .ped.me,.stage[data-n="2"] .ped.me{max-width:420px}
+.stage[data-n="1"] .pedbird,.stage[data-n="2"] .pedbird{max-height:calc(100vh - 452px)}
+.stage[data-n="1"] .pedname,.stage[data-n="2"] .pedname{font-size:clamp(22px,2.6vw,32px)}
+.stage[data-n="3"] .ped,.stage[data-n="4"] .ped{max-width:320px}
+.stage[data-n="3"] .ped.me,.stage[data-n="4"] .ped.me{max-width:320px}
+.stage[data-n="3"] .pedbird,.stage[data-n="4"] .pedbird{max-height:calc(100vh - 462px)}
+.ped{position:relative;flex:1 1 0;max-width:250px;transition:max-width .35s ease;display:flex;flex-direction:column;align-items:center;gap:6px;animation:pedIn .5s cubic-bezier(.2,1.3,.4,1) both}
+.ped.me{max-width:250px}
 @keyframes pedIn{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}
 .ped .pedtag{display:flex;align-items:center;gap:6px;font:800 12px Nunito,sans-serif;color:#fff;background:rgba(0,0,0,.55);border:3px solid var(--pc);border-radius:999px;padding:2px 10px 2px 3px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .ped .pedtag b{font:400 17px "Lilita One",system-ui;background:var(--pc);color:#fff;border-radius:999px;padding:0 9px;text-shadow:0 1px 0 #1b1b1b}
@@ -366,6 +383,8 @@ html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
 .binfo .locknote button{align-self:flex-start;font-size:16px;padding:4px 14px;min-height:38px;background:linear-gradient(#ffe06a,#f2a22a);box-shadow:0 3px 0 #1b1b1b}
 /* opciones */
 /* opciones: pantalla completa, ajustes en filas dentro de una tarjeta */
+.hub :is(input[type=text],input[type=password],input[type=search],input:not([type])){color:#3b2010;background:#fffdf6;caret-color:#d23a1f;-webkit-text-fill-color:#3b2010}
+.hub input::placeholder{color:#9a7a5a;-webkit-text-fill-color:#9a7a5a}
 .opts .optpane{gap:12px;max-width:1100px;width:100%;margin:0 auto}
 .opts .optcard{gap:14px;padding:18px clamp(14px,2vw,26px)}
 .opts .optgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,340px);gap:12px 22px;align-items:center}
@@ -384,17 +403,42 @@ html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
 @keyframes tagPulse{50%{transform:rotate(8deg) scale(1.12)}}
 
 /* ---------- teléfono y tableta: controles en pantalla, márgenes seguros y ajuste a la pantalla ---------- */
-.touchpad{display:none;position:fixed;inset:0;z-index:6;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.touchpad{display:none;position:fixed;inset:0;z-index:6;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html.touchui.playing .touchpad{display:block}
-.tgroup{position:absolute;display:flex;gap:clamp(8px,2vw,16px);pointer-events:none}
-.tgroup.tl{left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));align-items:flex-end}
-.tgroup.tr{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));flex-wrap:wrap;justify-content:flex-end;align-items:flex-end;max-width:54vw}
-.tgroup.tt{top:max(10px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;gap:8px}
-.tbtn{pointer-events:auto;touch-action:none;width:clamp(44px,min(8.5vw,15vh),80px);height:clamp(44px,min(8.5vw,15vh),80px);border-radius:50%;border:4px solid rgba(27,27,27,.85);background:rgba(255,246,226,.28);color:#fff;font:400 clamp(20px,3vw,28px) "Lilita One",system-ui;text-shadow:0 2px 0 #1b1b1b;box-shadow:0 5px 0 rgba(27,27,27,.7),inset 0 0 14px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;padding:0;min-height:0;transform:none;-webkit-text-stroke:0}
-.tbtn.on,.tbtn:active{background:rgba(255,207,63,.75);transform:translateY(3px);box-shadow:0 2px 0 rgba(27,27,27,.7)}
-.tbtn.tbig{width:clamp(56px,min(11vw,21vh),104px);height:clamp(56px,min(11vw,21vh),104px);font-size:clamp(24px,min(4vw,7vh),38px);background:rgba(255,207,63,.4)}
-.tbtn.tsm{width:clamp(40px,min(6.5vw,11vh),58px);height:clamp(40px,min(6.5vw,11vh),58px);font-size:clamp(15px,min(2.2vw,4vh),22px);background:rgba(20,10,5,.45)}
-.tbtn.tj{order:1}.tbtn.tdown{order:2}.tbtn.tpush{order:3}.tbtn.thit{order:4}.tbtn.tab{order:5}
+/* botones de cristal: aro de color por acción, icono blanco y etiqueta corta */
+.tb{--ac:255,240,210;position:absolute;pointer-events:auto;touch-action:none;width:92px;height:92px;min-height:0;padding:0;margin:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ color:#fff;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.26),rgba(28,14,4,.5) 62%);border:3px solid rgba(var(--ac),.75);
+ box-shadow:0 5px 0 rgba(0,0,0,.4),inset 0 -6px 14px rgba(0,0,0,.35),0 0 0 2px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+ transform:none;transition:transform .08s,background .08s,box-shadow .08s;-webkit-text-stroke:0;text-shadow:none}
+.tb svg{width:44%;height:44%;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+.tb i{font:800 11px/1 Nunito,sans-serif;font-style:normal;letter-spacing:.02em;text-shadow:0 1px 0 #000;opacity:.92}
+.tb.on{transform:scale(.9);background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.5),rgba(var(--ac),.85) 70%);box-shadow:0 2px 0 rgba(0,0,0,.4),0 0 26px rgba(var(--ac),.8)}
+.tb.tA{--ac:255,207,63;width:118px;height:118px}.tb.tA svg{width:48%;height:48%}
+.tb.tB{--ac:79,195,255}.tb.tX{--ac:255,107,74}.tb.tY{--ac:183,140,255}.tb.tP{--ac:126,224,138;width:76px;height:76px}
+.tb.ts,.tb.tPause{width:62px;height:62px;--ac:255,240,210}
+.tdiamond{position:absolute;right:max(26px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:310px;height:300px;pointer-events:none}
+.tdiamond .tA{right:96px;bottom:0}.tdiamond .tB{right:0;bottom:104px}.tdiamond .tX{right:200px;bottom:104px}.tdiamond .tY{right:106px;bottom:198px}
+.tb.tP{right:calc(max(26px,env(safe-area-inset-right)) + 330px);bottom:max(26px,env(safe-area-inset-bottom))}
+.tb.tPause{top:max(14px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right))}
+.tpill{position:absolute;left:max(26px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:268px;height:112px;display:flex;pointer-events:auto;touch-action:none;border-radius:60px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.22),rgba(28,14,4,.5) 70%);border:3px solid rgba(255,240,210,.75);box-shadow:0 5px 0 rgba(0,0,0,.4),inset 0 -6px 14px rgba(0,0,0,.35),0 0 0 2px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.tpill span{flex:1;display:flex;align-items:center;justify-content:center;transition:background .08s}
+.tpill span+span{border-left:2px solid rgba(255,240,210,.35)}
+.tpill svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+.tpill span.on{background:rgba(255,207,63,.75)}
+.tswap{position:absolute;left:max(26px,env(safe-area-inset-left));bottom:calc(max(26px,env(safe-area-inset-bottom)) + 130px);width:268px;height:62px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.tswap .tb{position:relative}
+.tswap em{font:400 20px "Lilita One",system-ui;font-style:normal;color:#fff;text-shadow:0 2px 0 #000;opacity:.85}
+html.mobile .kbonly{display:none}
+/* aviso para girar el teléfono: el juego solo funciona en horizontal */
+#rotate{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;text-align:center;color:#ffe9c2;background:radial-gradient(ellipse at 50% 40%,#4a260c,#120802 75%)}
+@media (orientation:portrait){html.mobile #rotate{display:flex}}
+.rotbox{display:flex;flex-direction:column;align-items:center;gap:2.2vw}
+.rotbox svg{width:26vw;height:26vw;fill:none;stroke:#ffcf3f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;animation:rotPhone 2.4s ease-in-out infinite}
+.rotbox b{font:400 7.5vw "Lilita One",system-ui;text-shadow:0 .5vw 0 #1b1b1b}
+.rotbox span{font:800 3.6vw Nunito,sans-serif}
+@keyframes rotPhone{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.rotbox svg{animation:none}}
 html.touchui #ov{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 html.touchui .menu button,html.touchui .hubtabs button,html.touchui .roster .rt,html.touchui .cfgcard{min-height:48px}
 html.touchui .sign,html.touchui .screen{max-width:100%}
@@ -428,6 +472,65 @@ ul.stage{flex:1;position:relative;z-index:1;list-style:none;margin:0;padding:10p
 .prof{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:4px solid #1b1b1b;border-radius:16px;padding:10px;box-shadow:0 5px 0 #1b1b1b;color:#3b2010}
 .prof.on{background:linear-gradient(#d9f7c4,#b6e99a);border-color:#2c7a33}
 .prof img{width:64px;height:64px;object-fit:cover;border:3px solid #1b1b1b;border-radius:12px;background:#f7efd9}
+/* amigos */
+.fbtn{display:inline-flex;align-items:center;gap:6px;position:relative}
+.fico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;flex:none}
+.fbadge{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#e2321f;color:#fff;border:2px solid #1b1b1b;font:800 12px/18px Nunito,sans-serif;text-align:center;box-shadow:0 2px 0 #1b1b1b;animation:fBump .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fBump{from{transform:scale(.3)}to{transform:none}}
+.hubtop .fbtn2 b{display:inline-flex;align-items:center;gap:6px}
+.fpop{position:fixed;top:68px;right:16px;z-index:40;width:min(430px,calc(100vw - 32px));max-height:calc(100vh - 88px);display:flex;flex-direction:column;color:#3b2010;text-align:left;
+ background:linear-gradient(#fff6e2,#f3e2bd);border:5px solid #1b1b1b;border-radius:20px;box-shadow:0 9px 0 #1b1b1b,0 26px 60px rgba(0,0,0,.6);overflow:hidden;animation:fIn .22s cubic-bezier(.2,1.2,.4,1)}
+#ov:has(#room:not(.hide)) .fpop{top:84px}
+@keyframes fIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+.fhead{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:linear-gradient(rgba(70,36,12,.25),rgba(50,24,8,.5)),url(tex/wood.jpg) center/320px;border-bottom:4px solid #1b1b1b}
+.fhead h2{flex:1;display:flex;align-items:center;gap:8px;margin:0;font:400 26px "Lilita One",system-ui;color:#ffd978;text-shadow:0 2px 0 #1b1b1b}
+.fhead h2 .fico{width:26px;height:26px}
+.fstat{font:800 12px Nunito,sans-serif;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 10px 3px 22px;position:relative;white-space:nowrap}
+.fstat::before{content:"";position:absolute;left:8px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#9a8a7a}
+.fstat.online::before{background:#3fd56a;box-shadow:0 0 8px #3fd56a}.fstat.connecting::before{background:#ffcf3f}.fstat.error::before{background:#ff5a3c}
+.fx{min-height:0;width:40px;height:40px;padding:0;font-size:18px;border-radius:12px;box-shadow:0 3px 0 #1b1b1b}
+.fmain,.fchat{display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;min-height:0;flex:1}
+.fme{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:3px dashed #b07a3a;border-radius:14px;background:rgba(255,255,255,.6)}
+.fme span{font:800 12px Nunito,sans-serif;width:100%;color:#7a3a12}
+.fme b{flex:1;min-width:0;font:400 20px "Lilita One",system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fme button,.fadd button{min-height:40px;font-size:16px;padding:4px 14px;box-shadow:0 3px 0 #1b1b1b}
+.fadd{display:flex;gap:8px}
+.fadd input,.fcomp input{flex:1;min-width:0;color:#3b2010;-webkit-text-fill-color:#3b2010;background:#fffdf6;border:3px solid #1b1b1b;border-radius:12px;padding:8px 10px;font:700 15px Nunito,sans-serif}
+.fnote{margin:-2px 2px 0;min-height:1em;font:800 13px/1.3 Nunito,sans-serif;color:#2c7a33}.fnote.bad{color:#c0321c}.fnote:empty{display:none}
+.ftabs{display:flex;gap:6px}
+.ftabs button{flex:1;min-height:40px;font-size:17px;padding:4px 8px;background:#5a3418;color:#ffe9c2;box-shadow:0 3px 0 #1b1b1b}
+.ftabs button[aria-selected=true]{background:linear-gradient(#ffe06a,#f2a22a);color:#1b1b1b}
+.ftabs i{font:800 12px Nunito,sans-serif;font-style:normal}.ftabs i.hot{background:#e2321f;color:#fff;border-radius:999px;padding:1px 7px}
+.flist,.fmsgs{flex:1;min-height:120px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px 4px 6px 2px;overscroll-behavior:contain}
+.flist h3{margin:4px 2px 0;font:400 16px "Lilita One",system-ui;color:#d23a1f}
+.frow{display:flex;align-items:center;gap:10px;padding:8px;background:#fff;border:3px solid #1b1b1b;border-radius:14px;box-shadow:0 3px 0 #1b1b1b}
+.frow button{min-height:40px;font-size:15px;padding:4px 12px;box-shadow:0 3px 0 #1b1b1b}
+.frow .fic{width:42px;padding:0;position:relative;font-size:18px}
+.frow .fic .fbadge{top:-9px;right:-9px}
+.fok{background:linear-gradient(#9cf08a,#4fbf4a)}
+.fav{position:relative;flex:none;width:50px;height:50px;line-height:0}
+.fav img{width:100%;height:100%;object-fit:cover;border:3px solid #1b1b1b;border-radius:12px;background:#f7efd9}
+.fav .flagc.badge{position:absolute;left:-6px;bottom:-6px;width:24px;height:24px;margin:0;border-width:2px}
+.fdot{position:absolute;right:-5px;top:-5px;width:16px;height:16px;border-radius:50%;border:3px solid #fff;background:#9a8a7a;box-shadow:0 0 0 2px #1b1b1b}
+.fdot.on{background:#3fd56a}
+.fwho{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fwho b{font:400 19px/1.1 "Lilita One",system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fwho small{font:800 12px Nunito,sans-serif;color:#8a6a4a}.fwho small.on{color:#2c9a3a}
+.fempty{margin:10px 4px;font:700 14px/1.4 Nunito,sans-serif;color:#7a5a3a;text-align:center}
+.fchead{display:flex;align-items:center;gap:10px}
+.fchead>button{min-height:42px;width:42px;padding:0;font-size:24px;box-shadow:0 3px 0 #1b1b1b}
+#fChatWho{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.fmsgs{background:rgba(59,32,16,.07);border:3px solid #1b1b1b;border-radius:14px;padding:10px;min-height:200px}
+.fmsg{max-width:82%;padding:7px 11px 5px;border:3px solid #1b1b1b;border-radius:14px;background:#fff;align-self:flex-start;box-shadow:0 2px 0 #1b1b1b;animation:fIn .2s ease}
+.fmsg.me{align-self:flex-end;background:#ffe9a0}
+.fmsg p{margin:0;font:700 15px/1.35 Nunito,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.fmsg p.fr{font-size:13px}.fmsg button{margin:4px 0 2px;min-height:38px;font-size:15px;box-shadow:0 3px 0 #1b1b1b}
+.fmsg small{display:block;text-align:right;font:800 11px Nunito,sans-serif;color:#9a7a5a;margin-top:2px}
+.fcomp{display:flex;gap:8px}.fcomp button{min-height:44px;font-size:16px;padding:4px 16px;box-shadow:0 3px 0 #1b1b1b}
+.froom{min-height:40px;font-size:15px;box-shadow:0 3px 0 #1b1b1b}
+.ftoast{position:fixed;top:16px;left:50%;z-index:60;max-width:min(520px,90vw);transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,1.2,.4,1);pointer-events:none;
+ font:800 15px/1.3 Nunito,sans-serif;color:#3b2010;background:#fff6e2;border:4px solid #1b1b1b;border-radius:14px;padding:10px 16px;box-shadow:0 6px 0 #1b1b1b}
+.ftoast.on{transform:translate(-50%,0)}
 /* banderas en círculo (perfil, cuentas, sala online) y selector de país */
 .flagc{display:inline-block;flex:none;width:1.25em;height:1.25em;border-radius:50%;background:#ddd center/cover no-repeat;border:2px solid #1b1b1b;box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.35);vertical-align:-.25em;margin-right:.35em}
 .flagc.big{width:44px;height:44px;margin:0;border-width:3px}
@@ -448,7 +551,7 @@ ul.stage{flex:1;position:relative;z-index:1;list-style:none;margin:0;padding:10p
 .ctychip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctychip:hover{background:#fff1c9}
 .ctychip.on{background:linear-gradient(#ffe06a,#f2a22a);box-shadow:0 3px 0 #1b1b1b,0 0 0 3px #fff6e2 inset}
-.prof b{flex:1;min-width:0;font:400 22px/1.05 "Lilita One",system-ui;color:#3b2010;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof b{flex:1 1 9em;min-width:0;font:400 22px/1.05 "Lilita One",system-ui;color:#3b2010;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prof .on-tag{font:800 12px Nunito,sans-serif;color:#2c7a33;display:block}
 .prof button{font-size:15px;padding:4px 12px;min-height:38px;box-shadow:0 3px 0 #1b1b1b}
 .favgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:min(34vh,300px);overflow:auto;padding:4px}
@@ -621,7 +724,7 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
   </div>
   <!-- menú principal -->
   <div class="screen hide" id="title">
-    <div class="topbar"><span class="chip padchip" id="padChip" role="status"></span><button type="button" class="chip" id="profileChip" title="Cuenta y alias"></button></div>
+    <div class="topbar"><span class="chip padchip" id="padChip" role="status"></span><button type="button" class="chip fbtn" id="friendsBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="friendsPop"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19.5c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.1c2.6.1 4.6 1.8 5.3 4.6"/></svg>Amigos<b class="fbadge hide" id="fBadge"></b></button><button type="button" class="chip" id="profileChip" title="Cuenta y alias"></button></div>
     <img class="logoimg small" src="img/titulo.webp" alt="Run! Rooster Run!">
     <nav class="menu" aria-label="Menú principal">
       <button type="button" id="mLocal" autofocus>Jugar en local</button>
@@ -790,7 +893,7 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
         <button type="button" role="tab" data-tab="aves" aria-selected="false">Personajes</button>
         <button type="button" role="tab" data-tab="opciones" aria-selected="false">Opciones</button>
       </nav>
-      <div class="hubcount"><button type="button" class="codechip" id="roomCopy" aria-label="Copiar el código de la sala"><small>Código</small><b id="roomCode"></b></button></div>
+      <div class="hubcount"><button type="button" class="codechip fbtn2" id="roomFriends" aria-label="Amigos: invitar a la sala"><small>Invitar</small><b><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19.5c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.1c2.6.1 4.6 1.8 5.3 4.6"/></svg>Amigos</b></button><button type="button" class="codechip" id="roomCopy" aria-label="Copiar el código de la sala"><small>Código</small><b id="roomCode"></b></button></div>
     </header>
     <section class="hubpane" data-pane="lobby">
       <p class="sub" id="roomSub"></p>
@@ -843,6 +946,23 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
     </div>
     <footer class="runbar"><button type="button" class="alt" id="optReset">Restaurar esta pestaña</button><button type="button" class="alt back" id="optBack">Volver</button></footer>
   </div>
+  <!-- amigos: panel desplegable junto al nombre del jugador -->
+  <section class="fpop hide" id="friendsPop" role="dialog" aria-modal="false" aria-labelledby="fTitle">
+    <header class="fhead"><h2 id="fTitle"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19.5c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.1c2.6.1 4.6 1.8 5.3 4.6"/></svg>Amigos</h2><span class="fstat" id="fStat" role="status"></span><button type="button" class="fx" id="fClose" aria-label="Cerrar amigos">✕</button></header>
+    <div class="fmain" id="fMain">
+      <div class="fme"><span>Tu nombre de usuario</span><b id="fMe">—</b><button type="button" class="alt" id="fCopy">Copiar</button></div>
+      <div class="fadd"><input type="search" id="fSearch" maxlength="26" autocomplete="off" spellcheck="false" placeholder="Nombre#CÓDIGO" aria-label="Buscar por nombre de usuario"><button type="button" id="fSend">Agregar</button></div>
+      <p class="fnote" id="fNote" role="status"></p>
+      <div class="ftabs" role="tablist"><button type="button" role="tab" data-ft="amigos">Amigos <i id="fCntA"></i></button><button type="button" role="tab" data-ft="sol">Solicitudes <i id="fCntS"></i></button></div>
+      <div class="flist" id="fList"></div>
+    </div>
+    <div class="fchat hide" id="fChat">
+      <div class="fchead"><button type="button" class="alt" id="fBack" aria-label="Volver a la lista">‹</button><div id="fChatWho"></div></div>
+      <div class="fmsgs" id="fMsgs" aria-live="polite"></div>
+      <button type="button" class="alt froom hide" id="fRoomSend">Enviar el código de mi sala</button>
+      <div class="fcomp"><input type="text" id="fMsgIn" maxlength="300" autocomplete="off" placeholder="Escribe un mensaje…" aria-label="Mensaje"><button type="button" id="fMsgSend">Enviar</button></div>
+    </div>
+  </section>
   <!-- carga -->
   <div class="hide" id="loading" role="status">
     <div class="loadbg" id="loadBg"></div>
@@ -893,13 +1013,18 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
 <script src="js/mando.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/red.js"></script>
+<script src="js/amigos.js"></script>
 <script src="js/voz.js"></script>
 <script src="js/nav.js"></script>
 
+<div class="ftoast" id="fToast" role="status" aria-live="polite"></div>
+<div id="rotate" role="alert"><div class="rotbox"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="44" rx="5"/><path d="M28 44h8"/><path d="M50 30a20 20 0 0 1-8 18M44 46l-2 3 4 1"/></svg><b>Gira tu dispositivo</b><span>Run! Rooster Run! se juega en horizontal</span></div></div>
 <div id="touch" class="touchpad" aria-hidden="true">
- <div class="tgroup tl"><button type="button" class="tbtn tl-l" data-act="l" aria-label="Izquierda">◀</button><button type="button" class="tbtn tl-r" data-act="r" aria-label="Derecha">▶</button></div>
- <div class="tgroup tr"><button type="button" class="tbtn tbig tj" data-act="jump" aria-label="Saltar o aletear">▲</button><button type="button" class="tbtn tdown" data-act="down" aria-label="Anclar o bajar">▼</button><button type="button" class="tbtn tab" data-act="ab" aria-label="Habilidad">✨</button><button type="button" class="tbtn thit" data-act="hit" aria-label="Golpear">💥</button><button type="button" class="tbtn tpush" data-act="push" aria-label="Empujar">✊</button><button type="button" class="tbtn tsm tprev" data-act="prev" aria-label="Ave anterior">⟨</button><button type="button" class="tbtn tsm tnext" data-act="next" aria-label="Ave siguiente">⟩</button></div>
- <div class="tgroup tt"><button type="button" class="tbtn tsm" data-act="pause" aria-label="Pausa">❚❚</button></div>
+ <div class="tpill" id="tPill"><span data-side="l"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></svg></span><span data-side="r"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></svg></span></div>
+ <div class="tswap"><button type="button" class="tb ts" data-act="prev" aria-label="Ave anterior"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" /></svg></button><em>Ave</em><button type="button" class="tb ts" data-act="next" aria-label="Ave siguiente"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" /></svg></button></div>
+ <div class="tdiamond"><button type="button" class="tb tY" data-act="ab" aria-label="Habilidad"><svg viewBox="0 0 24 24"><path d="M12 3c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7zM19 16c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z" /></svg><i>Habilidad</i></button><button type="button" class="tb tX" data-act="hit" aria-label="Golpe"><svg viewBox="0 0 24 24"><path d="m12 2 2.2 5.6L20 6l-2.6 5.3L22 14l-5.7.9L17 21l-5-3.4L7 21l.7-6.1L2 14l4.6-2.7L4 6l5.8 1.6z" /></svg><i>Golpe</i></button><button type="button" class="tb tB" data-act="down" aria-label="Anclar"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M8 11h8M4.5 14a7.5 7.5 0 0 0 15 0" /></svg><i>Anclar</i></button><button type="button" class="tb tA" data-act="jump" aria-label="Saltar"><svg viewBox="0 0 24 24"><path d="m5 13 7-7 7 7M5 19l7-7 7 7" /></svg><i>Saltar</i></button></div>
+ <button type="button" class="tb tP" data-act="push" aria-label="Empujar"><svg viewBox="0 0 24 24"><path d="M3 12h11M10 7l5 5-5 5M19 5v14" /></svg><i>Empujar</i></button>
+ <button type="button" class="tb tPause" data-act="pause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></button>
 </div>
 <script>
 {
@@ -909,7 +1034,7 @@ let W=0,H=0,DPR=1;
 const ASPECTS={libre:0,'16:9':16/9,'16:10':1.6,'21:9':21/9,'4:3':4/3},RES_H={auto:0,'720':720,'900':900,'1080':1080,'1440':1440,'2160':2160};
 function resize(){const v=RRConfig.settings.video,ar=ASPECTS[v.aspect]||0;const vv=window.visualViewport;let bw=Math.round(vv?vv.width:innerWidth),bh=Math.round(vv?vv.height:innerHeight);if(ar){if(bw/bh>ar)bw=Math.round(bh*ar);else bh=Math.round(bw/ar);}
  W=bw;H=bh;cv.style.width=bw+'px';cv.style.height=bh+'px';cv.style.left=Math.round((innerWidth-bw)/2)+'px';cv.style.top=Math.round((innerHeight-bh)/2)+'px';
- const rh=RES_H[v.res]||0;DPR=rh?Math.max(.4,Math.min(3,rh/bh)):Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);}
+ const rh=RES_H[v.res]||0;DPR=rh?Math.max(.4,Math.min(3,rh/bh)):Math.min(2,(window.devicePixelRatio||1)*(window.RR_MOBILE?(window.RR_PAGE_SCALE||1):1));cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);}
 resize();addEventListener('resize',resize);if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 
 /* ---------- constantes ---------- */
@@ -1457,10 +1582,36 @@ function readInputs(){
   if(!remote&&(p.dev==='kb1'||solo))for(let d=1;d<=N;d++)if(pressed['Digit'+d]||pressed['Numpad'+d])selectFor(p,d-1);
   const k=chickens[p.sel].ctrl;k.l=k.l||!!inp.l;k.r=k.r||!!inp.r;k.jh=k.jh||!!inp.jh;k.jp=k.jp||!!inp.jp;k.ap=k.ap||!!inp.ap;k.pu=k.pu||!!inp.pu;k.hit=k.hit||!!inp.hit;k.dh=k.dh||!!inp.dh;k.ab=k.ab||!!inp.ab;
  });
+ botInputs();
  mouseAb=false;wheelDir=0;
  pads.forEach((gp,k)=>{padPrev[k]=gp.buttons.map(x=>x.pressed);});
  for(const k in pressed)delete pressed[k];
 }
+/* IA de los compañeros (aves que no maneja ningún jugador, p. ej. al jugar solo): siguen de cerca al jugador más cercano,
+   saltan cuando él sube o cuando se atascan, aletean para no quedarse atrás, se anclan para sostenerlo cuando cuelga
+   (y recogen cuerda), huyen del perseguidor y tiran para liberar a un compañero atrapado. */
+let botT=0;
+function botInputs(){const now=performance.now(),dt=Math.min(.05,botT?(now-botT)/1000:.016);botT=now;
+ if(netRole()==='client'||!players.length)return;
+ const sel=new Set(players.map(p=>p.sel)),hum=[...sel].map(i=>chickens[i]).filter(c=>c&&!c.dead);if(!hum.length)return;
+ chickens.forEach((c,i)=>{if(sel.has(i)||c.dead||c.caught||c.carriedBy)return;let ld=hum[0],bd=1e9;
+  for(const h of hum){const d=Math.abs(h.x-c.x)+Math.abs(h.y-c.y);if(d<bd){bd=d;ld=h;}}botDrive(c,ld,dt);});}
+function botDrive(c,ld,dt){const k=c.ctrl,b=c.bot||(c.bot={stuck:0,hold:0,cool:0,abCd:3,anch:0});b.cool-=dt;b.abCd-=dt;
+ let ch=null;try{if(typeof P!=='undefined'&&P&&Pon())ch=P;}catch(e){}
+ const danger=!!ch&&Math.abs(ch.x-c.x)<240&&Math.abs(ch.y-c.y)<180,cap=chickens.find(o=>o!==c&&o.caught&&!o.dead);
+ let tx;if(cap)tx=c.x+(Math.sign(c.x-cap.x)||1)*220;else if(danger)tx=c.x+(Math.sign(c.x-ch.x)||1)*300;
+ else{const side=Math.sign(c.x-ld.x)||-(ld.face||1);tx=ld.x+side*70;}
+ const dx=tx-c.x,above=ld.y<c.y-55,below=ld.y>c.y+55,dist=Math.hypot(ld.x-c.x,ld.y-c.y);
+ if(c.anchored){b.anch+=dt;const free=danger||cap||(ld.grounded&&Math.abs(ld.y-c.y)<70)||b.anch>7;
+  if(free&&b.cool<=0){k.ap=true;b.cool=.4;b.anch=0;}else if(ld.hang)k.jh=true;return;}
+ if(!danger&&!cap&&c.grounded&&!c.climb&&b.cool<=0&&dist>140&&(ld.hang||(!ld.grounded&&ld.y<c.y-150&&ld.vy>0))){k.ap=true;b.cool=.6;b.anch=0;return;}
+ if(c.climb){if(above)k.jh=true;else if(below)k.dh=true;if(Math.abs(dx)>30){if(dx>0)k.r=true;else k.l=true;}return;}
+ const move=Math.abs(dx)>(danger||cap?10:45);if(move){if(dx>0)k.r=true;else k.l=true;}
+ if(c.grounded){if(move&&Math.abs(c.vx)<25)b.stuck+=dt;else b.stuck=Math.max(0,b.stuck-dt*2);}
+ if(c.grounded&&b.cool<=0&&((above&&Math.abs(ld.x-c.x)<320)||b.stuck>.28||(danger&&Math.random()<dt*3))){k.jp=true;k.jh=true;b.hold=above?.6:.35;b.cool=.45;b.stuck=0;}
+ if(b.hold>0){b.hold-=dt;k.jh=true;}
+ else if(!c.grounded&&c.vy>0&&(c.y>ld.y+20||danger)&&c.stamina>c.stMax*.25)k.jh=true;
+ if(danger&&b.abCd<=0){k.ab=true;b.abCd=6;}}
 function screenToWorld(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left-W/2)/cam.z+cam.x,(e.clientY-r.top-H/2)/cam.z+cam.y];}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{if(state!=='play'||!players.length)return;
@@ -2661,17 +2812,17 @@ function menuPads(){const list=(navigator.getGamepads?[...navigator.getGamepads(
 /* ---------- pantallas ---------- */
 const ov=document.getElementById('ov'),$=id=>document.getElementById(id);
 /* pantalla táctil (teléfono o tableta): se muestran los controles en pantalla */
-const TOUCH_UI=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+const TOUCH_UI=!!window.RR_MOBILE;
 const PANELS={studio:'press',intro:'press',press:'press',shop:'menu',title:'menu',account:'menu',lobby:'menu',online:'menu',room:'menu',pickLevel:'menu',pickChaser:'menu',confirm:'menu',reconnect:'menu',options:'menu',loading:'loading',pause:'pause',win:'win',caught:'caught'};
 const panels={};for(const k in PANELS)panels[k]=$(k);
 let curPanel='press',optReturn='title';
 let shownAt=0;
-function show(name,keepState){document.documentElement.classList.remove('playing');curPanel=name;if(name==='press')RRAudio.titleDrop();shownAt=performance.now();RRNav.reset();if(!keepState)state=PANELS[name];for(const k in panels)panels[k].classList.toggle('hide',k!==name);ov.classList.remove('hide');ov.scrollTop=0;renderPrompts();if(name==='pause'){$('pauseCtl').innerHTML=ctlHtml();renderVoice();}
+function show(name,keepState){document.documentElement.classList.remove('playing');if(fOpen&&name!=='title'&&name!=='room')closeFriends(true);curPanel=name;if(name==='press')RRAudio.titleDrop();shownAt=performance.now();RRNav.reset();if(!keepState)state=PANELS[name];for(const k in panels)panels[k].classList.toggle('hide',k!==name);ov.classList.remove('hide');ov.scrollTop=0;renderPrompts();if(name==='pause'){$('pauseCtl').innerHTML=ctlHtml();renderVoice();}
  if(name==='title'||name==='account'||name==='shop'||(name==='options'&&optReturn==='title'))RRAudio.play('menu');
  else if(name==='lobby'||name==='online'||name==='room')RRAudio.play('escenario1');
  if(PANELS[name]!=='press'&&name!=='loading')setTimeout(()=>{if(curPanel===name&&(!document.activeElement||!panels[name].contains(document.activeElement)))RRNav.first();},30);}
 function hideOv(){document.documentElement.classList.add('playing');ov.classList.add('hide');$('prompts').classList.remove('on');if(document.activeElement)document.activeElement.blur();last=performance.now();}
-RRNav.init({root:()=>panels[curPanel],active:()=>!ov.classList.contains('hide')&&PANELS[curPanel]!=='press'&&curPanel!=='loading'&&!bindCap,back:goBack,
+RRNav.init({root:()=>fOpen?$('friendsPop'):panels[curPanel],active:()=>!ov.classList.contains('hide')&&PANELS[curPanel]!=='press'&&curPanel!=='loading'&&!bindCap,back:k=>{if(fOpen){closeFriends();return;}goBack(k);},
  tab:(d,k)=>{if(curPanel==='options')switchTab(d);else if(curPanel==='lobby')switchHubTab(d);else if(curPanel==='room'||curPanel==='online')cycleHubTab(curPanel,d);},
  btn:(i,k)=>{if(i===9&&curPanel==='pause'){resume();return true;}
   if((curPanel==='lobby'||curPanel==='room')&&i===3){pressRun();return true;} // Y / △ / X (Switch): ¡a correr!
@@ -2719,7 +2870,7 @@ addEventListener('keydown',e=>{if(curPanel==='press'&&!['ShiftLeft','ShiftRight'
 panels.press.addEventListener('pointerdown',pressStart);
 
 /* ---------- menú principal ---------- */
-function renderTitle(){const p=RRConfig.active();$('profileChip').innerHTML=p?(p.country&&PAIS.has(p.country)?flagHtml(p.country):'👤 ')+esc(p.alias):'👤 Crear cuenta';renderPadChip();}
+function renderTitle(){syncFriends();const p=RRConfig.active();$('profileChip').innerHTML=p?(p.country&&PAIS.has(p.country)?flagHtml(p.country):'👤 ')+esc(p.alias):'👤 Crear cuenta';renderPadChip();}
 function renderPadChip(){const pads=RRPad.list(),c=$('padChip');c.classList.toggle('off',!pads.length);
  c.textContent=pads.length?'🎮 '+(pads.length>1?pads.length+' mandos':RRPad.detect(pads[0]).name):'🎮 Sin mando (pulsa un botón)';c.title=pads.map((g,k)=>'Mando '+(k+1)+': '+g.id).join(' · ')||'Conecta un mando y pulsa cualquier botón para que el navegador lo detecte.';}
 $('profileChip').addEventListener('click',()=>{show('account');renderAccount();});
@@ -2853,7 +3004,7 @@ function renderLobby(){fixSlots();
  noteEl.textContent=(lobby.count===1?'Con 1 jugador controlas 2 aves y cambias entre ellas. ':'')+(pads.length?'Mandos conectados: '+pads.map((g,k)=>(k+1)+' · '+RRPad.detect(g).name).join(', ')+'. Los mandos sin jugador manejan a J1; pulsa Start en uno para sumarlo como jugador nuevo.':'Ningún mando conectado (pulsa un botón del mando para que el navegador lo detecte).');
  $('stageBg').style.backgroundImage=`url(${LV_IMG(LV)})`;
  const devs=[['kb1','Teclado WASD + mandos libres'],['kb2','Teclado der. (flechas)']].concat([0,1,2,3,4,5].map(k=>['gp'+k,'Mando '+(k+1)+(pads[k]?' · '+RRPad.detect(pads[k]).name:' (sin conectar)')]));
- slotsEl.innerHTML=lobby.slots.slice(0,n).map((s,i)=>{const human=i<lobby.count,D=DEFS[s.char],o=ORD[i];
+ slotsEl.dataset.n=n;slotsEl.innerHTML=lobby.slots.slice(0,n).map((s,i)=>{const human=i<lobby.count,D=DEFS[s.char],o=ORD[i];
   const tag=human?`<div class="pedtag"><b>J${i+1}</b>${devIcon(s.dev)}${esc(devShort(s.dev))}</div>`:`<div class="pedtag"><b>IA</b>Compañero</div>`;
   return`<div class="ped${i===0?' me':''}${i===lobby.active?' act':''}${human?'':' bot'}" style="--pc:${slotCol(i)};order:${o};animation-delay:${Math.abs(o)*70}ms">${tag}
    <button type="button" class="pedbird" data-act="${i}" aria-label="Cambiar el ave de ${human?'J'+(i+1):'tu compañero'} (ahora ${esc(D.name)})"><canvas data-bird="${s.char}" data-key="ped${i}" data-face="${o>0?-1:1}"></canvas></button><i class="pedbase" aria-hidden="true"></i>
@@ -3164,7 +3315,7 @@ function clientMsg(d){switch(d.t){
  case 'full':leaveRoom(d.why||'La sala está llena.');break;
  case 'badver':leaveRoom('Tu versión del juego no coincide con la del anfitrión.');break;
  case 'bye':leaveRoom('El anfitrión cerró la sala.');break;}}
-function renderRoom(){const host=netRole()==='host';$('roomCode').textContent=RRNet.code||'';
+function renderRoom(){$('roomPlayers').dataset.n=Math.max(1,room.players.length);const host=netRole()==='host';$('roomCode').textContent=RRNet.code||'';
  $('roomSub').textContent=host?'Eres el anfitrión: tu equipo simula la partida. Comparte el código con tus amigos.':'Sala de '+(room.hostAlias||'tu amigo')+'. Elige tu ave y marca que estás listo.';
  const ul=$('roomPlayers');ul.textContent='';const myId=host?'host':RRNet.myId;
  room.players.forEach((p,i)=>{const li=document.createElement('li');li.className='ped rstage';li.style.setProperty('--pc',PCOLORS[i]);li.dataset.pid=p.id;
@@ -3365,17 +3516,87 @@ addEventListener('keydown',e=>{if(!bindCap||bindCap.kind!=='key')return;e.preven
 addEventListener('keydown',e=>{if(bindCap&&bindCap.kind==='pad'&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();bindCap=null;renderOptions();}},true);
 document.addEventListener('fullscreenchange',()=>{RRConfig.settings.video.full=!!document.fullscreenElement;RRConfig.saveSettings();setTimeout(resize,50);if(curPanel==='options'&&optTab==='video')renderOptions();});
 
+/* ---------- amigos: lista, solicitudes, presencia y mensajes (js/amigos.js) ---------- */
+let fOpen=false,fTab='amigos',fChatWith=null,fSyncKey='',fToastT=0;
+function meFriend(){const p=RRConfig.active();if(!p)return null;return{id:p.id,code:RRConfig.friendCode(p.id),name:p.alias,cty:p.country||null,fav:p.fav|0};}
+function syncFriends(){const m=meFriend(),k=m?[m.id,m.code,m.name,m.cty,m.fav].join('|'):'';if(k===fSyncKey)return;fSyncKey=k;if(m)RRAmigos.start(m);else RRAmigos.stop();}
+const fAvatar=o=>`<span class="fav"><img src="${(DEFS[o.fav]||DEFS[2]).portrait}" alt="">${flagHtml(o.cty,'badge')}<i class="fdot ${o.online?'on':'off'}" aria-hidden="true"></i></span>`;
+const roomCodeNow=()=>{if(!netRole())return'';const c=RRNet.normCode($('roomCode').textContent);return/^[A-Z0-9]{5}$/.test(c)?c:'';};
+const fTime=ts=>new Date(ts).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+function renderFriends(){const b=RRAmigos.badge();for(const el of[$('fBadge')]){el.textContent=b>9?'9+':b;el.classList.toggle('hide',!b);}
+ if(!fOpen)return;const me=RRAmigos.me(),S=RRAmigos.status();
+ $('fMe').textContent=me?me.name+'#'+me.code:'—';$('fCopy').disabled=!me;
+ $('fStat').textContent=!me?'Sin cuenta':S.status==='online'?'En línea':S.status==='connecting'?'Conectando…':S.status==='error'?'Sin conexión':'';
+ $('fStat').className='fstat '+(S.status||'off');if(S.status==='error'&&S.err&&!$('fNote').textContent)$('fNote').textContent=S.err;
+ $('fMain').classList.toggle('hide',!!fChatWith);$('fChat').classList.toggle('hide',!fChatWith);
+ const L=me?RRAmigos.lists():{friends:[],inc:[],out:[]};
+ $('fCntA').textContent=L.friends.length?`(${L.friends.filter(f=>f.online).length}/${L.friends.length})`:'';$('fCntS').textContent=L.inc.length?L.inc.length:'';$('fCntS').classList.toggle('hot',!!L.inc.length);
+ for(const t of document.querySelectorAll('#friendsPop [data-ft]'))t.setAttribute('aria-selected',String(t.dataset.ft===fTab));
+ if(fChatWith){renderFriendChat(L);return;}
+ let h='';if(!me)h='<p class="fempty">Crea tu cuenta (Cuenta y alias) para tener amigos.</p>';
+ else if(fTab==='amigos')h=L.friends.length?L.friends.map(f=>`<div class="frow">${fAvatar(f)}<div class="fwho"><b>${esc(f.name)}</b><small class="${f.online?'on':''}">${f.online?'En línea':'Desconectado'}</small></div>
+   <button type="button" class="fic" data-fa="chat" data-c="${f.code}" aria-label="Escribir a ${esc(f.name)}">💬${f.unread?`<b class="fbadge">${f.unread>9?'9+':f.unread}</b>`:''}</button><button type="button" class="alt fic" data-fa="del" data-c="${f.code}" aria-label="Eliminar a ${esc(f.name)}">✕</button></div>`).join(''):
+   '<p class="fempty">Todavía no tienes amigos. Comparte tu nombre de usuario o escribe el de un amigo arriba y pulsa Agregar.</p>';
+ else h=(L.inc.length?'<h3>Recibidas</h3>'+L.inc.map(f=>`<div class="frow">${fAvatar(f)}<div class="fwho"><b>${esc(f.name||f.code)}</b><small>Quiere ser tu amigo</small></div><button type="button" class="fok" data-fa="acc" data-c="${f.code}">Aceptar</button><button type="button" class="alt" data-fa="dec" data-c="${f.code}">Rechazar</button></div>`).join(''):'')+
+   (L.out.length?'<h3>Enviadas</h3>'+L.out.map(f=>`<div class="frow">${fAvatar(f)}<div class="fwho"><b>${esc(f.name)}</b><small>${f.online?'En línea · ':''}Esperando respuesta</small></div><button type="button" class="alt" data-fa="cancel" data-c="${f.code}">Cancelar</button></div>`).join(''):'')||
+   '<p class="fempty">No tienes solicitudes pendientes.</p>';
+ $('fList').innerHTML=h;}
+function renderFriendChat(L){const f=L.friends.find(x=>x.code===fChatWith);if(!f){fChatWith=null;renderFriends();return;}RRAmigos.markRead(f.code);
+ $('fChatWho').innerHTML=`${fAvatar(f)}<div class="fwho"><b>${esc(f.name)}</b><small class="${f.online?'on':''}">${f.online?'En línea':'Desconectado: le llegará al conectarse'}</small></div>`;
+ const box=$('fMsgs'),atEnd=box.scrollTop+box.clientHeight>=box.scrollHeight-30,ms=RRAmigos.msgs(f.code);
+ box.innerHTML=ms.length?ms.map(m=>`<div class="fmsg ${m.from==='me'?'me':'them'}">${m.text?`<p>${esc(m.text)}</p>`:''}${m.room?(m.from==='me'?`<p class="fr">Invitación a tu sala <b>${m.room}</b></p>`:`<button type="button" class="fok" data-join="${m.room}">Unirme a la sala ${m.room}</button>`):''}<small>${fTime(m.ts)}${m.from==='me'&&m.st==='pend'?' · en cola':''}</small></div>`).join(''):`<p class="fempty">Escríbele a ${esc(f.name)}: puedes mandarle el código de tu sala o lo que necesites decir.</p>`;
+ if(atEnd)box.scrollTop=box.scrollHeight;const rc=roomCodeNow();$('fRoomSend').classList.toggle('hide',!rc);if(rc)$('fRoomSend').textContent='Enviar el código de mi sala ('+rc+')';}
+function openFriends(){if(!RRConfig.active()){show('account');renderAccount('Crea tu cuenta para tener amigos.');return;}fOpen=true;$('friendsPop').classList.remove('hide');$('friendsBtn').setAttribute('aria-expanded','true');$('fNote').textContent='';renderFriends();RRNav.reset();setTimeout(()=>RRNav.first(),20);RRAudio.blip('ok');}
+function closeFriends(quiet){if(!fOpen)return;fOpen=false;fChatWith=null;$('friendsPop').classList.add('hide');$('friendsBtn').setAttribute('aria-expanded','false');RRNav.reset();
+ if(!quiet){const t=curPanel==='room'?$('roomFriends'):$('friendsBtn');if(t&&t.offsetParent)t.focus({preventScroll:true});RRAudio.blip('back');}}
+function friendToast(txt){const t=$('fToast');t.textContent=txt;t.classList.add('on');clearTimeout(fToastT);fToastT=setTimeout(()=>t.classList.remove('on'),3800);}
+function joinFromInvite(code){closeFriends(true);if(netRole()){friendToast('Ya estás en una sala: sal de ella para unirte a otra.');return;}renderOnline();show('online');$('codeIn').value=code;$('onJoin').click();}
+$('friendsBtn').addEventListener('click',()=>fOpen?closeFriends():openFriends());
+$('roomFriends').addEventListener('click',()=>fOpen?closeFriends():openFriends());
+$('fClose').addEventListener('click',()=>closeFriends());
+$('fSend').addEventListener('click',()=>{const r=RRAmigos.request($('fSearch').value);$('fNote').textContent=r.msg;$('fNote').classList.toggle('bad',!r.ok);if(r.ok){$('fSearch').value='';fTab='sol';renderFriends();RRAudio.blip('ok');}});
+$('fSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('fSend').click();}});
+$('fCopy').addEventListener('click',()=>{const t=$('fMe').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('fNote').textContent='Copiado: '+t+'. Compártelo con tus amigos.';},()=>{$('fNote').textContent='Tu nombre de usuario es '+t+'.';});$('fNote').classList.remove('bad');});
+for(const t of document.querySelectorAll('#friendsPop [data-ft]'))t.addEventListener('click',()=>{fTab=t.dataset.ft;renderFriends();});
+$('fList').addEventListener('click',e=>{const b=e.target.closest('button[data-fa]');if(!b)return;const c=b.dataset.c,a=b.dataset.fa,f=RRAmigos.lists().friends.find(x=>x.code===c);
+ if(a==='chat'){fChatWith=c;renderFriends();setTimeout(()=>$('fMsgIn').focus(),20);}
+ else if(a==='del'){if(confirm('¿Eliminar a '+(f?f.name:c)+' de tus amigos?'))RRAmigos.remove(c);}
+ else if(a==='acc'){RRAmigos.accept(c);$('fNote').textContent='¡Ahora son amigos!';$('fNote').classList.remove('bad');RRAudio.blip('ok');}
+ else if(a==='dec')RRAmigos.decline(c);else if(a==='cancel')RRAmigos.cancel(c);});
+$('fBack').addEventListener('click',()=>{fChatWith=null;renderFriends();setTimeout(()=>RRNav.first(),20);});
+const fSendMsg=()=>{const v=$('fMsgIn').value;if(fChatWith&&RRAmigos.message(fChatWith,v)){$('fMsgIn').value='';$('fMsgs').scrollTop=1e9;}};
+$('fMsgSend').addEventListener('click',fSendMsg);$('fMsgIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fSendMsg();}});
+$('fRoomSend').addEventListener('click',()=>{const rc=roomCodeNow();if(fChatWith&&rc)RRAmigos.message(fChatWith,'¡Únete a mi sala!',rc);});
+$('fMsgs').addEventListener('click',e=>{const b=e.target.closest('button[data-join]');if(b)joinFromInvite(b.dataset.join);});
+RRAmigos.on('change',()=>{renderFriends();});
+RRAmigos.on('notify',n=>{if(n.kind==='msg'&&fOpen&&fChatWith===n.code)return;
+ friendToast(n.kind==='req'?n.name+' te envió una solicitud de amistad':n.kind==='acc'?n.name+' aceptó tu solicitud: ¡ya son amigos!':n.kind==='dec'?n.name+' rechazó tu solicitud':n.name+': '+n.text);
+ if(!document.documentElement.classList.contains('playing'))RRAudio.blip('ok');});
+
 /* ---------- controles táctiles: en teléfonos y tabletas, los botones en pantalla simulan el teclado (y pausa) ---------- */
 document.documentElement.classList.toggle('touchui',TOUCH_UI);
 const touchCode=act=>{const k=RRConfig.settings.keys.kb1[act];return k&&k[0]?k[0]:null;};
-function touchDown(el,act){if(!document.documentElement.classList.contains('playing'))return;el.classList.add('on');
+const isPlaying=()=>document.documentElement.classList.contains('playing');
+function touchDown(el,act){if(!isPlaying())return;el.classList.add('on');
  if(act==='pause'){if(state==='play')openPause();return;}
- const code=touchCode(act);if(code){if(!keys[code])pressed[code]=true;keys[code]=true;}}
+ const code=touchCode(act);if(code){if(!keys[code])pressed[code]=true;keys[code]=true;}if(navigator.vibrate)try{navigator.vibrate(8);}catch(e){}}
 function touchUp(el,act){el.classList.remove('on');const code=touchCode(act);if(code)keys[code]=false;}
-for(const b of document.querySelectorAll('#touch [data-act]')){
+for(const b of document.querySelectorAll('#touch .tb[data-act]')){
  b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}touchDown(b,b.dataset.act);});
  for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>touchUp(b,b.dataset.act));
  b.addEventListener('contextmenu',e=>e.preventDefault());}
+/* cruceta de izquierda/derecha: se desliza el dedo de un lado a otro sin levantarlo */
+{const pill=$('tPill'),halves={l:pill.querySelector('[data-side=l]'),r:pill.querySelector('[data-side=r]')};let pid=null,side=null;
+ const setSide=sd=>{if(sd===side)return;if(side){halves[side].classList.remove('on');const c=touchCode(side);if(c)keys[c]=false;}side=sd;
+  if(sd&&isPlaying()){halves[sd].classList.add('on');const c=touchCode(sd);if(c){if(!keys[c])pressed[c]=true;keys[c]=true;}}};
+ const sideAt=e=>{const r=pill.getBoundingClientRect();return e.clientX<r.left+r.width/2?'l':'r';};
+ pill.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;try{pill.setPointerCapture(pid);}catch(err){}setSide(sideAt(e));});
+ pill.addEventListener('pointermove',e=>{if(e.pointerId===pid)setSide(sideAt(e));});
+ for(const ev of['pointerup','pointercancel','lostpointercapture'])pill.addEventListener(ev,e=>{if(e.pointerId===pid){pid=null;setSide(null);}});
+ pill.addEventListener('contextmenu',e=>e.preventDefault());}
+/* en vertical se pausa la partida (el aviso pide girar el teléfono) */
+if(TOUCH_UI){const pm=matchMedia('(orientation:portrait)');const onRot=()=>{if(pm.matches&&state==='play')openPause();setTimeout(resize,250);};
+ if(pm.addEventListener)pm.addEventListener('change',onRot);else if(pm.addListener)pm.addListener(onRot);}
 
 /* ---------- arranque: logo de Renderk Studio → video de introducción (siempre con sonido) → pantalla de inicio ---------- */
 const INTRO_SRC='video/Intro%20Run%20Rooster%20Run.mp4',introVid=$('introVid');

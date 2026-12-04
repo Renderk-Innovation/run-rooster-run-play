@@ -43,10 +43,14 @@ async function hashPin(pin){const txt='rrr-pin:'+pin;
  try{if(crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}}catch(e){}
  let h=2166136261;for(let i=0;i<txt.length;i++){h^=txt.charCodeAt(i);h=Math.imul(h,16777619);}return'f'+(h>>>0).toString(16);}
 function persist(){save('profiles',profiles);save('active',activeId);}
+/* código de amigo: 6 caracteres fijos por cuenta (nombre de usuario = alias#CÓDIGO) */
+const FCODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function newFriendCode(){const a=new Uint32Array(6);crypto.getRandomValues(a);let s='';for(const x of a)s+=FCODE_CH[x%FCODE_CH.length];return s;}
+function friendCode(id){const p=profiles.find(q=>q.id===id);if(!p)return null;if(!/^[A-HJ-NP-Z2-9]{6}$/.test(p.code||'')){p.code=newFriendCode();persist();}return p.code;}
 const cleanCountry=c=>typeof c==='string'&&/^[a-z]{2}$/.test(c)?c:null;
 async function createProfile(alias,pin,fav,country){alias=cleanAlias(alias);const err=aliasError(alias);if(err)throw new Error(err);
  if(pin&&!/^\d{4}$/.test(pin))throw new Error('El PIN debe tener 4 números.');
- const p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),alias,fav:fav|0,country:cleanCountry(country),pin:pin?await hashPin(pin):null,created:Date.now()};
+ const p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),alias,fav:fav|0,country:cleanCountry(country),code:newFriendCode(),pin:pin?await hashPin(pin):null,created:Date.now()};
  profiles.push(p);activeId=p.id;persist();return p;}
 async function selectProfile(id,pin){const p=profiles.find(q=>q.id===id);if(!p)throw new Error('Perfil no encontrado.');
  if(p.pin&&(await hashPin(pin||''))!==p.pin)throw new Error('PIN incorrecto.');activeId=id;persist();return p;}
@@ -55,5 +59,5 @@ function updateProfile(id,ch){const p=profiles.find(q=>q.id===id);if(!p)return;i
 const active=()=>profiles.find(p=>p.id===activeId)||null;
 
 window.RRConfig={settings,saveSettings,resetSection,KEY_ACTIONS,SYS_ACTIONS,PAD_ACTIONS,keyLabel,padLabel,hasKey,
- profiles:()=>profiles.slice(),active,createProfile,selectProfile,removeProfile,updateProfile,aliasError,cleanAlias,cleanCountry};
+ profiles:()=>profiles.slice(),active,createProfile,selectProfile,removeProfile,updateProfile,aliasError,cleanAlias,cleanCountry,friendCode};
 })();

@@ -63,9 +63,18 @@ addEventListener('keydown',e=>{if(e.code)setNav(true);if(!opt.active())return;co
  if((d==='left'||d==='right')&&a&&(a.type==='range'||a.tagName==='SELECT'))return; // el navegador ya los ajusta
  e.preventDefault();e.stopImmediatePropagation();move(d);},true);
 // mando: k = posición del mando entre los conectados (la misma que usa "Mando k+1" en el juego)
-const prev={};let rep={dir:null,t:0};
+const prev={};let rep={dir:null,t:0},scrollT=0,scrollEl=null,scrollPick=0;
+/* joystick derecho: desplaza la lista o el panel que tenga barra de scroll (el más cercano a la selección, o el más grande) */
+const canScroll=e=>{if(!e||e.nodeType!==1)return false;const s=getComputedStyle(e);return/(auto|scroll)/.test(s.overflowY+' '+s.overflowX)&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2);};
+function scrollTarget(now){if(scrollEl&&now<scrollPick&&scrollEl.isConnected)return scrollEl;const root=opt.root(),ov=document.getElementById('ov');let t=null;
+ for(let e=document.activeElement;e&&e!==document.body;e=e.parentElement)if(canScroll(e)){t=e;break;}
+ if(!t&&root){let ba=0;for(const e of root.querySelectorAll('*')){if(!visible(e)||!canScroll(e))continue;const r=e.getBoundingClientRect(),a=r.width*r.height;if(a>ba){ba=a;t=e;}}}
+ if(!t&&root&&canScroll(root))t=root;if(!t&&canScroll(ov))t=ov;scrollEl=t;scrollPick=now+400;return t;}
 function poll(now){requestAnimationFrame(poll);const pads=(navigator.getGamepads?[...navigator.getGamepads()]:[]).filter(Boolean);
  if(!opt.active()){for(const gp of pads){if(gp.buttons.some(x=>x.pressed)||Math.abs(gp.axes[0]||0)>.6||Math.abs(gp.axes[1]||0)>.6)setNav(true);prev[gp.index]=gp.buttons.map(x=>x.pressed);}rep.dir=null;return;}
+ let sx=0,sy=0;for(const gp of pads){const rx=gp.axes[2]||0,ry=gp.axes[3]||0;if(Math.abs(rx)>.22)sx+=rx;if(Math.abs(ry)>.22)sy+=ry;}
+ const sdt=Math.min(.05,scrollT?(now-scrollT)/1000:.016);scrollT=now;
+ if(sx||sy){const t=scrollTarget(now);if(t)t.scrollBy({left:sx*Math.abs(sx)*1400*sdt,top:sy*Math.abs(sy)*1400*sdt,behavior:'instant'});}
  let dir=null,any=false;
  pads.forEach((gp,k)=>{const ok=window.RRPad?RRPad.confirmIdx(k):0,back=window.RRPad?RRPad.backIdx(k):1,b=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed),p=prev[gp.index]||[],edge=i=>b(i)&&!p[i];
   const ax=gp.axes[0]||0,ay=gp.axes[1]||0;
