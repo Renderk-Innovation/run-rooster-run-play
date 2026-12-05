@@ -431,30 +431,48 @@ html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
 .touchpad{display:none;position:fixed;inset:0;z-index:6;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html.touchui.playing .touchpad{display:block}
 /* botones de cristal: aro de color por acción, icono blanco y etiqueta corta */
-.tb{--ac:255,240,210;position:absolute;pointer-events:auto;touch-action:none;width:92px;height:92px;min-height:0;padding:0;margin:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+.tb{--ac:255,240,210;position:absolute;pointer-events:auto;touch-action:none;width:calc(92px*var(--ts,1));height:calc(92px*var(--ts,1));min-height:0;padding:0;margin:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
  color:#fff;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.26),rgba(28,14,4,.5) 62%);border:3px solid rgba(var(--ac),.75);
  box-shadow:0 5px 0 rgba(0,0,0,.4),inset 0 -6px 14px rgba(0,0,0,.35),0 0 0 2px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
  transform:none;transition:transform .08s,background .08s,box-shadow .08s;-webkit-text-stroke:0;text-shadow:none}
 .tb svg{width:44%;height:44%;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
-.tb i{font:800 11px/1 Nunito,sans-serif;font-style:normal;letter-spacing:.02em;text-shadow:0 1px 0 #000;opacity:.92}
+.tb i{font:800 calc(11px*var(--ts,1))/1 Nunito,sans-serif;font-style:normal;letter-spacing:.02em;text-shadow:0 1px 0 #000;opacity:.92}
 .tb.on{transform:scale(.9);background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.5),rgba(var(--ac),.85) 70%);box-shadow:0 2px 0 rgba(0,0,0,.4),0 0 26px rgba(var(--ac),.8)}
-.tb.tA{--ac:255,207,63;width:118px;height:118px}.tb.tA svg{width:48%;height:48%}
-.tb.tB{--ac:79,195,255}.tb.tX{--ac:255,107,74}.tb.tY{--ac:183,140,255}.tb.tP{--ac:126,224,138;width:76px;height:76px}
-.tb.ts,.tb.tPause{width:62px;height:62px;--ac:255,240,210}
-.tdiamond{position:absolute;right:max(26px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:310px;height:300px;pointer-events:none}
-.tdiamond .tA{right:96px;bottom:0}.tdiamond .tB{right:0;bottom:104px}.tdiamond .tX{right:200px;bottom:104px}.tdiamond .tY{right:106px;bottom:198px}
-.tb.tP{right:calc(max(26px,env(safe-area-inset-right)) + 330px);bottom:max(26px,env(safe-area-inset-bottom))}
+.tb.tA{--ac:255,207,63;width:calc(118px*var(--ts,1));height:calc(118px*var(--ts,1))}.tb.tA svg{width:48%;height:48%}
+.tb.tB{--ac:79,195,255}.tb.tX{--ac:255,107,74}.tb.tY{--ac:183,140,255}.tb.tP{--ac:126,224,138;width:calc(76px*var(--ts,1));height:calc(76px*var(--ts,1))}
+.tb.ts,.tb.tPause{width:calc(62px*var(--ts,1));height:calc(62px*var(--ts,1));--ac:255,240,210}
+.tdiamond{position:absolute;right:max(26px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:calc(310px*var(--ts,1));height:calc(300px*var(--ts,1));pointer-events:none}
+.tdiamond .tA{right:calc(96px*var(--ts,1));bottom:0}.tdiamond .tB{right:0;bottom:calc(104px*var(--ts,1))}.tdiamond .tX{right:calc(200px*var(--ts,1));bottom:calc(104px*var(--ts,1))}.tdiamond .tY{right:calc(106px*var(--ts,1));bottom:calc(198px*var(--ts,1))}
+.tb.tP{right:calc(max(26px,env(safe-area-inset-right)) + 330px*var(--ts,1));bottom:max(26px,env(safe-area-inset-bottom))}
 .tb.tPause{top:max(14px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right))}
-.tpill{position:absolute;left:max(26px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:268px;height:112px;display:flex;pointer-events:auto;touch-action:none;border-radius:60px;overflow:hidden;
+.tpill{position:absolute;left:max(26px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:calc(268px*var(--ts,1));height:calc(112px*var(--ts,1));display:flex;pointer-events:auto;touch-action:none;border-radius:60px;overflow:hidden;
  background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.22),rgba(28,14,4,.5) 70%);border:3px solid rgba(255,240,210,.75);box-shadow:0 5px 0 rgba(0,0,0,.4),inset 0 -6px 14px rgba(0,0,0,.35),0 0 0 2px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 .tpill span{flex:1;display:flex;align-items:center;justify-content:center;transition:background .08s}
 .tpill span+span{border-left:2px solid rgba(255,240,210,.35)}
-.tpill svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+.tpill svg{width:calc(46px*var(--ts,1));height:calc(46px*var(--ts,1));fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
 .tpill span.on{background:rgba(255,207,63,.75)}
-.tswap{position:absolute;left:max(26px,env(safe-area-inset-left));bottom:calc(max(26px,env(safe-area-inset-bottom)) + 130px);width:268px;height:62px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.tswap{position:absolute;left:max(26px,env(safe-area-inset-left));bottom:calc(max(26px,env(safe-area-inset-bottom)) + 130px*var(--ts,1));width:calc(268px*var(--ts,1));height:calc(62px*var(--ts,1));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 .tswap .tb{position:relative}
 .tswap em{font:400 20px "Lilita One",system-ui;font-style:normal;color:#fff;text-shadow:0 2px 0 #000;opacity:.85}
-html.mobile .kbonly{display:none}
+html.mobile .kbonly,html.touchui .kbonly{display:none}
+/* transparencia elegida en Opciones → Controles táctiles (al pulsar, el botón se ve entero) */
+.touchpad [data-hud]:not(.tdiamond){opacity:var(--to,.8);transition:opacity .12s}
+.touchpad .tb.on,.touchpad .tpill:has(.on){opacity:1}
+/* posición libre: el jugador arrastra cada control a donde quiera (se guarda el centro en % de la pantalla) */
+.touchpad .hudfree{position:fixed!important;right:auto!important;bottom:auto!important;translate:-50% -50%}
+/* con un mando en uso se ocultan los botones en pantalla (vuelven al tocar la pantalla) */
+html.pad.playing .touchpad{display:none}
+/* editor de distribución */
+html.touchedit .touchpad{display:block!important;z-index:300;pointer-events:auto;background:rgba(10,5,2,.72)}
+html.touchedit .touchpad [data-hud]{pointer-events:auto;cursor:grab;outline:2px dashed rgba(255,207,63,.8);outline-offset:4px}
+html.touchedit .touchpad .tdiamond{outline:none;pointer-events:none}
+html.touchedit .touchpad .drag{cursor:grabbing;outline-style:solid;opacity:1}
+#hudEdit{display:none;position:absolute;left:50%;top:max(16px,env(safe-area-inset-top));translate:-50% 0;z-index:2;flex-direction:column;align-items:center;gap:8px;pointer-events:auto;
+ color:#fff6e2;font:800 15px Nunito,system-ui,sans-serif;text-align:center;text-shadow:0 2px 0 #000}
+html.touchedit #hudEdit{display:flex}
+#hudEdit .btns{display:flex;gap:10px}
+/* sin teclado (celular/tableta) no se muestran teclas; los botones del mando solo con un mando conectado */
+html.touchui:not(.pad) .gl.key{display:none}
 /* aviso para girar el teléfono: el juego solo funciona en horizontal */
 #rotate{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;text-align:center;color:#ffe9c2;background:radial-gradient(ellipse at 50% 40%,#4a260c,#120802 75%)}
 @media (orientation:portrait){html.mobile #rotate{display:flex}}
@@ -978,7 +996,7 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
     <header class="hubtop">
       <div class="plank"><h1>Opciones</h1></div>
       <div class="hubtabs" role="tablist" id="optTabs" aria-label="Secciones de opciones">
-        <button type="button" role="tab" data-tab="video">Video</button><button type="button" role="tab" data-tab="audio">Audio</button><button type="button" role="tab" data-tab="keys">Teclado y mouse</button><button type="button" role="tab" data-tab="pad">Mando</button>
+        <button type="button" role="tab" data-tab="video">Video</button><button type="button" role="tab" data-tab="audio">Audio</button><button type="button" role="tab" data-tab="keys">Teclado y mouse</button><button type="button" role="tab" data-tab="pad">Mando</button><button type="button" role="tab" data-tab="hud">Controles táctiles</button>
       </div>
       <div></div>
     </header>
@@ -1073,11 +1091,12 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
 <div class="ftoast" id="fToast" role="status" aria-live="polite"></div>
 <div id="rotate" role="alert"><div class="rotbox"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="44" rx="5"/><path d="M28 44h8"/><path d="M50 30a20 20 0 0 1-8 18M44 46l-2 3 4 1"/></svg><b>Gira tu dispositivo</b><span>Run! Rooster Run! se juega en horizontal</span></div></div>
 <div id="touch" class="touchpad" aria-hidden="true">
- <div class="tpill" id="tPill"><span data-side="l"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></svg></span><span data-side="r"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></svg></span></div>
- <div class="tswap"><button type="button" class="tb ts" data-act="prev" aria-label="Ave anterior"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" /></svg></button><em>Ave</em><button type="button" class="tb ts" data-act="next" aria-label="Ave siguiente"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" /></svg></button></div>
- <div class="tdiamond"><button type="button" class="tb tY" data-act="ab" aria-label="Habilidad"><svg viewBox="0 0 24 24"><path d="M12 3c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7zM19 16c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z" /></svg><i>Habilidad</i></button><button type="button" class="tb tX" data-act="hit" aria-label="Golpe"><svg viewBox="0 0 24 24"><path d="m12 2 2.2 5.6L20 6l-2.6 5.3L22 14l-5.7.9L17 21l-5-3.4L7 21l.7-6.1L2 14l4.6-2.7L4 6l5.8 1.6z" /></svg><i>Golpe</i></button><button type="button" class="tb tB" data-act="down" aria-label="Anclar"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M8 11h8M4.5 14a7.5 7.5 0 0 0 15 0" /></svg><i>Anclar</i></button><button type="button" class="tb tA" data-act="jump" aria-label="Saltar"><svg viewBox="0 0 24 24"><path d="m5 13 7-7 7 7M5 19l7-7 7 7" /></svg><i>Saltar</i></button></div>
- <button type="button" class="tb tP" data-act="push" aria-label="Empujar"><svg viewBox="0 0 24 24"><path d="M3 12h11M10 7l5 5-5 5M19 5v14" /></svg><i>Empujar</i></button>
- <button type="button" class="tb tPause" data-act="pause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></button>
+ <div id="hudEdit"><b style="font:400 24px 'Lilita One',system-ui">Mover controles</b><span>Arrastra cada botón a donde quieras.</span><div class="btns"><button type="button" id="hudReset" class="alt">Restablecer</button><button type="button" id="hudDone">Listo</button></div></div>
+ <div class="tpill" id="tPill" data-hud="move"><span data-side="l"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></svg></span><span data-side="r"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></svg></span></div>
+ <div class="tswap" data-hud="swap"><button type="button" class="tb ts" data-act="prev" aria-label="Ave anterior"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" /></svg></button><em>Ave</em><button type="button" class="tb ts" data-act="next" aria-label="Ave siguiente"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" /></svg></button></div>
+ <div class="tdiamond"><button type="button" class="tb tY" data-hud="ab" data-act="ab" aria-label="Habilidad"><svg viewBox="0 0 24 24"><path d="M12 3c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7zM19 16c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z" /></svg><i>Habilidad</i></button><button type="button" class="tb tX" data-hud="hit" data-act="hit" aria-label="Golpe"><svg viewBox="0 0 24 24"><path d="m12 2 2.2 5.6L20 6l-2.6 5.3L22 14l-5.7.9L17 21l-5-3.4L7 21l.7-6.1L2 14l4.6-2.7L4 6l5.8 1.6z" /></svg><i>Golpe</i></button><button type="button" class="tb tB" data-hud="down" data-act="down" aria-label="Anclar"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M8 11h8M4.5 14a7.5 7.5 0 0 0 15 0" /></svg><i>Anclar</i></button><button type="button" class="tb tA" data-hud="jump" data-act="jump" aria-label="Saltar"><svg viewBox="0 0 24 24"><path d="m5 13 7-7 7 7M5 19l7-7 7 7" /></svg><i>Saltar</i></button></div>
+ <button type="button" class="tb tP" data-hud="push" data-act="push" aria-label="Empujar"><svg viewBox="0 0 24 24"><path d="M3 12h11M10 7l5 5-5 5M19 5v14" /></svg><i>Empujar</i></button>
+ <button type="button" class="tb tPause" data-hud="pause" data-act="pause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></button>
 </div>
 <script>
 {
@@ -1114,7 +1133,7 @@ function seqAnims(ave,M){const A={};for(const k in M){const m=M[k];A[k]=Array.fr
  if(M.fall&&M.fall.n<=6)A.fallAir=A.fall.slice(0,4); // los últimos cuadros de 'fall' son el golpe contra el suelo
  return{idle:A.idle[0],anims:A};}
 const DEFS=[
- {name:'Nugget',role:'Pollito bebé',wing:'#ffe56e',col:'#ffd83d',fullAnim:true,frames:seqAnims('nugget',{"idle":{"n":6,"w":36.2,"h":48.0,"cx":0.466},"lengua":{"n":6,"w":39.4,"h":48.0,"cx":0.48},"run":{"n":8,"w":39.7,"h":46.7,"cx":0.557},"jump":{"n":6,"w":38.4,"h":57.3,"cx":0.506},"glider":{"n":6,"w":68.5,"h":42.9,"cx":0.526},"flap":{"n":6,"w":66.9,"h":42.2,"cx":0.483},"fall":{"n":6,"w":50.2,"h":50.9,"cx":0.521},"climb":{"n":6,"w":37.4,"h":49.3,"cx":0.492},"climb_down":{"n":6,"w":38.1,"h":50.2,"cx":0.488},"hang":{"n":6,"w":41.0,"h":46.7,"cx":0.446},"reel":{"n":6,"w":54.1,"h":44.8,"cx":0.401},"hold":{"n":8,"w":44.2,"h":50.9,"cx":0.536},"grab":{"n":6,"w":45.1,"h":47.0,"cx":0.472},"hit":{"n":6,"w":48.0,"h":42.2,"cx":0.474},"pushed":{"n":6,"w":47.7,"h":47.0,"cx":0.462},"scared":{"n":6,"w":47.4,"h":47.4,"cx":0.449},"ability":{"n":8,"w":60.5,"h":58.6,"cx":0.478},"explodes":{"n":6,"w":52.8,"h":53.1,"cx":0.539}})},
+ {name:'Nugget',role:'Pollito bebé',wing:'#ffe56e',col:'#ffd83d',fullAnim:true,frames:seqAnims('nugget',{"idle":{"n":6,"w":36.2,"h":48.0,"cx":0.466},"lengua":{"n":6,"w":39.4,"h":48.0,"cx":0.48},"run":{"n":8,"w":39.7,"h":46.7,"cx":0.557},"jump":{"n":6,"w":38.4,"h":57.3,"cx":0.506},"glider":{"n":6,"w":68.5,"h":42.9,"cx":0.526},"flap":{"n":6,"w":66.9,"h":42.2,"cx":0.483},"fall":{"n":6,"w":50.2,"h":50.9,"cx":0.521},"climb":{"n":6,"w":37.4,"h":49.3,"cx":0.492},"climb_down":{"n":6,"w":38.1,"h":50.2,"cx":0.488},"hang":{"n":6,"w":41.0,"h":46.7,"cx":0.446},"reel":{"n":6,"w":54.1,"h":44.8,"cx":0.401},"hold":{"n":8,"w":44.2,"h":50.9,"cx":0.536},"grab":{"n":6,"w":45.1,"h":47.0,"cx":0.472},"hit":{"n":6,"w":48.0,"h":42.2,"cx":0.474},"pushed":{"n":6,"w":47.7,"h":47.0,"cx":0.462},"scared":{"n":6,"w":47.4,"h":47.4,"cx":0.449},"ability":{"n":8,"w":60.5,"h":58.6,"cx":0.478},"explodes":{"n":6,"w":52.8,"h":53.1,"cx":0.539},"push":{"n":6,"w":47.4,"h":46.7,"cx":0.483}})},
  {name:'Rocko',role:'Gallo de pelea',wing:'#3d332d',col:'#2e2723',frames:{idle:{src:'sprites/rocko.png',w:68,h:68,cx:.516},
   run:[{src:'sprites/rocko_run1.png',w:53.1,h:58,cx:.523},{src:'sprites/rocko_run2.png',w:51.7,h:57.6,cx:.523}],
   air:{src:'sprites/rocko_air.png',w:71.1,h:63.2,cx:.488},anchor:{src:'sprites/rocko_anchor.png',w:62.5,h:55,cx:.455},
@@ -1124,7 +1143,7 @@ const DEFS=[
   air:{src:'sprites/cluck_air.png',w:55.8,h:54.3,cx:.478},anchor:{src:'sprites/cluck_anchor.png',w:49.8,h:51.8,cx:.475},
   push:(()=>{const f=[{src:'sprites/cluck_push1.png',w:67.2,h:49.6,cx:0.471},{src:'sprites/cluck_push2.png',w:56.5,h:51.1,cx:0.466},{src:'sprites/cluck_push3.png',w:51.6,h:59.0,cx:0.485},{src:'sprites/cluck_push4.png',w:50.9,h:62.3,cx:0.503}];return[f[0],f[1],f[2],f[3],f[2],f[1]];})(),pull:{src:'sprites/cluck_pull.png',w:68.4,h:62,cx:.36},gas:{src:'sprites/cluck_gas.png',w:67.5,h:65,cx:.6}}},
  {name:'Pico',role:'Pollo criollo',wing:'#93652a',col:'#a8742f',frames:(()=>{const r=[{src: 'sprites/pico_run1.png', w: 52.5, h: 55.0, cx: 0.486},{src: 'sprites/pico_run2.png', w: 52.7, h: 55.0, cx: 0.484},{src: 'sprites/pico_run3.png', w: 47.2, h: 54.5, cx: 0.503}];return{idle:r[0],run:r,air:{src: 'sprites/pico_air.png', w: 64.3, h: 67.1, cx: 0.441},anchor:{src: 'sprites/pico_anchor.png', w: 61.3, h: 56.3, cx: 0.433},hang:{src: 'sprites/pico_hang.png', w: 39.8, h: 52.2, cx: 0.48, rx: 0.59}};})()},
- {name:'Cumbre',role:'Pollo alpinista',wing:'#dfe3e8',col:'#eef0f2',fullAnim:true,frames:seqAnims('cumbre',{"idle":{"n":6,"w":53.4,"h":57.0,"cx":0.475},"lazo":{"n":6,"w":70.7,"h":57.9,"cx":0.451},"run":{"n":8,"w":49.9,"h":54.7,"cx":0.508},"jump":{"n":6,"w":58.9,"h":60.8,"cx":0.507},"glider":{"n":6,"w":57.0,"h":58.9,"cx":0.502},"fall":{"n":6,"w":62.4,"h":64.0,"cx":0.478},"hold":{"n":6,"w":52.2,"h":53.8,"cx":0.465},"grab":{"n":6,"w":54.7,"h":50.6,"cx":0.485},"push":{"n":6,"w":60.2,"h":51.5,"cx":0.411},"ability":{"n":8,"w":64.0,"h":57.9,"cx":0.446},"explodes":{"n":6,"w":61.8,"h":62.4,"cx":0.48},"hang":{"n":6,"w":45.8,"h":56.6,"cx":0.416},"reel":{"n":6,"w":62.1,"h":56.6,"cx":0.426},"hit":{"n":6,"w":57.9,"h":59.5,"cx":0.435},"pushed":{"n":6,"w":73.0,"h":59.2,"cx":0.497}})},
+ {name:'Cumbre',role:'Pollo alpinista',wing:'#dfe3e8',col:'#eef0f2',fullAnim:true,frames:seqAnims('cumbre',{"idle":{"n":6,"w":53.4,"h":57.0,"cx":0.475},"lazo":{"n":6,"w":70.7,"h":57.9,"cx":0.451},"run":{"n":8,"w":49.9,"h":54.7,"cx":0.508},"jump":{"n":6,"w":58.9,"h":60.8,"cx":0.507},"glider":{"n":6,"w":57.0,"h":58.9,"cx":0.502},"fall":{"n":6,"w":62.4,"h":64.0,"cx":0.478},"hold":{"n":6,"w":52.2,"h":53.8,"cx":0.465},"grab":{"n":6,"w":54.7,"h":50.6,"cx":0.485},"push":{"n":6,"w":60.2,"h":51.5,"cx":0.411},"ability":{"n":8,"w":64.0,"h":57.9,"cx":0.446},"explodes":{"n":6,"w":61.8,"h":62.4,"cx":0.48},"hang":{"n":6,"w":45.8,"h":56.6,"cx":0.416},"reel":{"n":6,"w":62.1,"h":56.6,"cx":0.426},"hit":{"n":6,"w":57.9,"h":59.5,"cx":0.435},"pushed":{"n":6,"w":73.0,"h":59.2,"cx":0.497},"climb":{"n":6,"w":42.6,"h":58.6,"cx":0.498},"climb_down":{"n":6,"w":41.9,"h":60.5,"cx":0.48},"scared":{"n":6,"w":58.2,"h":62.1,"cx":0.489}})},
  {name:'Sparky',role:'Pollo ciborg',wing:'#dde2e7',col:'#f1f3f5',fullAnim:true,frames:(()=>{const M={"ability":{"n":8,"w":64.0,"h":68.5,"cx":0.509},"bend":{"n":8,"w":47.7,"h":59.8,"cx":0.536},"climb":{"n":6,"w":56.0,"h":68.2,"cx":0.495},"explodes":{"n":8,"w":64.0,"h":61.4,"cx":0.497},"fall":{"n":8,"w":62.4,"h":59.2,"cx":0.487},"glider":{"n":8,"w":62.4,"h":63.0,"cx":0.481},"grab":{"n":6,"w":71.4,"h":62.1,"cx":0.46},"hit":{"n":6,"w":68.8,"h":63.7,"cx":0.469},"hold":{"n":8,"w":61.4,"h":60.5,"cx":0.478},"idle":{"n":8,"w":49.3,"h":63.7,"cx":0.542},"jump":{"n":8,"w":62.1,"h":64.6,"cx":0.518},"push":{"n":8,"w":63.7,"h":63.4,"cx":0.501},"pushed":{"n":6,"w":69.8,"h":65.3,"cx":0.506},"run":{"n":8,"w":53.1,"h":62.1,"cx":0.558},"scared":{"n":6,"w":52.2,"h":62.7,"cx":0.516},"sleep":{"n":8,"w":56.3,"h":62.1,"cx":0.533}},A={};Object.assign(M,{"climb_down":{"n":6,"w":53.8,"h":68.2,"cx":0.508},"hang":{"n":6,"w":63.0,"h":67.5,"cx":0.496},"reel":{"n":6,"w":70.4,"h":67.5,"cx":0.465}}); // acciones que llegaron después (tools/sprites/preparar_aves.py sparky)
   for(const k in M){const m=M[k];A[k]=Array.from({length:m.n},(_,i)=>({src:`sprites/sparky/sparky_${k}_${i+1}.png`,w:m.w,h:m.h,cx:m.cx,clean:true}));}A.hang=A.hang.map(f=>({...f,rx:.5}));Object.defineProperty(A,'_swing',{value:true}); // no enumerable: framesOf solo recorre cuadros // colgando de la cuerda: la cuerda sale de la cabeza
   return{idle:A.idle[0],anims:A};})()},
@@ -1227,7 +1246,7 @@ function defringe(im,cb){try{const w=im.naturalWidth,h=im.naturalHeight,c=docume
   const tr=q=>px[q*4+3]<40,nb=(x>0&&tr(p-1))||(x<w-1&&tr(p+1))||(y>0&&tr(p-w))||(y<h-1&&tr(p+w))||x===0||y===0||x===w-1||y===h-1;if(!nb)continue;
   const r=px[p*4],gg=px[p*4+1],b=px[p*4+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);if(mx>170&&mx-mn<70)kill.push(p);}
   for(const p of kill)px[p*4+3]=0;}
- g.putImageData(D,0,0);cb(c);}catch(e){}}
+ g.putImageData(D,0,0);bakeCanvas(c,cb);}catch(e){}}
 /* todos los cuadros de un ave: sueltos, en lista o agrupados por acción (anims) */
 const framesOf=d=>{const o=[];for(const k in d.frames){const v=d.frames[k];if(Array.isArray(v))o.push(...v);else if(v&&v.src)o.push(v);else if(v&&typeof v==='object')for(const kk in v)o.push(...[].concat(v[kk]));}return o;};
 for(const d of DEFS)framesOf(d).forEach(f=>{if(!f.img){f.img=loadImg(f.src);if(!f.clean)f.img.addEventListener('load',()=>defringe(f.img,c=>{f.img=c;}),{once:true});}});
@@ -1239,7 +1258,18 @@ const PORTRAIT_FLIP={'don-ramiro':-1,toby:-1,zarpas:-1}; // -1 = el retrato mira
 const PORTRAIT_TOL={Nube:26,Perla:26}; // plumaje blanco casi del color del fondo: tolerancia más estricta
 // zonas con malla (x0,y0,x1,y1 en fracción de la imagen original): entre los hilos se cuela el fondo en huecos diminutos
 const PORTRAIT_MESH={'don-ramiro':[[.78,.48,.97,.78],[.10,.27,.26,.41]],toby:[[.12,.04,.39,.30],[.66,.47,.86,.67]]}; // red y asa de la linterna; red y rollo de cuerda
-function cutPortrait(src,cb,tol){const mesh=PORTRAIT_MESH[(src.split('/').pop()||'').replace(/\.\w+$/,'')]||[];const im=new Image();im.onload=()=>{try{
+/* Los lienzos (canvas) recortados pueden perder su contenido en móviles (memoria de GPU llena, app en segundo plano):
+   el personaje seguía ahí pero se dibujaba vacío. Por eso el recorte se reduce (no hace falta más resolución que la de
+   pantalla) y se convierte en imagen (PNG en memoria), que el navegador siempre puede volver a decodificar. */
+const SPR_MAXH=window.RR_MOBILE?300:440;
+function bakeCanvas(cv,done){try{if(!cv.toBlob||!window.URL||!URL.createObjectURL)return done(cv);
+ cv.toBlob(b=>{if(!b)return done(cv);const u=URL.createObjectURL(b),i=new Image();i.onload=()=>done(i);i.onerror=()=>done(cv);i.src=u;},'image/png');}catch(e){done(cv);}}
+/* ¿se puede dibujar? (imagen cargada y con tamaño; lienzo con tamaño) */
+const imgOk=i=>!!i&&(i instanceof HTMLImageElement?i.complete&&i.naturalWidth>0:i.width>0&&i.height>0),sprOk=s=>!!s&&imgOk(s.img);
+function cutPortrait(src,cb,tol,tries){tries=tries||0;const mesh=PORTRAIT_MESH[(src.split('/').pop()||'').replace(/\.\w+$/,'')]||[];const im=new Image();
+ // red lenta o un fallo puntual: se reintenta (hasta 4 veces) en vez de quedarse sin sprite
+ im.onerror=()=>{if(tries<4)setTimeout(()=>cutPortrait(src,cb,tol,tries+1),800*(tries+1));};
+ im.onload=()=>{try{
  const w=im.naturalWidth,h=im.naturalHeight,cv0=document.createElement('canvas');cv0.width=w;cv0.height=h;const g=cv0.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
  const D=g.getImageData(0,0,w,h),px=D.data,edge=[];for(let x=0;x<w;x++)edge.push(x,(h-1)*w+x);for(let y=0;y<h;y++)edge.push(y*w,y*w+w-1);
  // color de fondo: mediana de las esquinas (el personaje a veces toca los bordes, nunca las esquinas)
@@ -1275,12 +1305,14 @@ function cutPortrait(src,cb,tol){const mesh=PORTRAIT_MESH[(src.split('/').pop()|
    if(nb&&dist(p)<75)kill.push(p);}for(const p of kill)px[p*4+3]=0;}
  // 2) a los semitransparentes que quedan se les quita la mezcla con el crema (recupera el color del contorno)
  for(let p=0;p<w*h;p++){const a=px[p*4+3];if(a===0||a===255)continue;const k=a/255;for(let c=0;c<3;c++)px[p*4+c]=clamp(Math.round((px[p*4+c]-(1-k)*ch[c])/k),0,255);}
- if(x1<=x0||y1<=y0)return;g.putImageData(D,0,0);const out=document.createElement('canvas');out.width=x1-x0+1;out.height=y1-y0+1;
- out.getContext('2d').drawImage(cv0,x0,y0,out.width,out.height,0,0,out.width,out.height);
+ if(x1<=x0||y1<=y0)return;g.putImageData(D,0,0);const cw=x1-x0+1,chh=y1-y0+1,k=Math.min(1,SPR_MAXH/chh),out=document.createElement('canvas');
+ out.width=Math.max(1,Math.round(cw*k));out.height=Math.max(1,Math.round(chh*k));const og=out.getContext('2d');og.imageSmoothingQuality='high';
+ og.drawImage(cv0,x0,y0,cw,chh,0,0,out.width,out.height);cv0.width=cv0.height=1; // libera la memoria del lienzo grande
  // centro horizontal de las patas (franja inferior): ahí se parte el dibujo en pierna izquierda y derecha
  let sw=0,sx=0;for(let y=Math.round(y1-(y1-y0)*.3);y<=y1;y++)for(let x=x0;x<=x1;x++){const a=px[(y*w+x)*4+3];sw+=a;sx+=a*(x-x0);}
- cb({img:out,w:out.width,h:out.height,ox:x0,oy:y0,mx:sw?clamp(sx/sw,out.width*.25,out.width*.75):out.width/2});
- }catch(e){console.warn('[retrato] sin recorte',src,e.message);}};im.src=src;}
+ const mxv=sw?clamp(sx/sw*k,out.width*.25,out.width*.75):out.width/2;
+ bakeCanvas(out,img=>cb({img,w:out.width,h:out.height,ox:x0,oy:y0,mx:mxv}));
+ }catch(e){console.warn('[retrato] sin recorte',src,e.message);}};im.src=tries?src+(src.includes('?')?'&':'?')+'r='+tries:src;}
 // aves dibujadas por código → su retrato ilustrado (alto en juego ~60 px)
 for(const d of DEFS)if(d.look)cutPortrait(d.portrait,r=>{const H=60*(d.look.sc||1);d.frames.idle={img:r.img,src:d.frames.idle.src,w:r.w*H/r.h,h:H,cx:.5};d.rig=r;d.flip=PORTRAIT_FLIP[d.name]||1;d.cut=true;},PORTRAIT_TOL[d.name]);
 /* Animación por partes: el dibujo se parte en cuerpo y dos piernas (franja inferior lf, partida en o.mx) y las piernas
@@ -2334,7 +2366,7 @@ function drawChicken(c){
  const d=c.def,st=c.st,t=c.anim;if(c._rst!==st){if(c._rst==='anchor')c._relAt=clock;c._rst=st;c._rt0=clock;}c.stT=clock-c._rt0;c.relT=c._relAt===undefined?1e9:clock-c._relAt;const fr=pickFrame(d,st,t,c);
  if(!ok(fr.img)){ell(c.x,c.y,R,R,0,d.col,3);return;}
  const own=fr!==d.frames.idle,Hs=fr.h,Ws=fr.w;
- ctx.save();ctx.translate(c.x+(panicOf(c)?(Math.random()-.5)*2.4:0),c.y+R);ctx.scale(c.face*(d.flip||1),1);
+ ctx.save();ctx.translate(c.x+(panicOf(c)?(Math.random()-.5)*2.4:0),c.y+R);ctx.scale((c.face||1)*(d.flip||1),1);
  if(d.frames.anims){ // las secuencias ya traen la pose: solo rayas de velocidad, temblor al jalar y balanceo colgado
   if(st==='run'){ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.beginPath();for(const yy of[-40,-28,-16]){ctx.moveTo(-26,yy);ctx.lineTo(-42-Math.random()*6,yy);}ctx.stroke();}
   else if(st==='anchor'&&c.strain>0)ctx.translate((Math.random()-.5)*c.strain*4,0);
@@ -2352,13 +2384,17 @@ function drawChicken(c){
  else if(st==='carried'){ctx.translate(0,-Hs/2);ctx.rotate(-.35+Math.sin(t*16)*.3);ctx.translate(0,Hs/2);}
  else if(st==='gassed'){ctx.translate(0,-Hs/2);ctx.rotate((fr===d.frames.gas?-.15:-.45)+Math.sin(t*30)*.08);ctx.translate(0,Hs/2);}
  else if(st==='hang'){if(own){const rx=(fr.rx-fr.cx)*Ws;ctx.translate(rx,-Hs);ctx.rotate(Math.sin(t*2.5)*.08);ctx.translate(-rx,Hs);}else{ctx.translate(-10,-Hs*.45);ctx.rotate(.22+Math.sin(t*2.5)*.14);ctx.translate(10,Hs*.45);}}
- if(d.rig&&fr===d.frames.idle){const q=legPose(c,st,t),flap=c.flapping||st==='carried'||(st==='air'&&c.vy<-150),Wd=d.rig.w*Hs/d.rig.h;
+ if(d.rig&&fr===d.frames.idle&&sprOk(d.rig)){const q=legPose(c,st,t),flap=c.flapping||st==='carried'||(st==='air'&&c.vy<-150),Wd=d.rig.w*Hs/d.rig.h;
   // aleteo: un ala detrás y otra delante del cuerpo, batiendo rápido (más lento si solo va subiendo)
   const wa=flap?-.35+.95*Math.sin(t*(c.flapping||st==='carried'?32:14)):0,wl=Hs*.5,wc=d.wing||d.col,sx=-Wd*.06,sy=-Hs*.56;
   if(flap)wing(sx+4,sy-3,wl*.92,wa+.12,wc,true);
   drawRig(d.rig,Hs,fr.cx,.22,q[0],q[1],q[2],q[3]);
   if(flap)wing(sx,sy,wl,wa,wc,false);}
- else ctx.drawImage(fr.img,-fr.cx*Ws,-Hs,Ws,Hs);
+ else if(imgOk(fr.img))ctx.drawImage(fr.img,-fr.cx*Ws,-Hs,Ws,Hs);
+ else{ // cuadro sin cargar (red lenta o imagen perdida): nunca dejar al ave invisible
+  const alt=framesOf(d).find(f=>imgOk(f.img));if(alt){const w2=alt.w*Hs/alt.h;ctx.drawImage(alt.img,-(alt.cx||.5)*w2,-Hs,w2,Hs);}
+  else if(d.look){ctx.save();ctx.scale(Hs/60,Hs/60);drawBird(d.look,{wing:0},t);ctx.restore();}
+  else{ell(0,-Hs*.45,Hs*.32,Hs*.42,0,d.col||'#f4d35e',3);}}
  if(st==='gassed'&&fr!==d.frames.gas){ctx.globalAlpha=.5;ell(8,-Hs*.6,16,12,0,'rgba(150,200,60,.8)',0);ell(-6,-Hs*.3,12,9,0,'rgba(210,200,70,.7)',0);ctx.globalAlpha=1;ctx.strokeStyle='#6d9a2a';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<3;i++){const yy=-Hs*.9+i*7;ctx.moveTo(10,yy);ctx.quadraticCurveTo(16,yy-4,22,yy);}ctx.stroke();}
  if(c.hitFx>0){const k=1-c.hitFx/.5;ctx.globalAlpha=Math.max(0,1-k);ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.arc(6,-Hs*.5,26+k*16,-1.15,.95);ctx.stroke();ctx.globalAlpha=1;}
  if((st==='anchor'&&(c.strain>0||c.pullHeld))||st==='push'||st==='hang'||st==='caught'){const sy=-Hs*.8+((t*30)%10);poly([[-6,sy-5],[-3.5,sy+1],[-8.5,sy+1]],'#6cc6ff',2);}
@@ -2517,7 +2553,10 @@ function drawPlat(p){
  ctx.lineWidth=2;ctx.strokeStyle='rgba(15,8,3,.9)';ctx.strokeRect(x,y,w,h);
  if(L.pan==='x'){ctx.fillStyle='rgba(255,225,160,.35)';ctx.fillRect(x,y,w,2);}
 }
-function drawSign(s){
+/* en pantalla táctil los letreros nombran el botón en vez de la tecla: (S) → (Anclar), (W) → (Saltar) */
+const TOUCH_TXT=[[/\(W anclado\)/g,'(Saltar anclado)'],[/\(W\)/g,'(Saltar)'],[/\(S\)/g,'(Anclar)']];
+const signLines=s=>TOUCH_UI&&!RRPad.count?s.t.map(l=>TOUCH_TXT.reduce((o,[re,r])=>o.replace(re,r),l)):s.t;
+function drawSign(s0){const s={x:s0.x,y:s0.y,t:signLines(s0)};
  ctx.font='800 17px Nunito,system-ui,sans-serif';const w=Math.max(...s.t.map(l=>ctx.measureText(l).width))+34,h=s.t.length*22+18,x=s.x-w/2,y=s.y-h/2;
  ctx.strokeStyle='#4a3a2a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+w*.2,y-42);ctx.lineTo(x+w*.2,y);ctx.moveTo(x+w*.8,y-42);ctx.lineTo(x+w*.8,y);ctx.stroke();
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x+6,y+6,w,h);
@@ -2676,14 +2715,14 @@ function drawChaser(t){if(!P||!P.phys)return;const p=P,K=p.K;
  if(K.hook&&p.hookFx>0&&p.hookTo){const[hx,hy]=handPos(p);strokeLine([[hx,hy],[p.hookTo.x,p.hookTo.y]],'#8a5a2e',4);}
  ctx.save();ctx.translate(p.x,p.y);ell(0,-1,p.w*.6,6,0,'rgba(20,12,6,.35)',0);
  if(p.state==='crouch')ctx.scale(1.12,.8);else if(p.state==='leap'){ctx.translate(0,-p.h/2);ctx.rotate(Math.sin(t*9)*.22*(p.face||1));ctx.translate(0,p.h/2);}
- if(K.spr)drawChaserSpr(p,t);else if(K.cat)drawCat(p,t);else if(K.dog)drawDog(p,t);else drawHuman(p,t);ctx.restore();
+ if(sprOk(K.spr))drawChaserSpr(p,t);else if(K.cat)drawCat(p,t);else if(K.dog)drawDog(p,t);else drawHuman(p,t);ctx.restore();
  const top=p.y-p.h-(K.cat||K.dog?10:22);
  if(p.state==='windup')hudText('¡!',p.x,top-16-Math.sin(t*24)*3,26,'#ff5a3c','center');
  if(p.state==='stun')for(let i=0;i<3;i++){const a=t*4+i*2.1;poly(STAR.map(([x,y])=>[x+p.x+Math.cos(a)*26,y+top+8+Math.sin(a)*7]),'#fff3a0',1.5);}
  if(p.state!=='carry')hudText(K.name,p.x,top-(p.state==='windup'?40:14),13,'#ffd0c4','center');}
 // perseguidor con su retrato ilustrado: rebote al caminar, inclinación al agarrar, tambaleo aturdido
 function drawChaserSpr(p,t){const K=p.K,s=K.spr,H=K.cat?58:K.dog?80:p.h*1.08,moving=Math.abs(p.vx)>20&&p.grounded;
- ctx.scale(p.face*(K.flip||1),1);let rot=0,sx=1,sy=1,bob=0,a=0,b=0,la=0,lb=0;
+ ctx.scale((p.face||1)*(K.flip||1),1);let rot=0,sx=1,sy=1,bob=0,a=0,b=0,la=0,lb=0;
  if(moving){const ph=p.walk*1.1,sn=Math.sin(ph);bob=Math.abs(sn)*(K.cat||K.dog?3:5);rot=sn*.04;a=sn*.45;b=-a;la=Math.max(0,sn)*4;lb=Math.max(0,-sn)*4;}
  if(p.state==='leap'){a=-.45;b=.45;la=lb=6;}else if(p.state==='crouch'){a=.25;b=-.25;}else if(p.state==='stun'){a=Math.sin(t*10)*.2;b=-a;}
  if(p.state==='windup'){rot=.16;sx=1.05;sy=.95;}else if(p.state==='carry')rot=-.08;else if(p.state==='stun')rot=Math.sin(t*18)*.12;
@@ -2692,7 +2731,7 @@ function drawChaserSpr(p,t){const K=p.K,s=K.spr,H=K.cat?58:K.dog?80:p.h*1.08,mov
 /* ---------- dibujo: fauna y objetos ---------- */
 function drawCow(p,t){const sq=cowSq>0?Math.sin(cowSq/.35*Math.PI)*.1:0,x=p.x,y=p.y,w=p.w,h=p.h;
  ctx.save();ctx.translate(x+w/2,y+h);ctx.scale(1+sq,1-sq);ctx.translate(-(x+w/2),-(y+h));
- const MS=ANIMAL_SPR.margarita;if(MS){const H=h*1.45,W=MS.w*H/MS.h;ell(x+w/2,y+h-1,w*.55,7,0,'rgba(20,12,6,.35)',0);ctx.drawImage(MS.img,x+w/2-W/2,y+h-H,W,H);ctx.restore();hudText('Margarita',x+w/2,y+h-H-10,13,'#ffe08a','center');return;}
+ const MS=ANIMAL_SPR.margarita;if(sprOk(MS)){const H=h*1.45,W=MS.w*H/MS.h;ell(x+w/2,y+h-1,w*.55,7,0,'rgba(20,12,6,.35)',0);ctx.drawImage(MS.img,x+w/2-W/2,y+h-H,W,H);ctx.restore();hudText('Margarita',x+w/2,y+h-H-10,13,'#ffe08a','center');return;}
  ell(x+w/2,y+h-1,w*.55,7,0,'rgba(20,12,6,.35)',0);
  ctx.beginPath();ctx.moveTo(x+8,y+30);ctx.quadraticCurveTo(x-14,y+44,x-8,y+72);ctx.strokeStyle=OUT;ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#f4f1ea';ctx.lineWidth=2.5;ctx.stroke();ell(x-8,y+74,4,6,0,'#3a2a1e',2);
  for(const lx of[x+24,x+50,x+w-52,x+w-26]){rr(lx-8,y+h*.5,16,h*.5,5);ctx.fillStyle='#f4f1ea';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=OUT;ctx.stroke();rr(lx-8,y+h-9,16,9,3);ctx.fillStyle='#3a2a1e';ctx.fill();ctx.stroke();}
@@ -2704,7 +2743,7 @@ function drawCow(p,t){const sq=cowSq>0?Math.sin(cowSq/.35*Math.PI)*.1:0,x=p.x,y=
  ell(hx+4,hy-6,2.2,2.8,0,OUT,0);ell(x+w-8,y+46,7,8,0,'#f2c230',2.5);
  ctx.restore();hudText('Margarita',x+w/2,y-14,13,'#ffe08a','center');}
 function drawCalf(t){const x=calf.x,dir=calf.dir,ph=t*22;ctx.save();ctx.translate(x,0);ctx.scale(dir<0?-1:1,1);
- const LS=ANIMAL_SPR.lulu;if(LS){ell(0,-1,48,6,0,'rgba(20,12,6,.35)',0);const sn=Math.sin(ph);ctx.translate(0,-Math.abs(sn)*4);ctx.rotate(.06);drawRig(LS,86,.5,.3,sn*.6,-sn*.6,Math.max(0,sn)*5,Math.max(0,-sn)*5);
+ const LS=ANIMAL_SPR.lulu;if(sprOk(LS)){ell(0,-1,48,6,0,'rgba(20,12,6,.35)',0);const sn=Math.sin(ph);ctx.translate(0,-Math.abs(sn)*4);ctx.rotate(.06);drawRig(LS,86,.5,.3,sn*.6,-sn*.6,Math.max(0,sn)*5,Math.max(0,-sn)*5);
   ctx.restore();hudText('Lulú',x,-104,14,'#ffe08a','center');if(Math.random()<.4)puff(x-dir*30,-4,1,'#9a7a4a');return;}
  ell(0,-1,48,6,0,'rgba(20,12,6,.35)',0);
  for(const[lx,o]of[[-26,0],[-14,1.6],[18,.8],[30,2.4]])strokeLine([[lx,-34],[lx+Math.sin(ph+o)*10,-2]],'#f0e6d8',5);
@@ -2715,7 +2754,7 @@ function drawCalf(t){const x=calf.x,dir=calf.dir,ph=t*22;ctx.save();ctx.translat
 function drawFauna(f,t){const F=FAUNA[f.kind];ctx.save();
  if(F.hang){const c=f.state==='grab'?chickens[f.tg]:null,sw=Math.sin(t*2.2)*.12+(c?clamp((c.x-f.x)/200,-.5,.5):0);
   ctx.translate(f.x,f.y);strokeLine([[-14,0],[14,0]],'#5a3a1e',5);ctx.rotate(sw);
-  const FS=ANIMAL_SPR.fara;if(FS){const H=84,W=FS.w*H/FS.h,k=f.state==='grab'?Math.sin(t*18)*.06:0;ctx.save();ctx.scale(1,-1);ctx.rotate(k);ctx.drawImage(FS.img,-W/2,-H-4,W,H);ctx.restore();
+  const FS=ANIMAL_SPR.fara;if(sprOk(FS)){const H=84,W=FS.w*H/FS.h,k=f.state==='grab'?Math.sin(t*18)*.06:0;ctx.save();ctx.scale(1,-1);ctx.rotate(k);ctx.drawImage(FS.img,-W/2,-H-4,W,H);ctx.restore();
    ctx.restore();if(c)strokeLine([[f.x,f.y+80],[c.x,c.y]],'rgba(240,184,192,.9)',3);hudText(F.name,f.x,f.y-14,12,'#ffe08a','center');if(f.state==='stun')hudText('¡zZz!',f.x,f.y+100,14,'#bfe3ff','center');return;}
   ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-10,8,10,16,0,26);ctx.strokeStyle=OUT;ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle='#f0b8c0';ctx.lineWidth=3.5;ctx.stroke();
   ell(0,44,16,20,0,'#9a9aa2',3);ell(0,50,10,12,0,'#d8d8dc',0);ell(0,70,12,11,0,'#e8e8ec',3);
@@ -2724,7 +2763,7 @@ function drawFauna(f,t){const F=FAUNA[f.kind];ctx.save();
   ctx.restore();if(c)strokeLine([[f.x,f.y+80],[c.x,c.y]],'rgba(240,184,192,.9)',3);
   hudText(F.name,f.x,f.y-14,12,'#ffe08a','center');if(f.state==='stun')hudText('¡zZz!',f.x,f.y+100,14,'#bfe3ff','center');return;}
  const warn=f.state==='warn',ch=f.state==='charge',bob=f.state==='walk'?Math.abs(Math.sin(f.t*7))*2:0;ctx.translate(f.x,f.y);ctx.scale(f.face,1);
- const SPR=ANIMAL_SPR[f.kind];
+ const SPR=sprOk(ANIMAL_SPR[f.kind])&&ANIMAL_SPR[f.kind];
  if(SPR){if(warn)ctx.translate(Math.sin(t*50)*1.5,0);ell(0,-1,F.w*.55,5,0,'rgba(20,12,6,.35)',0);const sp=ch?22:f.state==='walk'?9:0,sn=Math.sin(f.t*sp);
   ctx.translate(0,-bob);if(ch)ctx.rotate(.1);drawRig(SPR,F.h*1.35,.5,f.kind==='cabra'?.3:.22,sn*(ch?.55:.35),-sn*(ch?.55:.35),Math.max(0,sn)*3,Math.max(0,-sn)*3);ctx.restore();
   if(warn)hudText('¡!',f.x,f.y-F.h*1.35-14-Math.sin(t*24)*3,22,'#ff5a3c','center');else hudText(F.name,f.x,f.y-F.h*1.35-8,12,'#ffe08a','center');
@@ -2840,7 +2879,7 @@ function drawHUD(){
  if(practice)hudText('MODO PRÁCTICA',26,106,12,'#9cff8a');
  if(netRole()&&RRVoice.on){const vs=RRVoice.state();hudText(vs.live?(vs.mic?'🎙 Voz: micrófono abierto':'🔇 Voz: micrófono silenciado'):'🎧 Voz: solo escuchas',26,134,13,vs.live&&vs.mic?'#9cff8a':'#ffd0c4');if(talkNames.length)hudText('🗣 '+talkNames.slice(0,3).join(', '),26,152,13,'#fff');}
  {const M=RRConfig.settings.pad.map,S=RRConfig.settings.keys.sys,pad=RRPad.device==='pad'&&RRPad.list().length;
-  if(!TOUCH_UI)drawHints(W-16,26,[[pad?{pad:M.pause[0]??9}:{key:RRConfig.keyLabel(S.pause[0])},'pausa'],...(netRole()?[]:[[pad?{pad:M.nest[0]??8}:{key:RRConfig.keyLabel(S.nest[0])},'nido (−10 %)']])],15);}
+  if(!TOUCH_UI||pad)drawHints(W-16,26,[[pad?{pad:M.pause[0]??9}:{key:RRConfig.keyLabel(S.pause[0])},'pausa'],...(netRole()?[]:[[pad?{pad:M.nest[0]??8}:{key:RRConfig.keyLabel(S.nest[0])},'nido (−10 %)']])],15);}
  drawBloodBar();drawChaserHud(clock);drawAlert(clock);
  const gap=8,cw=Math.min(162,(W-24-gap*(N-1))/N),ch=88,tot=N*cw+gap*(N-1),x0=(W-tot)/2,y0=H-ch-12;
  chickens.forEach((c,i)=>{const x=x0+i*(cw+gap),pl=players.find(p=>p.sel===i),ctrlP=pl||players[0];
@@ -2851,7 +2890,7 @@ function drawHUD(){
   ctx.font='800 12px Nunito,system-ui,sans-serif';ctx.fillStyle=c.caught?'#b3150f':'#3b2010';ctx.textAlign='left';ctx.fillText(lab+(pl?' · '+pl.label:''),x+40,y0+36);
   const bw=cw-16;rr(x+8,y0+48,bw,7,3);ctx.fillStyle='#d9c9a6';ctx.fill();rr(x+8,y0+48,bw*clamp(c.stamina/c.stMax,0,1),7,3);ctx.fillStyle='#4fc1e8';ctx.fill();
   if(c.anchored){rr(x+8,y0+58,bw,6,3);ctx.fillStyle='#d9c9a6';ctx.fill();const f=c.strain>0?clamp(c.strain/1.3,0,1):c.load/(c.def.maxHang+1);rr(x+8,y0+58,bw*Math.max(.04,f),6,3);ctx.fillStyle=c.strain>0?'#e8322b':'#f2b705';ctx.fill();}
-  const A=AB[c.def.ab],dv=ctrlP?ctrlP.dev:'kb1',pd=usesPad(dv),key=pd||dv==='remote'||dv==='none'||dv.startsWith('net:')?'':keyFor(dv,'ab'),ready=A.ch?c.charges>0:c.abCd<=0;
+  const A=AB[c.def.ab],dv=ctrlP?ctrlP.dev:'kb1',pd=usesPad(dv),key=pd||TOUCH_UI||dv==='remote'||dv==='none'||dv.startsWith('net:')?'':keyFor(dv,'ab'),ready=A.ch?c.charges>0:c.abCd<=0;
   const info=A.ch?'×'+c.charges:ready?'listo':c.abCd.toFixed(1)+' s';
   let tx=x+8;if(pd)tx+=RRPad.draw(ctx,tx,y0+76,RRConfig.settings.pad.map.ab[0]??3,RRPad.style(padIdxOf(dv)),15)+4;
   ctx.font='800 11.5px Nunito,system-ui,sans-serif';ctx.fillStyle=ready?'#1f6a2a':'#8a6a4a';ctx.textAlign='left';ctx.fillText((key?key+' ':'')+A.n+' · '+info,tx,y0+76,cw-14-(tx-x-8));
@@ -2939,7 +2978,18 @@ function menuPads(){const list=(navigator.getGamepads?[...navigator.getGamepads(
 /* ---------- pantallas ---------- */
 const ov=document.getElementById('ov'),$=id=>document.getElementById(id);
 /* pantalla táctil (teléfono o tableta): se muestran los controles en pantalla */
-const TOUCH_UI=!!window.RR_MOBILE;
+/* Muchas tabletas Android (Lenovo, Samsung…) abren Chrome en «modo escritorio» y no se anuncian como móvil: además de
+   detectarlo al cargar, el primer toque real en la pantalla activa los controles táctiles (y se recuerda para la próxima
+   vez). En Opciones → Controles táctiles se pueden forzar a «Siempre» o «Nunca». */
+let TOUCH_UI=false,touchReady=false,touchSeen=(()=>{try{return localStorage.getItem('rr_touch')==='1';}catch(e){return false;}})();
+function applyTouchMode(){const m=RRConfig.settings.hud.touch,was=TOUCH_UI;
+ TOUCH_UI=m==='on'?true:m==='off'?false:!!(window.RR_MOBILE||touchSeen);document.documentElement.classList.toggle('touchui',TOUCH_UI);
+ if(was!==TOUCH_UI&&touchReady)try{refreshPadUi();}catch(e){}}
+applyTouchMode();
+function onRealTouch(e){if(e.pointerType&&e.pointerType!=='touch')return;
+ if(RRPad.device==='pad')RRPad.setDevice('kb'); // tocar la pantalla vuelve a mostrar los botones táctiles
+ if(touchSeen)return;touchSeen=true;try{localStorage.setItem('rr_touch','1');}catch(err){}applyTouchMode();}
+addEventListener('pointerdown',onRealTouch,true);addEventListener('touchstart',onRealTouch,{capture:true,passive:true});
 const PANELS={studio:'press',intro:'press',press:'press',shop:'menu',title:'menu',account:'menu',lobby:'menu',online:'menu',room:'menu',pickLevel:'menu',pickChaser:'menu',confirm:'menu',reconnect:'menu',joining:'menu',options:'menu',loading:'loading',pause:'pause',win:'win',caught:'caught'};
 const panels={};for(const k in PANELS)panels[k]=$(k);
 let curPanel='press',optReturn='title';
@@ -2987,7 +3037,7 @@ function ctlHtml(){const M=RRConfig.settings.pad.map,kl=c=>`<span class="gl key"
  const row=(p,name,rows)=>`<div><b style="color:${p.color}">${esc(p.label)}</b> · ${esc(name)}: ${rows.map(([h,l])=>`<span class="need">${h} ${l}</span>`).join('')}</div>`;
  return locals.map(p=>{
   if(p.dev.startsWith('gp')){const k=padIdxOf(p.dev),gp=pads[k];return gp?row(p,RRPad.detect(gp).name,padRows(RRPad.style(k))):`<div><b style="color:${p.color}">${esc(p.label)}</b> · mando ${k+1} sin conectar: conéctalo para jugar con él</div>`;}
-  let out=row(p,'teclado',keyRows(p.dev==='local'?'kb1':p.dev));
+  let out=TOUCH_UI&&(p.dev==='kb1'||p.dev==='local')?row(p,'pantalla táctil',[['◀ ▶','moverse'],['Saltar','saltar / aletear'],['Anclar','anclar / bajar'],['Golpe','golpear'],['Habilidad','habilidad'],['Ave ‹ ›','cambiar de ave']]):row(p,'teclado',keyRows(p.dev==='local'?'kb1':p.dev));
   if(p.dev==='kb1'||p.dev==='local')for(const k of freePadIdx())out+=row(p,RRPad.detect(pads[k]).name,padRows(RRPad.style(k)));
   return out;}).join('');}
 function goBack(){if(curPanel==='joining'){$('joinCancel').click();return;}if(curPanel==='account'){if(RRConfig.active())show('title');}else if(curPanel==='lobby'||curPanel==='online')show('title');else if(curPanel==='shop'){show(shopReturn);if(shopReturn==='lobby')renderLobby();}else if(curPanel==='room')askLeaveRoom();else if(curPanel==='pickLevel'||curPanel==='pickChaser')pickDone();else if(curPanel==='confirm')closeConfirm(false);else if(curPanel==='reconnect')cancelReconnect();
@@ -3149,14 +3199,14 @@ function renderLobby(){fixSlots();lobby.count=Math.max(2,Math.min(6,lobby.count|
  const n=Math.max(2,lobby.count),pads=RRPad.list(),LV=LEVELS[levelIdx];if(lobby.active>=n)lobby.active=0;
  $('btnPlay').innerHTML=runHtml('¡A correr!');
  const nh=lobby.slots.filter((s,i)=>slotHuman(i)).length;$('tabLobbyN').textContent=nh+'/'+n;
- const pad=RRPad.count>0;$('tabPrevGl').innerHTML=pad?RRPad.html(4):'<span class="gl key">Q</span>';$('tabNextGl').innerHTML=pad?RRPad.html(5):'<span class="gl key">E</span>';
- $('lobbySub').innerHTML=`Elige cuántas aves tiene el equipo (2 a 6) y quién maneja cada una: una persona o la CPU. Para sumarse, pulsa ${pad?RRPad.html(9)+' en un mando nuevo o ':''}<span class="gl key">Enter</span> en el teclado; las casillas sin jugador las maneja la CPU.`;
+ const pad=RRPad.count>0;$('tabPrevGl').innerHTML=pad?RRPad.html(4):TOUCH_UI?'':'<span class="gl key">Q</span>';$('tabNextGl').innerHTML=pad?RRPad.html(5):TOUCH_UI?'':'<span class="gl key">E</span>';
+ $('lobbySub').innerHTML=`Elige cuántas aves tiene el equipo (2 a 6) y quién maneja cada una: una persona o la CPU. ${TOUCH_UI&&!pad?'Para sumar a otra persona, conecta un mando y pulsa Start;':`Para sumarse, pulsa ${pad?RRPad.html(9)+' en un mando nuevo'+(TOUCH_UI?'':' o '):''}${TOUCH_UI?'':'<span class="gl key">Enter</span> en el teclado'};`} las casillas sin jugador las maneja la CPU.`;
  noteEl.textContent=(nh===1?'Juegas solo: la CPU maneja a tus compañeros y puedes cambiar a cualquiera de ellos. ':'')+(pads.length?'Mandos conectados: '+pads.map((g,k)=>(k+1)+' · '+RRPad.detect(g).name).join(', ')+'. Los mandos sin jugador manejan a J1; pulsa Start en uno para sumarlo.':'Ningún mando conectado (pulsa un botón del mando para que el navegador lo detecte).');
  $('stageBg').style.backgroundImage=`url(${LV_IMG(LV)})`;
  const devs=[['kb1','Teclado WASD + mandos libres'],['kb2','Teclado der. (flechas)']].concat([0,1,2,3,4,5].map(k=>['gp'+k,'Mando '+(k+1)+(pads[k]?' · '+RRPad.detect(pads[k]).name:' (sin conectar)')]));
  slotsEl.dataset.n=n;slotsEl.innerHTML=lobby.slots.slice(0,n).map((s,i)=>{const human=slotHuman(i),wait=slotWait(i),D=DEFS[s.char],o=ORD[i];
   const tog=i>0?`<button type="button" class="cputog" data-tog="${i}" aria-label="${human||wait?'Pasar J'+(i+1)+' a la CPU':'Dar esta ave a un jugador'}">${human||wait?'🤖 CPU':'🙋 Jugador'}</button>`:'<span class="cputog lock">⭐ Tú</span>';
-  const tag=human?`<div class="pedtag"><b>J${i+1}</b>${devIcon(s.dev)}${esc(devShort(s.dev))}</div>`:wait?`<div class="pedtag wait"><b>J${i+1}</b>${pad?RRPad.html(9):''}<span class="gl key">Enter</span> para unirse</div>`:`<div class="pedtag"><b>CPU</b>🤖 Compañero</div>`;
+  const tag=human?`<div class="pedtag"><b>J${i+1}</b>${devIcon(s.dev)}${esc(devShort(s.dev))}</div>`:wait?`<div class="pedtag wait"><b>J${i+1}</b>${pad?RRPad.html(9):''}${TOUCH_UI?(pad?' para unirse':'Conecta un mando'):'<span class="gl key">Enter</span> para unirse'}</div>`:`<div class="pedtag"><b>CPU</b>🤖 Compañero</div>`;
   return`<div class="ped${i===0?' me':''}${i===lobby.active?' act':''}${human?'':' bot'}${wait?' waiting':''}" style="--pc:${slotCol(i)};order:${o};animation-delay:${Math.abs(o)*70}ms">${tag}
    <button type="button" class="pedbird" data-act="${i}" aria-label="Cambiar el ave de ${human||wait?'J'+(i+1):'la CPU'} (ahora ${esc(D.name)})"><canvas data-bird="${s.char}" data-key="ped${i}" data-face="${o>0?-1:1}"></canvas></button><i class="pedbase" aria-hidden="true"></i>
    <div class="pedname">${esc(D.name)}<small>${esc(D.role)}</small></div>${tog}</div>`;}).join('');
@@ -3254,7 +3304,7 @@ function unlockChaser(k){if(!CHASERS[k]||chUnlocked.has(k))return;chUnlocked.add
 const CH_PICK=[['nivel','Del nivel','📜','El perseguidor que trae cada subnivel.'],['granjero'],['esposa'],['trabajador'],['gato'],['perro'],['sorpresa','Sorpresa','❓','Uno al azar cada vez que empieza el nivel.'],['ninguno','Ninguno','🚫','Sin perseguidor: para practicar el recorrido.']];
 const chEff=(LV,key)=>LV.chaser; // el perseguidor no se elige: siempre el del nivel
 // botón de empezar: el glifo del mando (Y, △ o X según la marca) si hay mando conectado y en uso; si no, la tecla
-function runGlyph(){return RRPad.count>0&&RRPad.device==='pad'?RRPad.html(3):`<span class="gl key">${esc(RRConfig.keyLabel((RRConfig.settings.keys.sys.ready||['KeyR'])[0]))}</span>`;}
+function runGlyph(){return RRPad.count>0&&RRPad.device==='pad'?RRPad.html(3):TOUCH_UI?'':`<span class="gl key">${esc(RRConfig.keyLabel((RRConfig.settings.keys.sys.ready||['KeyR'])[0]))}</span>`;}
 const runHtml=txt=>`<span>${txt}</span>${runGlyph()}`;
 function cfgLevelBtn(i){const l=LEVELS[i];return`<span class="cfgart" style="background-image:url(${LV_IMG(l)})"></span><span class="cfgtxt"><small>Escenario</small><b>${esc(l.sub)} · ${esc(l.name)}</b></span><span class="cfgchev" aria-hidden="true">›</span>`;}
 function cfgChaserBtn(LV,key){const e=chEff(LV,key),K=CHASERS[e],o=CH_PICK.find(q=>q[0]===key)||CH_PICK[0];
@@ -3529,7 +3579,7 @@ function voiceHtml(){if(!netRole())return'';const s=RRVoice.state(),vol=Math.rou
  return`<h2>Chat de voz</h2><div class="btns tight"><button type="button" data-voz="toggle" class="${s.on?'':'alt'}">${s.on?'🎧 Chat de voz: activado':'🎧 Activar chat de voz'}</button>`+
   (s.on&&s.live?`<button type="button" data-voz="mic" class="${s.mic?'':'alt'}">${s.mic?'🎙 Micrófono: abierto':'🔇 Micrófono: silenciado'}</button>`:'')+`</div>`+
   `<label class="field">Volumen de las voces <input type="range" min="0" max="100" step="5" value="${vol}" data-voz="vol" aria-valuetext="${vol} %"></label>`+
-  `<p class="fine">${esc(note)}${s.on&&s.live?' · Tecla '+esc(vkey)+(s.ptt?' (mantener para hablar)':' (silenciar / abrir)')+'.':''}</p>`;}
+  `<p class="fine">${esc(note)}${s.on&&s.live&&!TOUCH_UI?' · Tecla '+esc(vkey)+(s.ptt?' (mantener para hablar)':' (silenciar / abrir)')+'.':''}</p>`;}
 function renderVoice(){const h=voiceHtml();for(const id of['roomVoice','pauseVoice'])if($(id))$(id).innerHTML=h;}
 function voiceAction(el){const a=el.dataset.voz;
  if(a==='toggle'){if(RRVoice.on)RRVoice.disable();else RRVoice.enable().catch(()=>{});}
@@ -3593,12 +3643,12 @@ function clientFrame(dt){pads=(navigator.getGamepads?[...navigator.getGamepads()
 
 /* ---------- opciones ---------- */
 let optTab='video';
-const TABS=['video','audio','keys','pad'];
+const TABS=['video','audio','keys','pad','hud'];
 $('optTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;optTab=b.dataset.tab;renderOptions();});
 function switchTab(d){optTab=TABS[(TABS.indexOf(optTab)+d+TABS.length)%TABS.length];renderOptions();const b=$('optTabs').querySelector(`[data-tab="${optTab}"]`);if(b)b.focus();}
 $('optBack').addEventListener('click',goBack);
 $('optReset').addEventListener('click',()=>{const S=RRConfig;if(optTab==='keys'){S.resetSection('keys');S.resetSection('mouse');}else S.resetSection(optTab);
- resize();RRAudio.applyVolume();renderOptions();$('optNote').textContent='Valores por defecto restaurados.';});
+ resize();RRAudio.applyVolume();applyHud();applyTouchMode();renderOptions();$('optNote').textContent='Valores por defecto restaurados.';});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function bindBtn(path,slot,label,html){const wait=bindCap&&bindCap.path===path&&bindCap.slot===slot;return`<button type="button" data-bind="${path}" data-slot="${slot}" class="${wait?'wait':''}" aria-label="${esc(label)}">${wait?(bindCap.kind==='pad'?'Pulsa un botón…':'Pulsa una tecla…'):html||esc(label)}</button>`;}
 const getPath=path=>path.split('.').reduce((o,k)=>o[k],RRConfig.settings);
@@ -3636,6 +3686,18 @@ function renderOptions(){const S=RRConfig.settings,body=$('optBody');
    <label for="mWheel">La rueda cambia de ave</label><input type="checkbox" id="mWheel"${S.mouse.wheelSwitch?' checked':''}>
    <label for="mRight">Clic derecho usa la habilidad (jugador 1)</label><input type="checkbox" id="mRight"${S.mouse.rightAbility?' checked':''}></div>`;
   for(const[id,k]of[['mClick','clickSelect'],['mWheel','wheelSwitch'],['mRight','rightAbility']])$(id).addEventListener('change',e=>{S.mouse[k]=e.target.checked;RRConfig.saveSettings();});}
+ else if(optTab==='hud'){const H=S.hud,pct=v=>Math.round(v*100);
+  body.innerHTML=`<div class="optgrid">
+   <label for="hTouch">Mostrar los controles en pantalla</label><select id="hTouch">${[['auto','Automático (celular, tableta o al tocar la pantalla)'],['on','Siempre'],['off','Nunca']].map(([v,l])=>`<option value="${v}"${v===H.touch?' selected':''}>${l}</option>`).join('')}</select>
+   <label for="hOp">Opacidad de los botones (menos = más transparentes)</label><div><input type="range" id="hOp" min="15" max="100" step="5" value="${pct(H.opacity)}"> <span class="val" id="hOpV">${pct(H.opacity)} %</span></div>
+   <label for="hSz">Tamaño de los botones</label><div><input type="range" id="hSz" min="60" max="150" step="5" value="${pct(H.size)}"> <span class="val" id="hSzV">${pct(H.size)} %</span></div></div>
+   <div class="btns"><button type="button" id="hEdit">Mover los botones en la pantalla</button><button type="button" class="alt" id="hLay">Posiciones por defecto</button></div>
+   <p class="hint">«Mover los botones» muestra los controles sobre la pantalla: arrástralos a donde te quede más cómodo y pulsa Listo. ${hudLayout()&&Object.keys(hudLayout()).length?'Tienes una distribución personalizada.':'Ahora se usa la distribución por defecto.'}</p>`;
+  $('hTouch').addEventListener('change',e=>{H.touch=e.target.value;RRConfig.saveSettings();applyTouchMode();});
+  $('hOp').addEventListener('input',e=>{H.opacity=e.target.value/100;$('hOpV').textContent=e.target.value+' %';RRConfig.saveSettings();applyHud();});
+  $('hSz').addEventListener('input',e=>{H.size=e.target.value/100;$('hSzV').textContent=e.target.value+' %';RRConfig.saveSettings();applyHud();});
+  $('hEdit').addEventListener('click',openHudEdit);
+  $('hLay').addEventListener('click',()=>{H.layout='';RRConfig.saveSettings();applyHud();renderOptions();$('optNote').textContent='Botones en su sitio original.';});}
  else{const M=S.pad.map,pads2=RRPad.list(),g=i=>RRPad.html(i),cell=(act,k)=>bindBtn('pad.map.'+act,k,M[act][k]!==undefined?RRPad.label(M[act][k]):'—',M[act][k]!==undefined?RRPad.html(M[act][k]):'—');
   body.innerHTML=`<div class="optgrid">
    <label for="pStyle">Botones en pantalla</label><select id="pStyle">${RRPad.STYLES.map(([v,l])=>`<option value="${v}"${v===S.pad.style?' selected':''}>${l}</option>`).join('')}</select>
@@ -3741,7 +3803,7 @@ RRAmigos.on('notify',n=>{if(n.kind==='msg'&&fOpen&&fChatWith===n.code)return;
  if(!document.documentElement.classList.contains('playing'))RRAudio.blip('ok');});
 
 /* ---------- controles táctiles: en teléfonos y tabletas, los botones en pantalla simulan el teclado (y pausa) ---------- */
-document.documentElement.classList.toggle('touchui',TOUCH_UI);
+touchReady=true;applyTouchMode();
 const touchCode=act=>{const k=RRConfig.settings.keys.kb1[act];return k&&k[0]?k[0]:null;};
 const isPlaying=()=>document.documentElement.classList.contains('playing');
 function touchDown(el,act){if(!isPlaying())return;el.classList.add('on');
@@ -3761,8 +3823,34 @@ for(const b of document.querySelectorAll('#touch .tb[data-act]')){
  pill.addEventListener('pointermove',e=>{if(e.pointerId===pid)setSide(sideAt(e));});
  for(const ev of['pointerup','pointercancel','lostpointercapture'])pill.addEventListener(ev,e=>{if(e.pointerId===pid){pid=null;setSide(null);}});
  pill.addEventListener('contextmenu',e=>e.preventDefault());}
+/* ---------- distribución de los controles táctiles (Opciones → Controles táctiles) ----------
+   Cada control (cruceta, saltar, anclar, golpe, habilidad, empujar, cambio de ave y pausa) se puede arrastrar a cualquier
+   parte de la pantalla; se guarda su centro en fracción del ancho/alto, así sirve en cualquier tamaño de pantalla. */
+const touchRoot=$('touch');
+function hudLayout(){try{return JSON.parse(RRConfig.settings.hud.layout||'{}')||{};}catch(e){return{};}}
+function applyHud(){const H=RRConfig.settings.hud,L=hudLayout();touchRoot.style.setProperty('--to',H.opacity);touchRoot.style.setProperty('--ts',H.size);
+ for(const el of touchRoot.querySelectorAll('[data-hud]')){const q=L[el.dataset.hud];
+  if(q&&isFinite(q.x)&&isFinite(q.y)){el.classList.add('hudfree');el.style.left=clamp(q.x,0,1)*100+'%';el.style.top=clamp(q.y,0,1)*100+'%';}
+  else{el.classList.remove('hudfree');el.style.left=el.style.top='';}}}
+applyHud();
+let hudDrag=null;
+const hudEditing=()=>document.documentElement.classList.contains('touchedit');
+function hudMove(e){if(!hudDrag||e.pointerId!==hudDrag.id)return;const{el,R}=hudDrag,r=el.getBoundingClientRect(),hw=Math.min(.5,r.width/2/R.width),hh=Math.min(.5,r.height/2/R.height);
+ const x=clamp((e.clientX-hudDrag.dx-R.left)/R.width,hw,1-hw),y=clamp((e.clientY-hudDrag.dy-R.top)/R.height,hh,1-hh);
+ el.classList.add('hudfree');el.style.left=x*100+'%';el.style.top=y*100+'%';hudDrag.x=x;hudDrag.y=y;}
+touchRoot.addEventListener('pointerdown',e=>{if(!hudEditing())return;const el=e.target.closest('[data-hud]');if(!el||el.classList.contains('tdiamond'))return;
+ e.preventDefault();e.stopPropagation();const R=touchRoot.getBoundingClientRect(),r=el.getBoundingClientRect();
+ hudDrag={el,id:e.pointerId,R,dx:e.clientX-(r.left+r.width/2),dy:e.clientY-(r.top+r.height/2)};el.classList.add('drag');try{touchRoot.setPointerCapture(e.pointerId);}catch(err){}},true);
+touchRoot.addEventListener('pointermove',e=>{if(hudDrag){e.preventDefault();hudMove(e);}},true);
+for(const ev of['pointerup','pointercancel'])touchRoot.addEventListener(ev,e=>{if(!hudDrag||e.pointerId!==hudDrag.id)return;const{el,x,y}=hudDrag;el.classList.remove('drag');hudDrag=null;
+ if(x!==undefined){const L=hudLayout();L[el.dataset.hud]={x:+x.toFixed(4),y:+y.toFixed(4)};RRConfig.settings.hud.layout=JSON.stringify(L);RRConfig.saveSettings();}},true);
+function openHudEdit(){applyHud();document.documentElement.classList.add('touchedit');const b=$('hudDone');if(b)b.focus();}
+function closeHudEdit(){document.documentElement.classList.remove('touchedit');if(curPanel==='options'){renderOptions();const b=$('hEdit');if(b)b.focus();}}
+$('hudDone').addEventListener('click',closeHudEdit);
+$('hudReset').addEventListener('click',()=>{RRConfig.settings.hud.layout='';RRConfig.saveSettings();applyHud();});
+addEventListener('keydown',e=>{if(hudEditing()&&(e.code==='Escape'||e.code==='Enter')){e.preventDefault();e.stopImmediatePropagation();closeHudEdit();}},true);
 /* en vertical se pausa la partida (el aviso pide girar el teléfono) */
-if(TOUCH_UI){const pm=matchMedia('(orientation:portrait)');const onRot=()=>{if(pm.matches&&state==='play')openPause();setTimeout(resize,250);};
+{const pm=matchMedia('(orientation:portrait)');const onRot=()=>{if(!TOUCH_UI)return;if(pm.matches&&state==='play')openPause();setTimeout(resize,250);};
  if(pm.addEventListener)pm.addEventListener('change',onRot);else if(pm.addListener)pm.addListener(onRot);}
 
 /* ---------- arranque: logo de Renderk Studio → video de introducción (siempre con sonido) → pantalla de inicio ---------- */
@@ -3777,7 +3865,7 @@ function autoFull(e){if(document.fullscreenElement||document.webkitFullscreenEle
  const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(!rq)return;fsAsked=true;fsBusy=true;
  const lock=()=>{try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(err){}if(window.RR_VP)window.RR_VP();};
  try{const p=rq.call(el,{navigationUI:'hide'});if(p&&p.then)p.then(()=>{fsBusy=false;lock();},()=>{fsBusy=false;});else{fsBusy=false;lock();}}catch(err){fsBusy=false;}}
-function bootHints(){const pad=RRPad.count>0,A=RRPad.html(RRPad.confirmIdx());$('studioHint').innerHTML=(pad?A:'<span class="gl key">Enter</span>')+' Saltar';$('introSkipGl').innerHTML=$('studioNextGl').innerHTML=pad?A:'<span class="gl key">Enter</span>';}
+function bootHints(){const pad=RRPad.count>0,A=RRPad.html(RRPad.confirmIdx());$('studioHint').innerHTML=TOUCH_UI&&!pad?'Toca para saltar':(pad?A:'<span class="gl key">Enter</span>')+' Saltar';$('introSkipGl').innerHTML=$('studioNextGl').innerHTML=pad?A:TOUCH_UI?'':'<span class="gl key">Enter</span>';}
 function bootStudio(){show('studio');bootHints();const st=panels.studio;st.classList.remove('go','out');void st.offsetWidth;st.classList.add('go');
  introVid.preload='auto';introVid.src=INTRO_SRC;try{introVid.load();}catch(e){}
  studioWait=false;$('studioNextBox').classList.add('hide');$('studioHint').classList.remove('hide');clearTimeout(bootTimer);bootTimer=setTimeout(studioDone,3700);}

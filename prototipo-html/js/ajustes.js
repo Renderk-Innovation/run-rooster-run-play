@@ -14,6 +14,8 @@ const DEF={
  video:{res:'auto',aspect:'libre',full:false,shake:true,light:'high'},
  audio:{master:.8,music:.7,sfx:.8,heart:.9,voice:.9},
  voice:{ptt:false},
+ // controles táctiles: mostrar (auto = en celular/tableta o al tocar la pantalla), transparencia, tamaño y posición de cada botón (JSON)
+ hud:{touch:'auto',opacity:.8,size:1,layout:''},
  keys:{kb1:{l:['KeyA'],r:['KeyD'],jump:['KeyW','Space'],down:['KeyS'],push:['KeyX'],hit:['KeyC'],ab:['KeyF','ShiftLeft'],prev:['KeyQ'],next:['KeyE','Tab']},
   kb2:{l:['ArrowLeft'],r:['ArrowRight'],jump:['ArrowUp'],down:['ArrowDown'],push:['ControlRight','Numpad0'],hit:['Numpad1','Period'],ab:['ShiftRight','Enter'],prev:['KeyK'],next:['KeyL']},
   sys:{pause:['Escape','KeyH'],nest:['KeyR'],voice:['KeyV'],ready:['KeyR']}},
