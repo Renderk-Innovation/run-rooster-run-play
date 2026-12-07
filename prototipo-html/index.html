@@ -1096,6 +1096,7 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
 <script src="js/voz.js"></script>
 <script src="js/nav.js"></script>
 <script src="escenarios/1.1 Gallinero/juego/escena.js"></script>
+<script src="niveles/1-1.js"></script>
 
 <div class="ftoast" id="fToast" role="status" aria-live="polite"></div>
 <div id="rotate" role="alert"><div class="rotbox"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="44" rx="5"/><path d="M28 44h8"/><path d="M50 30a20 20 0 0 1-8 18M44 46l-2 3 4 1"/></svg><b>Gira tu dispositivo</b><span>Run! Rooster Run! se juega en horizontal</span></div></div>
@@ -1403,81 +1404,16 @@ function pickFrame(d,st,t,c){const F=d.frames;let f=null;
 const TEX={};for(const k of['barn','wood','hay','crate','metal','floor'])TEX[k]=loadImg('tex/'+k+'.jpg');
 
 /* ---------- niveles ---------- */
+const EDITOR=location.hash==='#editor';let ED=null; // editor de escenarios (js/editor.js)
 function makeLevel(name,build){const L={name,plats:[],mud:[],boxes:[],bales:[],ladders:[],gates:[],fragile:[],movers:[],milk:null,corn:[],need:[],x0:0,x1:1400,top:-3500,backdrop:'barn',pan:'y',safeFalls:false,chaser:'granjero',spawnC:{x:60,y:0},calf:null,fauna:[],rain:false,sub:'',music:'escenario1',scen:'Escenario 1: El Granero Rústico'};const P=(x,y,w,h,t)=>L.plats.push({x,y,w,h,t});build(L,P,(x,y,w,t)=>P(x,y,w,24,t||'wood'));return L;}
+/* Subniveles en datos (niveles/*.js -> window.RR_NIVELES[sub], JSON puro): se cargan con <script src> para que funcionen
+   también abriendo el archivo directo (file://). El editor de escenarios (#editor) los modifica y los vuelve a guardar. */
+function levelFromData(sub,name){const d=(window.RR_NIVELES||{})[sub];
+ if(!d){console.warn('Falta niveles/'+sub.replace('.','-')+'.js');return makeLevel(name,L=>{L.sub=sub;L.plats.push({x:-300,y:0,w:4000,h:500,t:'ground'});L.cps=[{x:118,y:0,w:90}];L.goal={x:1200,y:0};});}
+ const L0=makeLevel(d.name||name,()=>{}),L=JSON.parse(JSON.stringify(d)); // mismo orden de claves que el archivo
+ for(const k in L0)if(!(k in L))L[k]=L0[k];L.fromData=true;return L;}
 const LEVELS=[
- makeLevel('El Gallinero',(L,P,B)=>{
-  // 1.1 fiel al plano «SUB-NIVEL 1.1 · EL GALLINERO · VERSIÓN AMPLIADA» (zonas A–E) y a la Guía de producción.
-  // Medidas del plano pasadas al mundo (1 px del plano ≈ 1,4 unidades; suelo en y = 0). Sin piezas inventadas.
-  L.sub='1.1';L.music='1.1';L.x0=0;L.x1=3600;L.top=-900;L.pan='x';L.chaser='esposa';L.spawnC={x:60,y:0};L.need=['abrir','alto','rescate'];
-  const A=(x,y,w,h,t,art)=>{P(x,y,w,h,t);L.plats[L.plats.length-1].art=art;};
-  // suelo con el hueco del pajar (1524–1999)
-  A(-300,0,1824,500,'ground','piso');A(1999,0,1901,500,'ground','piso');
-  P(-300,-1400,300,1400,'wall');P(3600,-1400,300,1400,'wall');
-  // A · La jaula (63–440): la malla queda detrás; colisión solo en el techo y la pared izquierda. La puerta derecha se abre
-  // al desactivar el pestillo eléctrico: habilidad (Sparky hackea, Bandido ganzúa, granada…) o, sin habilidad, golpes
-  // a la vez sobre la caja eléctrica (2 aves; Rocko solo). Nada de palancas dentro de la jaula.
-  A(48,-293,410,14,'crate','none');A(48,-293,15,293,'wall','none');
-  A(300,-70,70,70,'crate','caja'); // caja de adentro: subirse para alcanzar el pestillo
-  L.gates=[{x:432,y:-279,w:18,h:279,levers:[]}];
-  L.fragile=[{x:416,y:-180,w:36,h:140,sync:2,art:'latch'}, // pestillo eléctrico (caja de luz roja; se alcanza desde el suelo o la caja)
-   {x:643,y:-60,w:57,h:60,sync:2,art:'caja_fragil'}];      // caja frágil con el huevo dorado (Rocko de un golpe, o 2 a la vez)
-  A(503,-70,70,70,'crate','caja');A(573,-70,70,70,'crate','caja');A(573,-140,70,70,'crate','caja_reforzada');
-  // B · Ponederos (filas de 4, 3 y 2, alineadas a la derecha), tablón flojo, polea de tracción, repisa y escalera a la viga
-  A(699,-77,363,77,'wood','ponederos4');A(790,-161,272,84,'wood','ponederos3');A(881,-245,181,84,'wood','ponederos2');
-  // escalera de la repisa a la viga alta: la viga empieza justo a la derecha de la escalera (antes la tapaba y el ave
-  // chocaba al subir); la escalera sobresale por encima para pasar de ella a la viga
-  A(1202,-457,259,16,'wood','repisa');L.ladders=[{x:1237,y:-735,w:42,h:278}];
-  A(1283,-671,1394,24,'beam','viga'); // viga alta: ruta opcional con las 3 plumas doradas (Fara duerme ENCIMA de ella)
-  L.fauna=[{kind:'fara',x:1560,y:-671,sleep:true,top:true}];
-  // C · percha colgante 1, elevador sobre el hueco, saco péndulo y percha 2
-  A(1461,-566,147,12,'wood','percha');A(1880,-538,119,12,'wood','percha');
-  L.movers=[{x:1643,y:-482,w:119,h:18,ax:0,ay:388,period:8.6,art:'plataforma_polea'}];
-  A(1999,-230,62,230,'hay','paca_col'); // pacas al borde del hueco: bajada segura hacia el nido 3
-  // D · comedero, cajas apiladas, barril empujable, ventana con la linterna, contrapeso con palanca, bebedero y charco
-  A(2195,-49,168,49,'crate','comedero');A(2391,-70,70,70,'crate','caja');A(2391,-140,70,70,'crate','caja');
-  A(2775,-105,77,105,'crate','bebedero');L.wet=[{x:2852,x1:2950}];
-  // E · viga de Zarpas, paca móvil (2 aves o Rocko), pila de heno con el nido 5, paca del gancho, rastrillo y trampilla
-  A(2992,-426,440,22,'beam','viga');A(3125,-126,133,126,'hay','paca_col');
-  L.boxes=[{kind:'crate',x:2496,y:0,w:56,h:63,art:'barril'},{kind:'crate',x:3076,y:0,w:70,h:56,art:'paca_movil',heavy:1}];
-  // 2 nidos de control lejanos pero prudentes: la repisa (fin de A–B) y junto al bebedero (después de la linterna)
-  L.cps=[{x:118,y:0,w:90},{x:1415,y:-457,w:80},{x:2915,y:0,w:60}];
-  L.corn=[{x:608,y:-180},{x:1120,y:-520},{x:2426,y:-190},{x:3060,y:-470}];
-  L.goal={x:3535,y:0,door:true};
-  // recorrido principal (lo usan la IA y la vista previa): suelo de cada tramo, en orden
-  L.route=[{x:118,y:0},{x:335,y:-70},{x:395,y:0},{x:480,y:0},{x:538,y:-70},{x:608,y:-140},{x:671,y:-60},{x:750,y:-77},{x:840,y:-161},
-   {x:930,y:-245},{x:1066,y:-252},{x:1145,y:-238},{x:1145,y:-454},{x:1300,y:-457},{x:1415,y:-457},{x:1535,y:-566},{x:1702,y:-482},
-   {x:1702,y:-300},{x:1940,y:-538},{x:2030,y:-230},{x:2097,y:0},{x:2280,y:-49},{x:2426,y:-140},{x:2496,y:-63},{x:2615,y:-14},
-   {x:2733,y:-110},{x:2813,y:-105},{x:2915,y:0},{x:3076,y:-56},{x:3200,y:-126},{x:3290,y:0},{x:3535,y:0}];
-  L.g11={
-   cage:{x:63,y:-279,w:377,h:279},win:{x:2461,y:-608,w:112,h:126},pit:{x:1524,w:475},
-   loose:[{x:1036,y:-245,w:58,h:14}], // al ras de la fila de 2 ponederos, asomando hacia la polea
-   pull:{x:1096,w:104,y0:-238,y1:-454,top:-672,bar:[1060,1236,-700]}, // la rueda cuelga de un travesaño
-   cw:{top:-640,bar:[2560,2800,-668],A:{x:2580,w:70,y0:-14,y1:-503},B:{x:2691,w:84,y0:-110,y1:-21}},
-   lever:{x:2594,y:-538},
-   sack:{px:1831,py:-671,len:300,amp:.55,period:3.2},
-   lamp:{x:2517,y:-524,len:640,half:.15,sweep:.436,period:6},
-   covers:[{x:2195,y:-49,w:168,h:49},{x:2391,y:-140,w:70,h:140}],
-   hook:{x:3300,w:76,h:60,y0:-280,y1:-74},
-   cat:{x0:3005,x1:3420,y:-426,cy:-426},
-   rake:{x:3420,w:50},
-   perches:[{x:1461,y:-566,w:147,top:-671},{x:1880,y:-538,w:119,top:-900}],
-   items:[{kind:'huevo',x:671,y:-40},{kind:'pluma',x:1817,y:-712},{kind:'pluma',x:2062,y:-712},{kind:'pluma',x:2419,y:-712}],
-   // faroles de techo (animados) y lámparas de pared
-   lamps:[[370,-770,'t'],[1100,-770,'t'],[1838,-790,'t'],[3280,-770,'t'],[690,-420,'p'],[2140,-300,'p'],[2960,-300,'p']],
-   // animales de ambiente solo dentro de la jaula (las gallinas que se quedan) y decoración solo donde tiene sentido
-   amb:[['gallina_pico',150,0,46],['pollito_a',215,0,24],['pollito_a',262,0,22]],
-   deco:[['balde',2858,-40,30],['charco',2852,-10,98]],
-   nest5:{x:3125,w:133,y:-126}};
-  L.signs=[
-   {x:250,y:-400,t:['¡Escapen de la jaula!','Sparky hackea el pestillo eléctrico (o ganzúa, granada…)','Sin habilidad: súbanse a la caja y golpeen la caja eléctrica a la vez']},
-   {x:880,y:-380,t:['Ponederos: el tablón flojo tiembla y cae','Polea: los de encima se anclan (S) y jalan (W) para subir']},
-   {x:1330,y:-820,t:['Viga alta: 3 plumas doradas','No despierten a Fara…']},
-   {x:1760,y:-140,t:['¡Cuidado con el saco!','Si caen al pajar vuelven al nido']},
-   {x:2290,y:-330,t:['La linterna de Don Ramiro se apaga un momento en cada barrido:','crucen entonces o escóndanse tras el comedero, las cajas o el barril']},
-   {x:2640,y:-700,t:['Contrapeso: el grupo en B sube a Nugget en A','Palanca arriba = contraventana cerrada 8 s']},
-   {x:3200,y:-560,t:['Zarpas salta sobre el ave más alta','La paca móvil pide 2 aves (o Rocko)']},
-   {x:3480,y:-300,t:['Lleguen a la pila de heno: se abre la trampilla','¡y Doña Clemencia acelera!']}];
- }),
+ levelFromData('1.1','El Gallinero'), // datos en niveles/1-1.js (se edita con index.html#editor)
  makeLevel('Pilas de Heno',(L,P,B)=>{
   L.sub='1.2';L.music='1.2';L.x0=0;L.x1=4300;L.top=-900;L.pan='x';L.chaser='esposa';L.spawnC={x:60,y:0};L.need=['planeo','alto','rescate'];
   P(-300,0,4900,500,'ground');P(-300,-1600,300,1600,'wall');P(4300,-1600,300,1600,'wall');
@@ -1625,9 +1561,11 @@ const LEVELS=[
    {x:3025,y:-580,t:['¡EL HUEVO DE ORO!']}];
  }),
 ];
+for(const sub in window.RR_NIVELES||{}){const i=LEVELS.findIndex(l=>l.sub===sub);if(i>=0&&!LEVELS[i].fromData)LEVELS[i]=levelFromData(sub,LEVELS[i].name);}
 /* 2 nidos de control por subnivel (además del de salida): se queda con los que caen más cerca de 1/3 y 2/3 del recorrido.
    El recorrido completo (con todos los nidos originales) se conserva para la IA y la vista previa. */
-for(const LV of LEVELS){if(!LV.route)LV.route=[...LV.cps.map(c=>({x:c.x,y:c.y})),{x:LV.goal.x,y:LV.goal.y}];
+for(const LV of LEVELS){if(LV.fromData)continue; // los de datos ya traen sus nidos y su recorrido
+ if(!LV.route)LV.route=[...LV.cps.map(c=>({x:c.x,y:c.y})),{x:LV.goal.x,y:LV.goal.y}];
  if(LV.cps.length<=3)continue;const pts=LV.route;let acc=0;const S=pts.map((q,i)=>i?(acc+=Math.hypot(q.x-pts[i-1].x,q.y-pts[i-1].y)):0),len=acc;
  const sOf=c=>{let b=1e18,bs=0;pts.forEach((q,i)=>{const d=Math.hypot(q.x-c.x,q.y-c.y);if(d<b){b=d;bs=S[i];}});return bs;};
  const rest=LV.cps.slice(1).map(c=>({c,s:sOf(c)})),pick=[];
@@ -2513,7 +2451,7 @@ const g11Score=()=>g11?' · '+g11.plumas+'/3 plumas doradas'+(g11.huevo?' · ¡h
 /* ---------- perseguidor ---------- */
 const prog=c=>L.pan==='x'?c.x:-c.y;
 // cada nivel tiene su perseguidor fijo ("ninguno" solo queda para pruebas con #debug)
-function setupChaser(){let key=lobby.chaser==='ninguno'&&location.hash==='#debug'?'ninguno':L.chaser;
+function setupChaser(){let key=lobby.chaser==='ninguno'&&(location.hash==='#debug'||EDITOR)?'ninguno':L.chaser;
  if(key==='sorpresa'){const ks=Object.keys(CHASERS);key=ks[Math.floor(Math.random()*ks.length)];}
  if(key==='ninguno'||!CHASERS[key]){P=null;return;}const K=CHASERS[key];
  P={key,K,phys:false,sp:0,dist:START_GAP,trend:0,hideCd:0,x:L.spawnC.x,y:L.spawnC.y,vx:0,vy:0,w:K.w,h:K.h,face:1,grounded:false,blocked:false,state:'intro',t:0,stun:0,cd:0,throwCd:2.5,carry:null,stuck:0,walk:0,boost:0,lastX:L.spawnC.x,target:null,hookCd:2,hookFx:0,hookTo:null,lit:false,litT:0,noiseCd:0,barkCd:0,leapCd:1,underT:0,leapTo:null};}
@@ -2720,7 +2658,8 @@ function updateCalf(dt){if(!calf)return;calf.t+=dt;const ev=L.calf.every;
   if(Pon()&&P.state!=='stun'&&Math.abs(P.x-calf.x)<70&&P.y>-40)stunP(2.2,'¡Atropellado por Lulú!','#ffcf3f');
   if(calf.x<L.x0-300){calf.state='wait';calf.t=0;}}}
 /* ---------- cámara ---------- */
-function updateCamera(dt){if(tour&&state==='play')return tourCamera(dt);
+function updateCamera(dt){if(state==='edit')return; // editor: la cámara la mueve js/editor.js
+ if(tour&&state==='play')return tourCamera(dt);
  const alive=chickens.filter(c=>!c.dead);if(!alive.length)return;
  let mx=1e9,Mx=-1e9,my=1e9,My=-1e9,ax=0,ay=0;for(const c of alive){mx=Math.min(mx,c.x);Mx=Math.max(Mx,c.x);my=Math.min(my,c.y);My=Math.max(My,c.y);ax+=c.x;ay+=c.y;}
  ax/=alive.length;ay/=alive.length;const pm=players[meIdx]||players[0],s=pm?chickens[pm.sel]:alive[0];
@@ -3324,7 +3263,7 @@ function draw(t){
  ctx.setTransform(DPR*z,0,0,DPR*z,DPR*(W/2-cam.x*z+sx),DPR*(H/2-cam.y*z+sy));
  const x0=cam.x-W/2/z-50,x1=cam.x+W/2/z+50,y0=cam.y-H/2/z-50,y1=cam.y+H/2/z+50;
  if(L.g11)g11Back(x0,x1,y0,y1,t);
- if(inGame())for(const s of L.signs)if(s.y>y0-80&&s.y<y1+80)drawSign(s);
+ if(inGame()||state==='edit')for(const s of L.signs)if(s.y>y0-80&&s.y<y1+80)drawSign(s);
  for(const p of L.plats)if(p.x<x1+80&&p.x+p.w>x0-80&&p.y<y1&&p.y+p.h>y0)drawPlat(p);
  for(const m of movers)drawPlat({x:m.x,y:m.y,w:m.w,h:m.h,t:'mover',ref:m,art:m.art});
  for(const f of fragile)if(!f.broken)drawFragile(f,t);
@@ -3353,6 +3292,7 @@ function draw(t){
    else hudText(String(i+1),c.x,yy-6,14,'#fff','center');});}
  for(const p of pops){ctx.globalAlpha=clamp(1.4-p.t,0,1);hudText(p.text,p.x,p.y,20,p.color,'center');}ctx.globalAlpha=1;
  if(inGame())drawLighting(t);
+ if(state==='edit'&&ED)ED.drawWorld(t,x0,x1,y0,y1); // contornos y asas del editor, en coordenadas del mundo
  ctx.setTransform(DPR,0,0,DPR,0,0);
 if(tour&&state==='play')drawTour(t);
  if(inGame()&&!tour){if(L.rain)drawRain();if(hurtFx>0){const v=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.7);v.addColorStop(0,'rgba(200,0,0,0)');v.addColorStop(1,'rgba(200,0,0,'+(Math.min(.38,hurtFx*.45))+')');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);}drawHUD();}
@@ -3372,6 +3312,7 @@ function frame(now){const dt=clamp((now-last)/1000,0,.05);last=now;clock+=dt; //
  else if(state==='win'&&advT>0){if(banner){banner.t+=dt;if(banner.t>banner.dur)banner=null;}
   if(netRole()!=='client'){advT-=dt;if(advT<=0&&chickens.length)advanceLevel();}}
  else if(state==='loading'){loadT+=dt;const k=loadT>loadDur+25?1:Math.min(1,loadT/loadDur,loadReady());document.getElementById('loadBar').style.width=(k*100).toFixed(1)+'%';if(k>=1&&loadCb){const f=loadCb;loadCb=null;f();}}
+ else if(state==='edit'){if(ED)ED.frame(dt);}
  else if(state==='menu'||state==='press')menuDemo(dt);
  if(bindCap&&bindCap.kind==='pad'&&now-bindCap.t>8000){bindCap=null;$('optNote').textContent='Tiempo agotado: no se cambió nada.';renderOptions();}
  if(!ov.classList.contains('hide')){menuPads();if(curPanel==='options'&&optTab==='pad')updatePadTester();}
@@ -3783,14 +3724,14 @@ function openPause(fromOptions){syncOnlineButtons();if(netRole()){netMenu=true;s
  else{show('pause');$('pauseSub').textContent='El gallinero espera.';}$('btnNest').classList.toggle('hide',!!netRole());}
 function resume(){if(netMenu){netMenu=false;curPanel='';hideOv();return;}state='play';curPanel='';hideOv();}
 function toMenu(){if(netRole())return askLeaveRoom();chickens=[];P=null;renderTitle();show('title');}
-function win(){if(netRole()==='client')return;state='win';unlockChaser(L.chaser);const title=L.goal.door?'¡Escaparon!':'¡Huevo de Oro!';
+function win(){if(netRole()==='client')return;if(ED&&ED.testing)return ED.back('¡Llegaron a la meta!');state='win';unlockChaser(L.chaser);const title=L.goal.door?'¡Escaparon!':'¡Huevo de Oro!';
  // si quedan niveles no hay panel: cartel de victoria unos segundos y directo a la carga del siguiente
  if(levelIdx<LEVELS.length-1){const sub=fmtTime(playTime)+' · '+deaths+' caída'+(deaths===1?'':'s')+' · '+Math.ceil(blood)+' % de sangre'+g11Score();
   advT=2.6;setBanner(title,sub,advT);if(netRole()==='host')RRNet.broadcast({t:'end',kind:'next',title,text:sub});return;}
  const
  text=(L.sub?L.sub+' · ':'')+L.name+': '+(L.goal.door?'el gallinero escapó en ':'el gallinero llegó al Huevo de Oro en ')+fmtTime(playTime)+' con '+deaths+' caída'+(deaths===1?'':'s')+' y '+Math.ceil(blood)+' % de sangre'+g11Score()+(practice?' (modo práctica).':'.');
  endPanel('win',title,text,levelIdx<LEVELS.length-1);if(netRole()==='host')RRNet.broadcast({t:'end',kind:'win',title,text});}
-function gameOver(){if(state!=='play'||netRole()==='client')return;const who=P?P.K.name:'La granja';
+function gameOver(){if(state!=='play'||netRole()==='client')return;if(ED&&ED.testing)return ED.back('Los atraparon');const who=P?P.K.name:'La granja';
  const text=who+' atrapó al gallinero en '+L.name+' ('+fmtTime(playTime)+', '+deaths+' caída'+(deaths===1?'':'s')+'). La sangre compartida llegó a 0 %.';
  endPanel('caught','¡Atrapados!',text,false);if(netRole()==='host')RRNet.broadcast({t:'end',kind:'caught',title:'¡Atrapados!',text});}
 function endPanel(kind,title,text,canNext){netMenu=false;syncOnlineButtons();panels[kind].querySelector('h1').textContent=title;
@@ -4334,8 +4275,24 @@ addEventListener('keydown',e=>{if(curPanel!=='studio'&&curPanel!=='intro')return
  if(['Enter','NumpadEnter','Space','Escape'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)bootSkip();}},true);
 
 /* ---------- arranque ---------- */
-renderTitle();renderHints();renderLobby();if(location.hash==='#debug')show('press');else bootStudio();
+renderTitle();renderHints();renderLobby();if(location.hash==='#debug')show('press');else if(!EDITOR)bootStudio(); // #editor: lo arranca js/editor.js
 requestAnimationFrame(frame);
+/* ---------- editor de escenarios (#editor): puente con js/editor.js ----------
+   Solo existe con #editor en la URL. El editor modifica el nivel en vivo (L) y vuelve a armar las piezas dinámicas. */
+if(EDITOR)window.RREditorAPI={
+ get L(){return L;},LEVELS,get levelIdx(){return levelIdx;},cam,cv,get ctx(){return ctx;},get W(){return W;},get H(){return H;},
+ get state(){return state;},get testing(){return !!(ED&&ED.testing);},ESC11,FAUNA,TEX,ok,hudText,screenToWorld,lobby,
+ register(e){ED=e;},
+ // entra al modo edición con el subnivel idx (sin aves, sin perseguidor y sin simulación)
+ enter(idx){if(idx!==undefined){levelIdx=idx;L=LEVELS[idx];}if(L.g11)g11Assets();refreshLevel();
+  chickens=[];segs=[];players=[];P=null;tour=null;titleCard=null;banner=null;dying=null;pops.length=0;parts.length=0;projs.length=0;deathFx.length=0;
+  state='edit';curPanel='';hideOv();document.documentElement.classList.remove('playing');RRAudio.play(L.music||'escenario1');},
+ refresh:refreshLevel,
+ // prueba el nivel tal como está; con (x,y) el equipo aparece ahí en vez de en el primer nido
+ test(x,y,noChaser){practice=true;lobby.chaser=noChaser?'ninguno':'nivel';prefetchMatch(L);realStart();if(tour)endTour();titleCard=null;
+  if(x!==undefined){chickens.forEach((c,i)=>{c.x=x+(i-(N-1)/2)*34;c.y=y;c.vx=c.vy=0;});cam.x=x;cam.y=y;}},
+ nests:()=>L.cps,show};
+function refreshLevel(){delete L._route;resetDynamics();}
 // gancho de pruebas automáticas: solo con #debug en la URL
 if(location.hash==='#debug')window.RRR={
  start(lv,count,chars,chaser){levelIdx=lv;lobby.count=count;(chars||[]).forEach((c,i)=>lobby.slots[i].char=c);lobby.chaser=chaser||'nivel';practice=false;realStart();},
@@ -4352,5 +4309,6 @@ if(location.hash==='#debug')window.RRR={
  use:c=>useAbility(c),kill:(c,how)=>kill(c,how),capture:c=>capture(c),pause(){state='pause';},show,snapshot,applySnap,LEVELS};
 }
 </script>
+<script src="js/editor.js"></script>
 </body>
 </html>
