@@ -6,12 +6,12 @@
    - Limitación conocida (igual que en las salas): dos amigos conectados pueden ver la IP del otro. */
 'use strict';
 (function(){
-const PEERJS_URL='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const PREFIX='rrr-amigo-v1-',CODE_RE=/^[A-HJ-NP-Z2-9]{6}$/,ROOM_RE=/^[A-Z0-9]{5}$/;
 const MAX_TXT=300,MAX_MSGS=120,RETRY_MS=25000,RATE=30; // mensajes por 10 s por conexión
 let libP=null;
+// la librería la carga red.js (copia local en js/vendor + CDN de respaldo)
 function lib(){if(window.Peer)return Promise.resolve();
- if(!libP)libP=new Promise((res,rej)=>{const s=document.createElement('script');s.src=PEERJS_URL;s.crossOrigin='anonymous';s.onload=res;s.onerror=()=>{libP=null;s.remove();rej(new Error('net'));};document.head.appendChild(s);});
+ if(!libP)libP=(window.RRNet?RRNet.warm():Promise.resolve()).then(()=>{if(!window.Peer){libP=null;throw new Error('net');}});
  return libP;}
 
 const st={me:null,peer:null,status:'off',err:'',conns:new Map(),dialing:new Map(),data:null,timer:0,handlers:{}};

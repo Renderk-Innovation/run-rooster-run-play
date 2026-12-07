@@ -1158,7 +1158,7 @@ DEFS.push(
  {name:'Tango',role:'Gallo tropical',wing:'#2a7de1',col:'#f08a24',look:{sp:'rooster',body:'#f08a24',wing:'#2a7de1',comb:'#e0302a',tail:'#1fa38a',acc:['tropic']}},
  {name:'Miel',role:'Gallina tierna',wing:'#f5b58a',col:'#ffc9a0',look:{sp:'hen',body:'#ffc9a0',wing:'#f5b58a',comb:'#ff8fa3',tail:'#f2a987',acc:['bow','scarf']}},
  {name:'Yema',role:'Pollita de cascarón',wing:'#ffe98a',col:'#ffe14a',look:{sp:'chick',body:'#ffe14a',wing:'#ffe98a',acc:['eggshell']}},
- {name:'Capitán Cuack',role:'Pato aviador',wing:'#e6e1d6',col:'#f4f1ea',look:{sp:'duck',body:'#f4f1ea',head:'#1f7a4a',wing:'#e6e1d6',acc:['goggles','scarfBrown','grenades']}},
+ {name:'Capitán Cuack',role:'Pato aviador',wing:'#e6e1d6',col:'#f4f1ea',fullAnim:true,frames:seqAnims('cuack',{"idle":{"n":6,"w":43.5,"h":57.0,"cx":0.479},"run":{"n":6,"w":43.8,"h":58.6,"cx":0.512},"jump":{"n":6,"w":47.0,"h":59.5,"cx":0.495},"glider":{"n":6,"w":71.7,"h":49.6,"cx":0.503},"fall":{"n":6,"w":56.3,"h":51.8,"cx":0.48},"explodes":{"n":6,"w":65.6,"h":45.8,"cx":0.496},"hold":{"n":6,"w":58.9,"h":52.2,"cx":0.445},"reel":{"n":6,"w":61.4,"h":47.0,"cx":0.455},"hang":{"n":6,"w":42.6,"h":58.9,"cx":0.516},"climb":{"n":6,"w":36.8,"h":58.9,"cx":0.492},"climb_down":{"n":6,"w":36.8,"h":59.8,"cx":0.5},"push":{"n":6,"w":54.4,"h":51.8,"cx":0.51},"grab":{"n":6,"w":46.4,"h":53.4,"cx":0.457},"hit":{"n":6,"w":57.6,"h":49.9,"cx":0.504},"pushed":{"n":6,"w":48.3,"h":53.4,"cx":0.477},"scared":{"n":6,"w":42.6,"h":56.6,"cx":0.479},"ability":{"n":6,"w":64.0,"h":50.2,"cx":0.48},"ability2":{"n":6,"w":57.0,"h":56.3,"cx":0.457}})},
  {name:'Maestro Pluma',role:'Faisán sabio',wing:'#7a4a1e',col:'#a2281e',look:{sp:'pheasant',body:'#a2281e',head:'#e8b62a',wing:'#7a4a1e',tail:'#b07a2a',acc:['cloak','glasses','beard','cane']}},
  {name:'Compa Rey',role:'Faisán vallenatero',wing:'#c7891e',col:'#b0241c',look:{sp:'pheasant',body:'#b0241c',head:'#e8a82a',wing:'#c7891e',tail:'#9a6a24',acc:['vueltiao']}},
  {name:'Diva Esmeralda',role:'Pavo real',wing:'#0f7f8c',col:'#12a39a',look:{sp:'peacock',body:'#12a39a',head:'#1580c4',wing:'#0f7f8c',acc:['lashes']}},
@@ -1249,7 +1249,17 @@ function defringe(im,cb){try{const w=im.naturalWidth,h=im.naturalHeight,c=docume
  g.putImageData(D,0,0);bakeCanvas(c,cb);}catch(e){}}
 /* todos los cuadros de un ave: sueltos, en lista o agrupados por acción (anims) */
 const framesOf=d=>{const o=[];for(const k in d.frames){const v=d.frames[k];if(Array.isArray(v))o.push(...v);else if(v&&v.src)o.push(v);else if(v&&typeof v==='object')for(const kk in v)o.push(...[].concat(v[kk]));}return o;};
-for(const d of DEFS)framesOf(d).forEach(f=>{if(!f.img){f.img=loadImg(f.src);if(!f.clean)f.img.addEventListener('load',()=>defringe(f.img,c=>{f.img=c;}),{once:true});}});
+/* carga bajo demanda (pensada para datos móviles): al abrir solo se baja el primer cuadro de cada ave (retrato del menú);
+   todas las animaciones de un ave se piden cuando entra a la partida (pantalla de carga) o se elige en el lobby, y el
+   resto se va bajando de a una ave en segundo plano solo si la conexión es buena. Antes se bajaban ~15 MB al abrir. */
+const loadFrame=f=>{if(f.img||!f.src)return;f.img=loadImg(f.src);if(!f.clean)f.img.addEventListener('load',()=>defringe(f.img,c=>{f.img=c;}),{once:true});};
+const defLoaded=new Set();
+function ensureDef(d){if(!d||defLoaded.has(d))return;defLoaded.add(d);framesOf(d).forEach(loadFrame);}
+const pendingOf=d=>framesOf(d).filter(f=>f.src&&!(f.img&&(f.img instanceof HTMLCanvasElement||f.img.complete))).length;
+for(const d of DEFS){const f=d.frames&&d.frames.idle;if(f&&f.src)loadFrame(f);else{const fs=framesOf(d);if(fs[0])loadFrame(fs[0]);}}
+const slowNet=()=>{const c=navigator.connection;return !!c&&(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||''));};
+addEventListener('load',()=>setTimeout(function trickle(){if(slowNet())return;const d=DEFS.find(q=>!defLoaded.has(q));if(!d)return;ensureDef(d);
+ const wait=()=>pendingOf(d)?setTimeout(wait,400):setTimeout(trickle,250);wait();},4000));
 /* ---------- retratos ilustrados → sprites ----------
    Los retratos de img/retratos son ilustraciones de cuerpo entero sobre fondo crema. Al cargar se quita el fondo
    (relleno por inundación desde los bordes: el contorno negro del dibujo lo frena) y se recorta al personaje.
@@ -1388,53 +1398,66 @@ const TEX={};for(const k of['barn','wood','hay','crate','metal','floor'])TEX[k]=
 function makeLevel(name,build){const L={name,plats:[],mud:[],boxes:[],bales:[],ladders:[],gates:[],fragile:[],movers:[],milk:null,corn:[],need:[],x0:0,x1:1400,top:-3500,backdrop:'barn',pan:'y',safeFalls:false,chaser:'granjero',spawnC:{x:60,y:0},calf:null,fauna:[],rain:false,sub:'',music:'escenario1',scen:'Escenario 1: El Granero Rústico'};const P=(x,y,w,h,t)=>L.plats.push({x,y,w,h,t});build(L,P,(x,y,w,t)=>P(x,y,w,24,t||'wood'));return L;}
 const LEVELS=[
  makeLevel('El Gallinero',(L,P,B)=>{
-  // 1.1 según el plano A–E y la Guía de producción paso a paso (1 px del plano ≈ 1 unidad; suelo en y = 0)
+  // 1.1 fiel al plano «SUB-NIVEL 1.1 · EL GALLINERO · VERSIÓN AMPLIADA» (zonas A–E) y a la Guía de producción.
+  // Medidas del plano pasadas al mundo (1 px del plano ≈ 1,4 unidades; suelo en y = 0). Sin piezas inventadas.
   L.sub='1.1';L.music='1.1';L.x0=0;L.x1=3600;L.top=-900;L.pan='x';L.chaser='esposa';L.spawnC={x:60,y:0};L.need=['abrir','alto','rescate'];
   const A=(x,y,w,h,t,art)=>{P(x,y,w,h,t);L.plats[L.plats.length-1].art=art;};
-  // suelo con el hueco del pajar (1512–1988): quien cae ahí vuelve al nido 2
-  A(-300,0,1812,500,'ground','piso');A(1988,0,1912,500,'ground','piso');
+  // suelo con el hueco del pajar (1524–1999)
+  A(-300,0,1824,500,'ground','piso');A(1999,0,1901,500,'ground','piso');
   P(-300,-1400,300,1400,'wall');P(3600,-1400,300,1400,'wall');
-  // A · La jaula: pestillo eléctrico (Sparky lo hackea, Bandido ganzúa, o la palanca de adentro subiéndose a la caja)
-  A(0,-262,450,14,'beam','none');
-  L.gates=[{x:430,y:-262,w:20,h:262,levers:[{x:300,y:-196}]}];
-  L.fragile=[{x:285,y:-70,w:70,h:70,sync:2,art:'caja_fragil'}]; // Rocko la rompe solo (o 2 aves a la vez): esconde el huevo dorado
-  A(487,-70,70,70,'crate','caja');A(557,-70,70,70,'crate','caja');A(522,-140,70,70,'crate','caja_reforzada');A(640,-56,80,56,'hay','paca');
-  // B · Ponederos (filas de 4, 3 y 2), tablón flojo, polea de tracción, repisa y escalera a la viga alta
-  A(700,-80,364,80,'wood','ponederos4');A(745,-164,273,84,'wood','ponederos3');A(791,-248,182,84,'wood','ponederos2');
-  A(1196,-462,256,20,'wood','repisa');L.ladders=[{x:1226,y:-704,w:42,h:242}];
-  A(1218,-683,1414,24,'beam','viga'); // ruta alta con las 3 plumas doradas (caer de aquí es mortal)
-  A(1452,-567,144,12,'wood','percha');A(1869,-538,119,12,'wood','percha');
-  L.fauna=[{kind:'fara',x:1700,y:-659,sleep:true}];
-  // C · plataforma automática sobre el hueco y saco colgante
-  L.movers=[{x:1640,y:-476,w:110,h:18,ax:0,ay:380,period:8,art:'plataforma_polea'}];
-  A(1988,-260,120,260,'hay','paca_col');
-  // D · comedero (escondite), cajas, barril empujable, polea de contrapeso, bebedero y suelo mojado
-  A(2181,-56,171,56,'crate','comedero');A(2383,-70,67,70,'crate','caja');A(2383,-140,67,70,'crate','caja');
-  A(2807,-60,42,60,'crate','bebedero');L.wet=[{x:2772,x1:2940}];
+  // A · La jaula (63–440): la malla queda detrás; colisión solo en el techo y la pared izquierda. La puerta derecha se abre
+  // al desactivar el pestillo eléctrico: habilidad (Sparky hackea, Bandido ganzúa, granada…) o, sin habilidad, golpes
+  // a la vez sobre la caja eléctrica (2 aves; Rocko solo). Nada de palancas dentro de la jaula.
+  A(48,-293,410,14,'crate','none');A(48,-293,15,293,'wall','none');
+  A(300,-70,70,70,'crate','caja'); // caja de adentro: subirse para alcanzar el pestillo
+  L.gates=[{x:432,y:-279,w:18,h:279,levers:[]}];
+  L.fragile=[{x:416,y:-180,w:36,h:140,sync:2,art:'latch'}, // pestillo eléctrico (caja de luz roja; se alcanza desde el suelo o la caja)
+   {x:643,y:-60,w:57,h:60,sync:2,art:'caja_fragil'}];      // caja frágil con el huevo dorado (Rocko de un golpe, o 2 a la vez)
+  A(503,-70,70,70,'crate','caja');A(573,-70,70,70,'crate','caja');A(573,-140,70,70,'crate','caja_reforzada');
+  // B · Ponederos (filas de 4, 3 y 2, alineadas a la derecha), tablón flojo, polea de tracción, repisa y escalera a la viga
+  A(699,-77,363,77,'wood','ponederos4');A(790,-161,272,84,'wood','ponederos3');A(881,-245,181,84,'wood','ponederos2');
+  A(1202,-457,259,16,'wood','repisa');L.ladders=[{x:1237,y:-695,w:42,h:238}];
+  A(1230,-671,1447,24,'beam','viga'); // viga alta: ruta opcional con las 3 plumas doradas (Fara duerme aquí)
+  L.fauna=[{kind:'fara',x:1559,y:-659,sleep:true}];
+  // C · percha colgante 1, elevador sobre el hueco, saco péndulo y percha 2
+  A(1461,-566,147,12,'wood','percha');A(1880,-538,119,12,'wood','percha');
+  L.movers=[{x:1643,y:-482,w:119,h:18,ax:0,ay:388,period:8.6,art:'plataforma_polea'}];
+  A(1999,-230,62,230,'hay','paca_col'); // pacas al borde del hueco: bajada segura hacia el nido 3
+  // D · comedero, cajas apiladas, barril empujable, ventana con la linterna, contrapeso con palanca, bebedero y charco
+  A(2195,-49,168,49,'crate','comedero');A(2391,-70,70,70,'crate','caja');A(2391,-140,70,70,'crate','caja');
+  A(2775,-105,77,105,'crate','bebedero');L.wet=[{x:2852,x1:2950}];
   // E · viga de Zarpas, paca móvil (2 aves o Rocko), pila de heno con el nido 5, paca del gancho, rastrillo y trampilla
-  A(2982,-420,441,22,'beam','viga');A(3111,-140,137,140,'hay','paca_col');
-  L.boxes=[{kind:'crate',x:2488,y:0,w:50,h:60,art:'barril'},{kind:'crate',x:3040,y:0,w:70,h:56,art:'paca_movil',heavy:1}];
-  L.cps=[{x:90,y:0,w:150},{x:1380,y:-462,w:110},{x:2140,y:0,w:60},{x:2912,y:0,w:60},{x:3180,y:-140,w:110}];
-  L.corn=[{x:600,y:-170},{x:1120,y:-520},{x:2420,y:-170},{x:3060,y:-470}];
-  L.goal={x:3518,y:0,door:true};
+  A(2992,-426,440,22,'beam','viga');A(3125,-126,133,126,'hay','paca_col');
+  L.boxes=[{kind:'crate',x:2496,y:0,w:56,h:63,art:'barril'},{kind:'crate',x:3076,y:0,w:70,h:56,art:'paca_movil',heavy:1}];
+  L.cps=[{x:118,y:0,w:90},{x:1415,y:-457,w:80},{x:2097,y:0,w:60},{x:2915,y:0,w:60},{x:3200,y:-126,w:90}];
+  L.corn=[{x:608,y:-180},{x:1120,y:-520},{x:2426,y:-190},{x:3060,y:-470}];
+  L.goal={x:3535,y:0,door:true};
+  // recorrido principal (lo usan la IA y la vista previa): suelo de cada tramo, en orden
+  L.route=[{x:118,y:0},{x:335,y:-70},{x:395,y:0},{x:480,y:0},{x:538,y:-70},{x:608,y:-140},{x:671,y:-60},{x:750,y:-77},{x:840,y:-161},
+   {x:930,y:-245},{x:1066,y:-252},{x:1145,y:-238},{x:1145,y:-454},{x:1300,y:-457},{x:1415,y:-457},{x:1535,y:-566},{x:1702,y:-482},
+   {x:1702,y:-300},{x:1940,y:-538},{x:2030,y:-230},{x:2097,y:0},{x:2280,y:-49},{x:2426,y:-140},{x:2496,y:-63},{x:2615,y:-14},
+   {x:2733,y:-110},{x:2813,y:-105},{x:2915,y:0},{x:3076,y:-56},{x:3200,y:-126},{x:3290,y:0},{x:3535,y:0}];
   L.g11={
-   cage:{x:0,y:-262,w:452,h:262},win:{x:2450,y:-608,w:105,h:118},pit:{x:1512,w:476},
-   loose:[{x:976,y:-248,w:96,h:14}],
-   pull:{x:1078,w:112,y0:-248,y1:-462,top:-700},
-   cw:{top:-640,A:{x:2569,w:70,y0:-14,y1:-507},B:{x:2681,w:91,y0:-110,y1:-21}},
-   lever:{x:2604,y:-548},
-   sack:{px:1810,py:-659,len:290,amp:.55,period:3.2},
-   lamp:{x:2502,y:-540,len:640,half:.15,sweep:.436,period:6},
-   covers:[{x:2181,y:-56,w:171,h:56},{x:2383,y:-140,w:67,h:140}],
-   hook:{x:3293,w:74,h:60,y0:-330,y1:-74},
-   cat:{x0:3000,x1:3400,y:-420,cy:-420},
-   rake:{x:3400,w:50},
-   items:[{kind:'huevo',x:320,y:-28},{kind:'pluma',x:1560,y:-712},{kind:'pluma',x:2080,y:-712},{kind:'pluma',x:2560,y:-712}],
-   lamps:[[260,-760],[1000,-780],[1900,-790],[2720,-760],[3300,-770]],
-   deco:[['telarana',20,-860,70],['pala',2470,-80,22],['horquilla',2930,-85,22],['saco_grano',3560,-70,40],['balde',2860,-40,30],['charco',2780,-10,150],
-    ['gallina',150,-60,40],['pollito',230,-34,22],['puerta_granero',3530,-150,60],['poste',1180,-700,40],['poste',2960,-700,40]]};
+   cage:{x:63,y:-279,w:377,h:279},win:{x:2461,y:-608,w:112,h:126},pit:{x:1524,w:475},
+   loose:[{x:1040,y:-252,w:55,h:14}],
+   pull:{x:1090,w:109,y0:-238,y1:-454,top:-640},
+   cw:{top:-640,A:{x:2580,w:70,y0:-14,y1:-503},B:{x:2691,w:84,y0:-110,y1:-21}},
+   lever:{x:2594,y:-538},
+   sack:{px:1831,py:-671,len:300,amp:.55,period:3.2},
+   lamp:{x:2517,y:-524,len:640,half:.15,sweep:.436,period:6},
+   covers:[{x:2195,y:-49,w:168,h:49},{x:2391,y:-140,w:70,h:140}],
+   hook:{x:3300,w:76,h:60,y0:-280,y1:-74},
+   cat:{x0:3005,x1:3420,y:-426,cy:-426},
+   rake:{x:3420,w:50},
+   perches:[{x:1461,y:-566,w:147,top:-671},{x:1880,y:-538,w:119,top:-900}],
+   items:[{kind:'huevo',x:671,y:-40},{kind:'pluma',x:1817,y:-712},{kind:'pluma',x:2062,y:-712},{kind:'pluma',x:2419,y:-712}],
+   // faroles de techo (animados) y lámparas de pared
+   lamps:[[370,-770,'t'],[1100,-770,'t'],[1838,-790,'t'],[3280,-770,'t'],[690,-420,'p'],[2140,-300,'p'],[2960,-300,'p']],
+   amb:[['gallina_pico',150,0,46],['pollito_a',215,0,24],['pollito_a',262,0,22],['gallina_pico',3170,-126,40],['pollito_a',2330,-49,22]],
+   deco:[['pala',2470,-80,22],['horquilla',2935,-85,22],['saco_grano',3560,-70,40],['balde',2860,-40,30],['charco',2852,-10,98],
+    ['puerta_granero',3530,-150,60],['poste',1180,-700,40],['poste',2960,-700,40]]};
   L.signs=[
-   {x:200,y:-380,t:['¡Escapen de la jaula!','Sparky hackea el pestillo, Bandido usa la ganzúa…','o súbanse a la caja y toquen la palanca']},
+   {x:250,y:-400,t:['¡Escapen de la jaula!','Sparky hackea el pestillo eléctrico (o ganzúa, granada…)','Sin habilidad: súbanse a la caja y golpeen la caja eléctrica a la vez']},
    {x:880,y:-380,t:['Ponederos: el tablón flojo cae a los 1,5 s','Polea: TODOS encima, anclados (S) y jalando (W)']},
    {x:1330,y:-820,t:['Viga alta: 3 plumas doradas','No despierten a Fara…']},
    {x:1760,y:-140,t:['¡Cuidado con el saco!','Si caen al pajar vuelven al nido 2']},
@@ -1647,7 +1670,7 @@ function makeChicken(i,di){const d=DEFS[di],stMax=STAMINA*d.stam;return{i,def:d,
  ctrl:{l:false,r:false,jh:false,jp:false,ap:false,ab:false,pu:false,hit:false}};}
 function buildTeam(net){
  N=Math.max(2,lobby.count);
- chickens=[];for(let i=0;i<N;i++)chickens.push(makeChicken(i,lobby.slots[i].char));
+ chickens=[];for(let i=0;i<N;i++){chickens.push(makeChicken(i,lobby.slots[i].char));ensureDef(chickens[i].def);}
  segs=[];for(let i=0;i<N-1;i++){const base=MAXL*(chickens[i].def.rope||chickens[i+1].def.rope?1.27:1);segs.push({a:i,b:i+1,max:base,base,rest:REST});}
  // online: todos los de la sala son personas; local: solo las casillas que no son CPU (las de CPU las lleva botDrive)
  players=[];for(let k=0;k<(net?lobby.count:N);k++)if(net||slotHuman(k))players.push({sel:k,dev:lobby.slots[k].dev,color:PCOLORS[k],label:'J'+(k+1)});
@@ -1671,6 +1694,7 @@ addEventListener('keydown',e=>{
  if(state==='play'&&!netMenu&&['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab','Enter'].includes(e.code))e.preventDefault();
  if(!keys[e.code])pressed[e.code]=true;keys[e.code]=true;
  const S=RRConfig.settings.keys.sys;
+ if(tour&&state==='play'&&!e.repeat&&!S.pause.includes(e.code)){tour.skip=true;return;}
  if(state==='play'&&!e.repeat){if(S.pause.includes(e.code))openPause();else if(S.nest.includes(e.code)&&!netMenu)backToNest();
   else if(S.voice&&S.voice.includes(e.code)&&netRole()&&RRVoice.on){if(RRConfig.settings.voice.ptt)RRVoice.talk(true);else RRVoice.toggleMic();}}
 });
@@ -1715,6 +1739,49 @@ function readInputs(){
  pads.forEach((gp,k)=>{padPrev[k]=gp.buttons.map(x=>x.pressed);});
  for(const k in pressed)delete pressed[k];
 }
+/* ---------- recorrido del subnivel ----------
+   Cada nivel puede declarar L.route: los puntos clave del camino en orden (suelo de cada tramo, subidas, saltos).
+   Si no lo declara se arma con los nidos y la salida. Lo usan la IA (para saber hacia dónde se avanza) y la vista
+   previa del recorrido que se muestra antes de empezar. */
+function routeOf(){if(L._route)return L._route;
+ const src=L.route||[...L.cps.map(c=>({x:c.x,y:c.y})),{x:L.goal.x,y:L.goal.y}],pts=src.map(p=>({x:p.x,y:p.y}));let s=0;
+ pts.forEach((p,i)=>{if(i)s+=Math.hypot(p.x-pts[i-1].x,p.y-pts[i-1].y);p.s=s;});return L._route={pts,len:s};}
+function routeAt(s){const {pts,len}=routeOf();s=clamp(s,0,len);
+ for(let i=1;i<pts.length;i++)if(pts[i].s>=s){const a=pts[i-1],b=pts[i],k=(s-a.s)/Math.max(1,b.s-a.s);return{x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k};}
+ const e=pts[pts.length-1];return{x:e.x,y:e.y};}
+// avance (en unidades de recorrido) del punto x,y; con `hint` solo busca cerca del avance anterior (no salta a tramos lejanos que pasan por encima)
+function routeProj(x,y,hint){const {pts}=routeOf();let best=1e18,bs=0;const lo=hint==null?-1e9:hint-500,hi=hint==null?1e9:hint+700;
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if(b.s<lo||a.s>hi)continue;const vx=b.x-a.x,vy=b.y-a.y,l2=vx*vx+vy*vy||1,k=clamp(((x-a.x)*vx+(y-a.y)*vy)/l2,0,1);
+  const d=(x-a.x-vx*k)**2+((y-a.y-vy*k)*1.6)**2;if(d<best){best=d;bs=a.s+Math.sqrt(l2)*k;}}
+ return best<1e18?bs:(hint||0);}
+/* vista previa del recorrido: antes de empezar cada subnivel la cámara recorre el camino de la salida a la meta
+   (rápido pero sin marear: arranque y frenada suaves, ~3-5 s) dibujando la ruta punteada y los nidos. Mientras dura
+   el juego está en pausa (perseguidor, tiempo, sangre). Cualquier tecla, clic o botón la salta (en línea dura lo mismo
+   para todos y el anfitrión manda: la simulación sigue en pausa hasta que termina la suya). */
+let tour=null;
+function startTour(){const {len}=routeOf();tour=len<240?null:{t:0,hold:.55,dur:clamp(len/1150,2.6,5.2),len,skip:false};}
+function tourS(){const T=tour,k=clamp((T.t-T.hold)/T.dur,0,1);return T.len*k*k*(3-2*k);}
+function endTour(){tour=null;for(const k in pressed)delete pressed[k];acc=0;}
+function tourFrame(dt){const T=tour;T.t+=dt;
+ if(T.t>.35){const gp=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];if(gp.some(g=>g.buttons.some(b=>b.pressed)))T.skip=true;}
+ if(T.skip||T.t>T.hold*2+T.dur+.25)endTour();
+ if(netRole()==='client')clientFrame(dt);}
+function tourCamera(dt){const p=routeAt(tourS()),MZ=window.RR_MOBILE?1.15:1,zt=clamp(Math.min(W/1050,H/760)*MZ,H/1900,H/520*MZ);
+ cam.z+=(zt-cam.z)*Math.min(1,dt*3);const hw=W/2/cam.z,hh=H/2/cam.z;
+ const tx=hw*2>(L.x1-L.x0+160)?(L.x0+L.x1)/2:clamp(p.x,L.x0-60+hw,L.x1+60-hw),ty=Math.min(p.y-110,160-hh);
+ cam.x+=(tx-cam.x)*Math.min(1,dt*6);cam.y+=(ty-cam.y)*Math.min(1,dt*6);}
+function drawTour(t){const {pts}=routeOf(),s=tourS(),z=cam.z,a=clamp(Math.min(tour.t/.3,(tour.hold*2+tour.dur+.25-tour.t)/.35),0,1);
+ ctx.setTransform(DPR*z,0,0,DPR*z,DPR*(W/2-cam.x*z),DPR*(H/2-cam.y*z));ctx.save();ctx.globalAlpha=a;ctx.lineCap='round';ctx.lineJoin='round';
+ const path=()=>{ctx.beginPath();pts.forEach((q,i)=>{const y=q.y-26;if(!i)ctx.moveTo(q.x,y);else if(q.s<=s)ctx.lineTo(q.x,y);
+   else if(pts[i-1].s<s){const e=routeAt(s);ctx.lineTo(e.x,e.y-26);}});};
+ path();ctx.setLineDash([]);ctx.lineWidth=14/Math.max(.6,z);ctx.strokeStyle='rgba(42,26,16,.55)';ctx.stroke();
+ path();ctx.setLineDash([22,16]);ctx.lineDashOffset=-t*60;ctx.lineWidth=7/Math.max(.6,z);ctx.strokeStyle='#ffd24a';ctx.stroke();ctx.setLineDash([]);
+ L.cps.forEach((cp,k)=>{if(routeProj(cp.x,cp.y)>s+5)return;ell(cp.x,cp.y-72,19,19,0,'#3f9a46',3);hudText(k?String(k):'★',cp.x,cp.y-72,20,'#ffffff','center');hudText(k?'Nido '+k:'Inicio',cp.x,cp.y-106,15,'#9cff8a','center');});
+ const e=routeAt(s),n=routeAt(s+30),ang=Math.atan2(n.y-e.y,n.x-e.x)||0;ctx.translate(e.x,e.y-26);ctx.rotate(ang);
+ poly([[16,0],[-10,-12],[-4,0],[-10,12]],'#ff9a2a',3);ctx.restore();
+ if(s>=tour.len-1&&L.goal){ctx.globalAlpha=a;hudText(L.goal.door?'SALIDA':'META',L.goal.x,L.goal.y-120,26,'#ffd24a','center');ctx.globalAlpha=1;}
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=a;hudText('Recorrido del subnivel',W/2,H-62,Math.min(26,W/26),'#ffe08a','center');
+ hudText(window.RR_MOBILE?'Toca para saltar':'Pulsa cualquier tecla para saltar',W/2,H-32,Math.min(16,W/40),'#fff','center');ctx.globalAlpha=1;}
 /* IA de los compañeros (aves que no maneja ningún jugador, p. ej. al jugar solo o la CPU del modo local).
    Lee el terreno: salta paredes y huecos (o se detiene en el borde si el jugador no cruzó), aletea para no caer de golpe,
    ayuda a empujar cuando el jugador empuja, golpea a la vez que él los obstáculos frágiles (la caja reforzada pide golpes
@@ -1738,11 +1805,15 @@ function botDrive(c,ld,dt){const k=c.ctrl,b=c.bot||(c.bot={stuck:0,hold:0,cool:0
  let ch=null;try{if(typeof P!=='undefined'&&P&&Pon())ch=P;}catch(e){}
  const danger=!!ch&&Math.abs(ch.x-c.x)<240&&Math.abs(ch.y-c.y)<180,cap=chickens.find(o=>o!==c&&o.caught&&!o.dead);
  const dist=Math.hypot(ld.x-c.x,ld.y-c.y);
+ // sentido de avance: dónde está el jugador en el recorrido y hacia qué lado sigue el camino
+ const lp=b.lp=routeProj(ld.x,ld.y,b.lp),fwd=Math.sign(routeAt(lp+90).x-ld.x)||Math.sign(routeAt(lp+260).x-ld.x)||1;
+ b.back=ld.wantDir===-fwd?(b.back||0)+dt:Math.max(0,(b.back||0)-dt*2); // el jugador vuelve atrás a propósito
  // 1) se quedó muy atrás y nadie lo ve: reaparece junto al jugador (no durante una persecución cercana)
  const off=Math.abs(c.x-cam.x)>W/2/cam.z+60||Math.abs(c.y-cam.y)>H/2/cam.z+60;
  b.far=(off&&(dist>480||b.stuck>0))?b.far+dt:0;
- if(b.far>1.4&&ld.grounded&&!ld.anchored&&!danger&&!c.anchored){b.far=0;c.x=ld.x-(ld.face||1)*55;c.y=ld.y-6;c.vx=c.vy=0;c.climb=null;c.hang=false;
+ if(b.far>1.4&&ld.grounded&&!ld.anchored&&!danger&&!c.anchored){b.far=0;const fx=ld.x+fwd*55,okF=groundBelow(fx,ld.y+R-4,30)!==null&&!solidAt(fx,ld.y-4);c.x=okF?fx:ld.x-fwd*55;c.y=ld.y-6;c.vx=c.vy=0;c.climb=null;c.hang=false;
   puff(c.x,c.y,8,'#ffffff');pop(c.x,c.y-50,'¡Aquí estoy!','#9cff8a');return;}
+ if(g11&&!danger&&!cap&&g11Bot(c,ld,k,b))return;
  // 2) anclado sosteniendo al jugador
  // solo sostiene si el jugador cuelga sobre el vacío: si ya toca el suelo (o casi) se suelta para no frenarlo
  const lowHang=ld.hang&&groundBelow(ld.x,ld.y+R,70)!==null;
@@ -1762,9 +1833,14 @@ function botDrive(c,ld,dt){const k=c.ctrl,b=c.bot||(c.bot={stuck:0,hold:0,cool:0
  else if(ldDanger){const away=Math.sign(ld.x-ch.x)||ld.face||1;tx=ld.x+away*(110+25*(c.i%3));}
  else if(danger)tx=c.x+(Math.sign(c.x-ch.x)||1)*300;
  else if(ld.st==='push'&&Math.abs(ld.x-c.x)<260)tx=ld.x+(ld.face||1)*400; // empuja junto al jugador, hacia el mismo lado
- else{const lw=ld.wantDir||0,side=Math.sign(c.x-ld.x)||-(ld.face||1);
-  // si el jugador avanza hacia el compañero, éste se adelanta para no cerrarle el paso; si no, se queda a su lado
-  tx=lw&&side===lw?ld.x+lw*(95+30*(c.i%3)):ld.x+side*(70+25*(c.i%3));}
+ else if(b.back>.5)tx=ld.x+ld.wantDir*(80+25*(c.i%3)); // el jugador regresa: lo acompaña
+ else{// va un poco por delante del jugador sobre el recorrido del subnivel (abre camino) y lo espera si se detiene;
+  // si ya está adelante no retrocede hacia él: se queda mirando hacia donde sigue el camino
+  const lead=(ld.wantDir===fwd?120:85)+30*(c.i%3);tx=clamp(routeAt(lp+lead).x,ld.x-240,ld.x+240);
+  if(Math.abs(tx-ld.x)<50)tx=ld.x+fwd*(60+25*(c.i%3)); // tramo vertical (subida): se queda al lado, del lado del avance
+  const ahead=(c.x-tx)*fwd;if(ahead>0&&ahead<170&&Math.abs(c.y-ld.y)<120)tx=c.x;}
+ if(g11&&!rescue&&!cap&&!danger){const t11=g11BotTx(c,ld);if(t11!=null)tx=t11;}
+ b.w11=false;if(g11&&!rescue)tx=g11Hide(c,tx,b,fwd);
  // escalera: si el jugador está más arriba y hay una escalera cerca que sube desde aquí, va hacia ella y trepa
  if(above&&!danger&&!cap&&!c.climb){let best=null,bd=520;for(const q of L.ladders||[]){const qx=q.x+q.w/2,d=Math.abs(qx-c.x);
    if(d<bd&&q.y<c.y-30&&q.y+q.h>=c.y-12&&(ld.climb||Math.abs(ld.x-qx)<340)){bd=d;best=q;}}
@@ -1772,22 +1848,27 @@ function botDrive(c,ld,dt){const k=c.ctrl,b=c.bot||(c.bot={stuck:0,hold:0,cool:0
  if(c.climb){if(ld.y<c.y-8||ld.climb&&ld.y<c.y+20){k.jh=true;if(Math.abs(ld.x-c.x)>30&&ld.grounded&&ld.y>c.y-110){if(ld.x>c.x)k.r=true;else k.l=true;}return;}
   // el jugador ya no está arriba: baja y sale de la escalera hacia él (no hacia una pared)
   k.dh=true;const d=Math.sign(ld.x-c.x)||1;if(!solidAt(c.x+d*(R+14),c.y-4)&&Math.abs(ld.x-c.x)>20){if(d>0)k.r=true;else k.l=true;}return;}
- let dx=tx-c.x;const dir=Math.sign(dx)||c.face||1;let move=Math.abs(dx)>(danger||cap?10:45);
+ let dx=tx-c.x;const dir=Math.sign(dx)||c.face||1;let move=Math.abs(dx)>(danger||cap?10:28);
  // 4) golpear: obstáculo frágil delante o el jugador está golpeando cerca (golpes a la vez)
  if(b.hitCd<=0&&!c.anchored){const hx=c.x+c.face*(R+22);
   const fr=fragile.find(f=>!f.broken&&hx+R+40>f.x&&hx-R-40<f.x+f.w&&c.y+R+10>f.y&&c.y-R-10<f.y+f.h);
-  if(fr&&(!fr.sync||(ld.hitFx>0&&Math.abs(ld.x-c.x)<240))){c.face=Math.sign(fr.x+fr.w/2-c.x)||c.face;k.hit=true;b.hitCd=fr.sync?.2:.6;}
+  // caja reforzada / pestillo: el ave fuerte golpea sola; si otro está golpeando, golpea a la vez; si nadie empieza, empieza él
+  if(fr)b.syncW=(b.syncW||0)+dt;else b.syncW=0;
+  if(fr&&(!fr.sync||c.def.push>=2||chickens.some(o=>o!==c&&!o.dead&&o.hitFx>0&&Math.abs(o.x-c.x)<240)||b.syncW>1.2)){if(fr.sync&&b.syncW>1.2)b.syncW=0;c.face=Math.sign(fr.x+fr.w/2-c.x)||c.face;k.hit=true;b.hitCd=fr.sync?.2:.6;}
   else if(ld.hitFx>.35&&Math.abs(ld.x-c.x)<160&&Math.abs(ld.y-c.y)<60&&fragile.some(f=>!f.broken&&Math.abs(f.x+f.w/2-c.x)<200)){k.hit=true;b.hitCd=.5;}}
  // 5) terreno: borde sin suelo delante
  if(c.grounded&&move&&!danger&&!cap){const ax=c.x+dir*(R+26),g=groundBelow(ax,c.y+R,260);
   if(g===null){const beyond=dir>0?ld.x>c.x+60:ld.x<c.x-60,ahead2=groundBelow(c.x+dir*(R+170),c.y+R-140,420);
-   if(beyond&&(ahead2!==null||!ld.grounded||ld.y<c.y))b.leap=true; // el jugador cruzó: salta el hueco
+   // abre camino: salta un hueco del recorrido si ve dónde caer, a su altura de salto, y el jugador viene detrás avanzando
+   const scout=dir===fwd&&ahead2!==null&&ahead2>c.y+R-115&&ahead2<c.y+R+60&&Math.abs(ld.x-c.x)<220&&ld.wantDir===fwd;
+   if((beyond&&(ahead2!==null||!ld.grounded||ld.y<c.y))||scout)b.leap=true; // el jugador cruzó (o lo guía): salta el hueco
    else if(!below){move=false;}}} // el jugador no cruzó: espera en el borde
  if(move){if(dx>0)k.r=true;else k.l=true;}
+ else if(c.grounded&&!danger&&!cap&&!rescue&&!c.grab&&!c.pulling)c.face=b.back>.5?(ld.wantDir||c.face):fwd; // quieto: mira hacia donde sigue el camino
  // 6) atascado contra algo o pared delante
  if(c.grounded){if(move&&Math.abs(c.vx)<25)b.stuck+=dt;else b.stuck=Math.max(0,b.stuck-dt*2);}
  const wall=c.grounded&&move&&solidAt(c.x+dir*(R+12),c.y-2)&&ld.st!=='push';
- if(c.grounded&&b.cool<=0&&(b.leap||wall||(above&&Math.abs(ld.x-c.x)<320)||b.stuck>.28||(danger&&Math.random()<dt*3))){
+ if(c.grounded&&b.cool<=0&&!b.w11&&(b.leap||wall||(above&&Math.abs(ld.x-c.x)<320)||b.stuck>.28||(danger&&Math.random()<dt*3))){
   k.jp=true;k.jh=true;b.hold=(above||wall||b.leap)?.7:.35;b.cool=.45;b.stuck=0;b.leap=false;}
  if(b.hold>0){b.hold-=dt;k.jh=true;}
  // 7) en el aire: aletea para seguir al jugador y para no estrellarse
@@ -1796,7 +1877,7 @@ function botDrive(c,ld,dt){const k=c.ctrl,b=c.bot||(c.bot={stuck:0,hold:0,cool:0
  if(danger&&b.abCd<=0){k.ab=true;b.abCd=6;}}
 function screenToWorld(e){const r=cv.getBoundingClientRect(),k=r.width?W/r.width:1;return[((e.clientX-r.left)*k-W/2)/cam.z+cam.x,((e.clientY-r.top)*k-H/2)/cam.z+cam.y];}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('pointerdown',e=>{if(state!=='play'||!players.length)return;
+cv.addEventListener('pointerdown',e=>{if(state!=='play'||!players.length)return;if(tour){if(tour.t>.35)tour.skip=true;return;}
  if(e.button===2){mouseAb=true;return;}
  if(!RRConfig.settings.mouse.clickSelect)return;const[wx,wy]=screenToWorld(e),me=players[meIdx];if(!me||me.dev.startsWith('net:'))return;
  let bi=-1,bd=40*40;chickens.forEach((c,i)=>{const d=(c.x-wx)**2+(c.y-wy)**2;if(!c.dead&&d<bd){bd=d;bi=i;}});if(bi>=0){if(netRole()==='client')clientIn.sel=bi;else selectFor(me,bi);}});
@@ -2125,8 +2206,10 @@ function updateWorld(dt){
    tools/escenarios/preparar_escenario.py -> escenarios/1.1 Gallinero/juego/escena.js (window.ESC_1_1).
    Zonas: A la jaula · B ponederos y polea · C perchas y hueco del pajar · D comederos y linterna · E la viga de Zarpas. */
 const ESC11=window.ESC_1_1||{img:{},anim:{}},IMG11={},ANI11={};
-for(const k in ESC11.img)IMG11[k]=loadImg(encodeURI(ESC11.img[k].src));
-for(const k in ESC11.anim)ANI11[k]={...ESC11.anim[k],im:loadImg(encodeURI(ESC11.anim[k].src))};
+// el arte del 1.1 (~1 MB) se pide al cargar ese subnivel, no al abrir el juego
+let g11Got=false;
+function g11Assets(){if(g11Got)return;g11Got=true;for(const k in ESC11.img)IMG11[k]=loadImg(encodeURI(ESC11.img[k].src));for(const k in ESC11.anim)ANI11[k]={...ESC11.anim[k],im:loadImg(encodeURI(ESC11.anim[k].src))};}
+const g11Pending=()=>g11Got?Object.values(IMG11).concat(Object.values(ANI11).map(a=>a.im)).filter(i=>!i.complete).length:0;
 function art11(k,x,y,w,h,flip){const im=IMG11[k];if(!ok(im))return false;
  if(flip){ctx.save();ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,w,h);ctx.restore();}else ctx.drawImage(im,x,y,w,h);return true;}
 function anim11(k,i,x,y,w,h){const a=ANI11[k];if(!a||!ok(a.im))return false;const f=((Math.floor(i)%a.n)+a.n)%a.n;ctx.drawImage(a.im,f*a.fw,0,a.fw,a.fh,x,y,w,h);return true;}
@@ -2147,7 +2230,8 @@ function g11Make(){const G=L.g11;
   lamp:{...G.lamp,a:Math.PI/2,t:0},shut:0,shutWarn:false,lever:{...G.lever},
   hook:{...G.hook,y:G.hook.y0,st:'up',t:0,dx:0,dy:0},
   cat:{...G.cat,x:G.cat.x0,y:G.cat.y,face:1,st:'walk',t:0,cd:5,sx:0,sy:0,tx:0,ty:0},
-  rake:{...G.rake,t:9},items:G.items.map(o=>({...o,got:false})),plumas:0,huevo:false,trap:0,n5:false,grace:2.5};}
+  rake:{...G.rake,t:9},items:G.items.map(o=>({...o,got:false})),plumas:0,huevo:false,trap:0,n5:false,grace:2.5,
+  egg:fragile.find(f=>f.art==='caja_fragil'),latch:fragile.find(f=>f.art==='latch'),door:gates[0]||null,cageT:0,leverT:9,cp:0,inside:true};}
 function g11Solids(a){if(!g11)return;
  for(const o of g11.loose)if(o.st!=='gone')a.push({x:o.x,y:o.y,w:o.w,h:o.h,t:'g11',ref:o});
  const p=g11.pull;a.push({x:p.x,y:p.y,w:p.w,h:16,t:'g11',ref:p});
@@ -2168,7 +2252,9 @@ function g11Move(dt){const S=g11;if(!S)return;
   const ny=clamp(p.y+(up?-80:95)*dt,p.y1,p.y0);p.spin+=(ny-p.y)*.05;mv11(p,ny);}
  // contrapeso: pesa más el lado B -> sube A (Nugget 1 · la mayoría 2 · Rocko 3)
  {const C=S.cw,wa=on11(C.A).reduce((s,c)=>s+W11(c),0),wb=on11(C.B).reduce((s,c)=>s+W11(c),0);
-  const tg=wb>wa?1:wa>wb?0:(wa+wb?C.k:0),k0=C.k;C.k+=clamp(tg-C.k,-dt*.42,dt*.42);C.spin+=(C.k-k0)*8;
+  const tg=wb>wa?1:wa>wb?0:(wa+wb?C.k:0),k0=C.k;C.k+=clamp(tg-C.k,-dt*.42,dt*.42);
+  // B no baja sobre un ave que esté debajo (no aplasta): se detiene hasta que salga
+  if(C.k>k0){const B=C.B,ny=B.y0+(B.y1-B.y0)*C.k;if(chickens.some(c=>!c.dead&&c.x>B.x-R&&c.x<B.x+B.w+R&&c.y-R>=B.y+10&&c.y-R<ny+18))C.k=k0;}C.spin+=(C.k-k0)*8;
   mv11(C.A,C.A.y0+(C.A.y1-C.A.y0)*C.k);mv11(C.B,C.B.y0+(C.B.y1-C.B.y0)*C.k);}
  // paca del gancho: espera arriba, cae rápido (0,4 s), espera, sube lento (2 s). Aplasta solo al bajar
  {const h=S.hook;h.t+=dt;h.dx=0;h.dy=0;let ny=h.y;
@@ -2181,8 +2267,19 @@ function g11Move(dt){const S=g11;if(!S)return;
   mv11(h,ny);}}
 /* lógica por cuadro (dentro de updateWorld) */
 function g11Update(dt){const S=g11;if(!S)return;if(dying)S.grace=2.5;else if(S.grace>0)S.grace-=dt;
+ // pestillo eléctrico de la jaula: roto a golpes -> abre la puerta; abierta con habilidad -> el pestillo queda apagado
+ const D=S.door,Lt=S.latch;if(D&&Lt){if(Lt.broken&&!D.opening){openGate(D,'¡Pestillo desactivado!');}
+  if(D.opening&&!Lt.broken){Lt.broken=true;puff(Lt.x+Lt.w/2,Lt.y+30,6,'#9fd8ff');}
+  if(!Lt.broken&&Math.random()<dt*2.2)parts.push({x:Lt.x+Lt.w/2+(Math.random()-.5)*20,y:Lt.y+22,vx:(Math.random()-.5)*160,vy:-60-Math.random()*90,r:2,life:0,max:.35,col:'#bfe8ff'});}
+ if(D&&D.opening)S.cageT+=dt;
+ // Doña Clemencia entra por la puerta del gallinero cuando se abre el pestillo (antes espera afuera)
+ if(P&&!P.phys&&D){if(!D.opening){if(P.state!=='intro'){P.state='wait';P.t=0;}}
+  else if(S.inside){S.inside=false;P.state='wait';P.t=0;setBanner('¡Doña Clemencia entra al gallinero!','Sigue el rastro de la bandada: ¡no se detengan!',2.4);}}
+ // tomar un nido la frena 3 s
+ if(cpIndex>S.cp){S.cp=cpIndex;if(P&&!P.phys&&cpIndex<L.cps.length-1){P.state='wait';P.t=-1.2;}}
+ if(S.shut>0)S.leverT+=dt;else S.leverT=0;
  // objetos dorados: 3 plumas y el huevo (aparece al romper la caja frágil de la jaula)
- for(const o of S.items){if(o.got||(o.kind==='huevo'&&!(fragile[0]&&fragile[0].broken)))continue;
+ for(const o of S.items){if(o.got||(o.kind==='huevo'&&!(S.egg&&S.egg.broken)))continue;
   for(const c of chickens)if(!c.dead&&!c.caught&&Math.hypot(c.x-o.x,c.y-o.y)<34){o.got=true;c.happyT=1.4;
    if(o.kind==='huevo'){S.huevo=true;pop(o.x,o.y-40,'¡Huevo dorado!','#ffd23f');}else{S.plumas++;pop(o.x,o.y-40,'¡Pluma dorada '+S.plumas+'/3!','#ffd23f');}
    for(let k=0;k<10;k++)parts.push({x:o.x,y:o.y,vx:(Math.random()-.5)*200,vy:-60-Math.random()*160,r:3,life:0,max:1,col:'#ffd23f',feather:o.kind!=='huevo'?1:0});break;}}
@@ -2197,10 +2294,13 @@ function g11Update(dt){const S=g11;if(!S)return;if(dying)S.grace=2.5;else if(S.g
  const lv=S.lever;if(S.shut<=0)for(const c of chickens)if(!c.dead&&!c.caught&&Math.hypot(c.x-lv.x,c.y-lv.y)<32){S.shut=8;S.shutWarn=false;noise(50,'¡Clac!');pop(lv.x,lv.y-40,'¡Contraventana cerrada! (8 s)','#9cff8a');break;}
  for(const c of chickens){if(c.dead||c.caught){c.lit11=0;continue;}
   if(S.shut<=0&&S.grace<=0&&state==='play'&&lit11(c)){if(!c.lit11)pop(c.x,c.y-50,'¡!','#ffcf3f');c.lit11=(c.lit11||0)+dt;
-   if(c.lit11>.5){c.lit11=0;pop(c.x,c.y-70,'¡Don Ramiro los vio!','#ff6b4a');kill(c);}}else c.lit11=0;}
+   if(c.lit11>.5){c.lit11=0;
+    // un compañero de la CPU no hace perder a todo el grupo: se lanza a la sombra más cercana
+    if(!players.some(p=>p.sel===c.i)&&shade11(c)){pop(c.x,c.y-60,'¡Uf! A la sombra','#9cff8a');}
+    else{pop(c.x,c.y-70,'¡Don Ramiro los vio!','#ff6b4a');kill(c);}}}else c.lit11=0;}
  // Zarpas, la gata de la viga: patrulla, se agacha (aviso) y salta a donde está el ave más alta; luego vuelve a subir
  {const z=S.cat;z.t+=dt;
-  if(z.st==='walk'){z.x+=z.face*55*dt;if(z.x<z.x0){z.x=z.x0;z.face=1;}else if(z.x>z.x1){z.x=z.x1;z.face=-1;}z.cd-=dt;
+  if(z.st==='walk'){z.lie=(z.t%7)>4.2;if(!z.lie)z.x+=z.face*55*dt;if(z.x<z.x0){z.x=z.x0;z.face=1;}else if(z.x>z.x1){z.x=z.x1;z.face=-1;}z.cd-=dt;
    if(z.cd<=0){let tg=null;for(const c of chickens)if(!c.dead&&!c.caught&&c.x>z.x0-260&&c.x<z.x1+200&&c.y>z.y&&(!tg||c.y<tg.y))tg=c;
     if(tg){z.st='crouch';z.t=0;z.tx=tg.x;z.ty=tg.y+R;z.face=Math.sign(tg.x-z.x)||z.face;pop(z.x,z.y-50,'¡Fsss! (Zarpas)','#ffcf3f');}else z.cd=1;}}
   else if(z.st==='crouch'){if(z.t>.8){z.st='pounce';z.t=0;z.sx=z.x;z.sy=z.y;}}
@@ -2224,21 +2324,77 @@ function lit11(c){const lp=g11.lamp,dx=c.x-lp.x,dy=c.y-lp.y,d=Math.hypot(dx,dy);
  const cov=L.g11.covers.concat(boxes.filter(b=>b.art==='barril').map(b=>({x:b.x-b.w/2,y:b.y,w:b.w,h:b.h})));
  for(let i=1;i<20;i++){const px=lp.x+dx*i/20,py=lp.y+dy*i/20;for(const r of cov)if(px>r.x&&px<r.x+r.w&&py>r.y-4&&py<r.y+r.h)return false;}
  return true;}
+/* ayuda de la IA en el 1.1: en la polea de tracción se ancla y jala junto al jugador (sube solo si TODOS jalan);
+   en el contrapeso, si el jugador espera en A, los compañeros se suben a B para levantarlo hasta la palanca */
+const onPlat11=(o,q)=>o.x>q.x-4&&o.x<q.x+q.w+4&&Math.abs(o.y+R-q.y)<10;
+function g11Bot(c,ld,k,b){const p=g11.pull;
+ if(onPlat11(c,p)&&onPlat11(ld,p)&&ld.anchored){if(!c.anchored){if(b.cool<=0){k.ap=true;b.cool=.4;}}else k.jh=true;return true;}
+ if(c.anchored&&onPlat11(c,p)){if(b.cool<=0){k.ap=true;b.cool=.4;}return true;}
+ return false;}
+function g11BotTx(c,ld){const p=g11.pull,C=g11.cw;
+ if(onPlat11(ld,p))return clamp(ld.x+((c.i%3)-1)*26+(Math.abs(c.x-ld.x)<16?24:0),p.x+14,p.x+p.w-14);
+ if(onPlat11(ld,C.A)&&C.k<.95)return C.B.x+C.B.w/2;
+ return null;}
+function shade11(c){for(let r=30;r<=420;r+=30)for(const sd of[-1,1]){const x=c.x+sd*r,g=groundBelow(x,c.y-60,500);if(g===null)continue;const y=g-R;
+  if(!solidAt(x,y-4)&&safe11(x,y)){puff(c.x,c.y,8,'#ffffff');c.x=x;c.y=y-1;c.vx=c.vy=0;c.grounded=false;c.climb=null;c.hang=false;if(c.anchored)c.anchored=false;puff(x,y,8,'#ffffff');return true;}}
+ return false;}
+/* linterna de Don Ramiro: el compañero no se detiene donde el barrido lo alcanzaría (busca la sombra del comedero,
+   las cajas o el barril) y, si la luz lo toca, sale del cono por el lado más corto según hacia dónde barre */
+function safe11(x,y){const lp=g11.lamp,a0=lp.a;let ok11=true;for(let k=-3;k<=3&&ok11;k++){lp.a=Math.PI/2+lp.sweep*k/3;if(lit11({x,y}))ok11=false;}lp.a=a0;return ok11;}
+function g11Hide(c,tx,b,fwd){const S=g11,lp=S.lamp;if(S.shut>0||S.grace>0||Math.abs(c.x-lp.x)>800||c.y<lp.y)return tx;
+ const a0=lp.a,aim=k=>{lp.a=Math.PI/2+lp.sweep*Math.sin((lp.t+k)*Math.PI*2/lp.period);},H=1.5;
+ const gy=x=>{const g=groundBelow(x,c.y-40,400);return g===null?c.y:g-R;};
+ const safeH=(x,y)=>{let r=true;for(let k=0;k<=H&&r;k+=.15){aim(k);if(lit11({x,y}))r=false;}lp.a=a0;return r;};
+ // ya lo alumbran: sale del cono por el lado más corto (si el cono barre hacia donde huye, lo cruza a contramano)
+ if(c.lit11>0||lit11(c)){const vs=-Math.sign(Math.cos(lp.t*Math.PI*2/lp.period))||1,foot=lp.x+Math.cos(lp.a)/Math.sin(lp.a)*(c.y-lp.y);
+  let d=Math.sign(c.x-foot)||1;if(d===vs)d=-d;b.goT=playTime+.6;return c.x+d*220;}
+ const dir=Math.sign(tx-c.x);
+ if(playTime<(b.goT||0))return tx; // ya decidió cruzar: no se frena a mitad de camino
+ if(dir&&Math.abs(tx-c.x)>24){
+  // ¿el tramo que va a recorrer (por el recorrido del nivel, con sus subidas) quedará iluminado en el próximo segundo y medio?
+  const sb=b.sb=routeProj(c.x,c.y,b.sb);let bad=false;
+  for(let k=0;k<=H&&!bad;k+=.15){aim(k);const d=SPEED*.6*k,q=dir===fwd?routeAt(sb+d):{x:c.x+dir*d,y:c.y+R};
+   if((dir>0?q.x<=tx+40:q.x>=tx-40)&&lit11({x:q.x,y:q.y-R}))bad=true;}
+  lp.a=a0;
+  if(!bad){b.goT=playTime+H;return tx;}
+  if(safeH(c.x,c.y)){b.w11=true;return c.x;} // espera en la sombra a que el barrido pase
+  for(let r=20;r<=300;r+=20)for(const sd of[-dir,dir]){const x=c.x+sd*r,y=gy(x);if(!solidAt(x,y-4)&&safe11(x,y))return x;}
+  return tx;}
+ if(!safe11(tx,gy(tx)))for(let r=20;r<=300;r+=20)for(const sd of[-1,1]){const x=tx+sd*r,y=gy(x);if(!solidAt(x,y-4)&&safe11(x,y))return x;}
+ return tx;}
 /* ---------- dibujo del 1.1 ---------- */
 function g11Back(x0,x1,y0,y1,t){
- // pared de tablas y estructura trasera (un poco de paralaje), atenuadas para que el juego destaque
- const px=cam.x*.12;ctx.save();
- if(ok(IMG11.pared)){const h=820,w=h/ar11('pared');for(let x=-400+Math.floor((x0-px+400)/w)*w;x<x1-px+w;x+=w)ctx.drawImage(IMG11.pared,x+px,-h,w,h);}
- if(ok(IMG11.estructura)){const h=300,w=h/ar11('estructura');for(let x=-400+Math.floor((x0-px*1.4+400)/w)*w;x<x1-px*1.4+w;x+=w)ctx.drawImage(IMG11.estructura,x+px*1.4,-900,w,h);}
- ctx.fillStyle='rgba(16,9,4,.38)';ctx.fillRect(x0-50,-1000,x1-x0+100,1000);ctx.restore();
- // faroles colgantes (balanceo)
- for(const [x,y] of L.g11.lamps)if(x>x0-80&&x<x1+80){ctx.strokeStyle='#2a1a10';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,-900);ctx.lineTo(x,y);ctx.stroke();anim11('farol',t*5+x,x-26,y,52,52*ar11('farol'));}
- // jaula (zona A): malla y marco detrás de las aves
- const J=L.g11.cage;art11('jaula_malla',J.x,J.y,J.w,J.h);art11('jaula_marco',J.x,J.y,J.w,J.h);
- art11('caja_electrica',J.x+J.w+14,J.y+40,44,36);art11('pestillo',J.x+J.w-18,J.y+J.h*.45,40,20);
- // ventana de Don Ramiro y contraventana (zona D)
- const V=L.g11.win;art11('ventana',V.x,V.y,V.w,V.h);
+ // fondos del pack: pared (paralaje 0,4) y estructura trasera (0,7), atenuadas para que el juego destaque
+ ctx.save();
+ if(ok(IMG11.pared)){const px=cam.x*.6,h=1120,w=h/ar11('pared');for(let x=-420+Math.floor((x0-px+420)/w)*w;x<x1-px+w;x+=w)ctx.drawImage(IMG11.pared,x+px,-1080,w,h);}
+ if(ok(IMG11.estructura)){const px=cam.x*.3,h=500,w=h/ar11('estructura');for(let x=-300+Math.floor((x0-px+300)/w)*w;x<x1-px+w;x+=w)ctx.drawImage(IMG11.estructura,x+px,-1010,w,h);}
+ ctx.fillStyle='rgba(16,9,4,.4)';ctx.fillRect(x0-50,-1100,x1-x0+100,1100);ctx.restore();
+ // telarañas (animadas) en los rincones altos
+ for(const [x,y,w,f] of [[0,-900,90,0],[1240,-760,70,1],[3480,-880,90,1]]){ctx.save();if(f){ctx.translate(x+w,0);ctx.scale(-1,1);ctx.translate(-x,0);}anim11('telarana_a',t*6+x,x,y,w,w*ar11('telarana_a'));ctx.restore();}
+ // faroles de techo y lámparas de pared (tiras animadas)
+ for(const [x,y,k] of L.g11.lamps)if(x>x0-120&&x<x1+120){
+  if(k==='t'){ctx.strokeStyle='#2a1a10';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,-1000);ctx.lineTo(x,y);ctx.stroke();const w=64;anim11('lampara_techo',t*6+x,x-w/2,y,w,w*ar11('lampara_techo'))||anim11('farol',t*5+x,x-26,y,52,52*ar11('farol'));}
+  else{const w=40;anim11('lampara_pared',t*4+x,x-w/2,y,w,w*ar11('lampara_pared'));}}
+ // jaula (zona A): tira «jaula apertura» detrás de las aves (se reproduce una vez al abrirse y queda abierta)
+ const J=L.g11.cage,Sg=g11;
+ if(!anim11('jaula_abre',Sg?Math.min(7,Sg.cageT*16*.5):0,J.x,J.y,J.w+14,J.h)){art11('jaula_malla',J.x,J.y,J.w,J.h);art11('jaula_marco',J.x,J.y,J.w,J.h);}
+ // pestillo eléctrico (caja con luz roja): parpadea mientras está activo; desactivado queda apagado
+ {const f=Sg&&Sg.latch||L.fragile.find(q=>q.art==='latch');if(f){const on=!f.broken,w=46,h=w*ar11('caja_electrica_a'),jx=on&&f.shake>0?(Math.random()-.5)*4:0;
+  ctx.save();if(!on)ctx.globalAlpha=.75;anim11('caja_electrica_a',on?t*6:0,f.x+f.w/2-w/2+jx,f.y,w,h)||art11('caja_electrica',f.x-4,f.y,w,40);ctx.restore();
+  if(on&&f.hitT>0){ctx.globalAlpha=f.hitT/.45*.5;ell(f.x+f.w/2,f.y+h/2,30,30,0,'#fff3a0',0);ctx.globalAlpha=1;}
+  if(on&&inGame())hudText(f.hitT>0?'¡Otro golpe, ya!':'¡2 a la vez!',f.x+f.w/2,f.y-14,13,f.hitT>0?'#ffe08a':'#ffcf3f','center');}}
+ // gallinas y pollitos de ambiente (animados)
+ for(const [k,x,y,w] of L.g11.amb||[]){const h=w*ar11(k);anim11(k,t*(k==='gallina_pico'?6:8)+x*.1,x-w/2,y-h,w,h);}
+ // ventana de Don Ramiro con lluvia y nubes (bucle) y contraventana
+ const V=L.g11.win;anim11('ventana_lluvia',t*8,V.x,V.y,V.w,V.h)||art11('ventana',V.x,V.y,V.w,V.h);
  if(g11&&g11.shut>0)anim11('contraventana',Math.min(5,(8-g11.shut)*10),V.x-8,V.y-6,V.w+16,V.h+12);
+ // perchas colgantes: cuerdas hasta la viga/techo e indicador de anclaje (verde si hay un ave alpinista cerca)
+ for(const q of L.g11.perches||[]){ctx.strokeStyle='#8a6a3a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(q.x+8,q.y);ctx.lineTo(q.x+8,q.top);ctx.moveTo(q.x+q.w-8,q.y);ctx.lineTo(q.x+q.w-8,q.top);ctx.stroke();
+  const ax=q.x+q.w/2,near=chickens.some(c=>!c.dead&&(c.def.anchorPlus||c.def.name==='Cumbre'||/alpin/i.test(c.def.role||''))&&Math.hypot(c.x-ax,c.y-q.y)<220);
+  const w=30;anim11('anclaje_luz',t*6,ax-w/2,q.y-w*ar11('anclaje_luz')-2,w,w*ar11('anclaje_luz'));
+  if(near){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.35+.15*Math.sin(t*6);ell(ax,q.y-14,20,14,0,'#5cff7a',0);ctx.restore();}}
+ // palanca de la contraventana (tira animada: baja al jalarla y vuelve al abrirse)
+ {const lv=L.g11.lever,S=g11,fr=S&&S.shut>0?Math.min(4,S.leverT*8):0,w=40;anim11('palanca_a',fr,lv.x-w/2,lv.y-w*ar11('palanca_a')*.75,w,w*ar11('palanca_a'))||art11('palanca',lv.x-14,lv.y-24,28,30);}
  // hueco del pajar: montón de heno abajo (caer aquí devuelve al nido 2)
  const Q=L.g11.pit;ctx.fillStyle='#120a05';ctx.fillRect(Q.x,0,Q.w,700);tile11('monticulo',Q.x,40,Q.w,110);
  // decoración
@@ -2279,12 +2435,14 @@ function g11Front(t){if(!g11)return;const S=g11;
  // trampilla de salida (se abre al llegar al nido 5)
  {const g=L.goal;anim11('trampilla',S.trap*5,g.x-56,-60,112,70);if(S.trap>=1){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.25+.1*Math.sin(t*4);ell(g.x,-18,48,14,0,'#ffd88a',0);ctx.restore();}}
  // objetos dorados con polvo brillante
- for(const o of S.items){if(o.got||(o.kind==='huevo'&&!(fragile[0]&&fragile[0].broken)))continue;const b=Math.sin(t*3+o.x)*3;
+ for(const o of S.items){if(o.got||(o.kind==='huevo'&&!(S.egg&&S.egg.broken)))continue;const b=Math.sin(t*3+o.x)*3;
   ctx.globalAlpha=.7;anim11('polvo',t*8,o.x-30,o.y-34+b,60,60);ctx.globalAlpha=1;
   if(o.kind==='huevo')art11('huevo_dorado',o.x-14,o.y-18+b,28,36);else art11('pluma_dorada',o.x-15,o.y-15+b,30,29);}
  // Zarpas
  {const z=S.cat,sq=z.st==='crouch'?.75:1,w=72,h=42*sq;ctx.save();ctx.translate(z.x,z.y);if(z.st==='pounce')ctx.rotate(z.face*.35);
-  if(!art11('gato',-w/2,-h,w,h,z.face<0))ell(0,-16,30,14,0,'#1a1a1a',2);ctx.restore();
+  const idle=(z.st==='walk'&&z.lie)||z.st==='rest';let drawn=false;
+  if(idle){const iw=86,ih=iw*ar11('gato_idle');if(z.face<0)ctx.scale(-1,1);drawn=anim11('gato_idle',t*6,-iw/2,-ih+4,iw,ih);if(z.face<0)ctx.scale(-1,1);}
+  if(!drawn&&!art11('gato',-w/2,-h,w,h,z.face<0))ell(0,-16,30,14,0,'#1a1a1a',2);ctx.restore();
   if(z.st==='crouch'){hudText('!',z.x,z.y-56,22,'#ffcf3f','center');}}
  // Fara durmiendo
  for(const f of fauna)if(f.state==='sleep')hudText('z z',f.x+20,f.y-10+Math.sin(t*2)*4,15,'#cfe3ff','center');
@@ -2297,7 +2455,7 @@ function g11Nest(cp,k,t){const on=k<=cpIndex;art11('nido',cp.x-38,cp.y-30,76,44)
  else{art11('mastil',cp.x+30,cp.y-96,9,92);art11('bandera_off',cp.x+35,cp.y-96,30,23);}
  if(on&&k===cpIndex){ctx.save();ctx.globalAlpha=.5;anim11('plumas',t*6,cp.x-40,cp.y-110,80,80);ctx.restore();}}
 // luz: la linterna por la ventana abre un cono en la oscuridad; los faroles, un círculo cálido
-function g11Light(g,hole,sx,sy,k,q){if(!g11)return;for(const [x,y] of L.g11.lamps)hole(x,y+30,210,.75);
+function g11Light(g,hole,sx,sy,k,q){if(!g11)return;for(const [x,y,t] of L.g11.lamps)hole(x,y+30,t==='t'?230:150,.75);
  const lp=g11.lamp;if(g11.shut>0)return;const X=sx(lp.x),Y=sy(lp.y),len=lp.len*k,gr=g.createRadialGradient(X,Y,4,X,Y,len);
  gr.addColorStop(0,'rgba(0,0,0,.95)');gr.addColorStop(1,'rgba(0,0,0,.15)');g.fillStyle=gr;g.beginPath();g.moveTo(X,Y);g.arc(X,Y,len,lp.a-lp.half,lp.a+lp.half);g.closePath();g.fill();}
 function g11Glow(){if(!g11||g11.shut>0)return;const lp=g11.lamp;ctx.save();ctx.globalCompositeOperation='lighter';
@@ -2514,7 +2672,7 @@ function updateCalf(dt){if(!calf)return;calf.t+=dt;const ev=L.calf.every;
   if(Pon()&&P.state!=='stun'&&Math.abs(P.x-calf.x)<70&&P.y>-40)stunP(2.2,'¡Atropellado por Lulú!','#ffcf3f');
   if(calf.x<L.x0-300){calf.state='wait';calf.t=0;}}}
 /* ---------- cámara ---------- */
-function updateCamera(dt){
+function updateCamera(dt){if(tour&&state==='play')return tourCamera(dt);
  const alive=chickens.filter(c=>!c.dead);if(!alive.length)return;
  let mx=1e9,Mx=-1e9,my=1e9,My=-1e9,ax=0,ay=0;for(const c of alive){mx=Math.min(mx,c.x);Mx=Math.max(Mx,c.x);my=Math.min(my,c.y);My=Math.max(My,c.y);ax+=c.x;ay+=c.y;}
  ax/=alive.length;ay/=alive.length;const pm=players[meIdx]||players[0],s=pm?chickens[pm.sel]:alive[0];
@@ -2990,7 +3148,7 @@ function drawFauna(f,t){const F=FAUNA[f.kind];ctx.save();
  ctx.restore();
  if(warn)hudText('¡!',f.x,f.y-F.h-18-Math.sin(t*24)*3,22,'#ff5a3c','center');
  else hudText(F.name,f.x,f.y-F.h-12,12,'#ffe08a','center');if(f.state==='stun')hudText('¡zZz!',f.x,f.y-F.h-30,14,'#bfe3ff','center');}
-function drawGate(g,t){const h=g.h*(1-g.open);
+function drawGate(g,t){if(L.g11)return;const h=g.h*(1-g.open);
  ctx.fillStyle='#3a2414';ctx.fillRect(g.x-10,g.y-14,g.w+20,14);ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.strokeRect(g.x-10,g.y-14,g.w+20,14);
  if(h>2){ctx.fillStyle='#4a4f56';ctx.fillRect(g.x,g.y,g.w,h);ctx.strokeStyle='#8a929c';ctx.lineWidth=3;ctx.beginPath();for(let xx=g.x+5;xx<g.x+g.w;xx+=6){ctx.moveTo(xx,g.y);ctx.lineTo(xx,g.y+h);}ctx.stroke();ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.strokeRect(g.x,g.y,g.w,h);
   if(!g.opening){const cy=g.y+Math.min(h,g.h)*.5;rr(g.x-6,cy-8,g.w+12,18,4);ctx.fillStyle='#f2c230';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=OUT;ctx.stroke();ctx.beginPath();ctx.arc(g.x+g.w/2,cy-8,6,Math.PI,0);ctx.stroke();poly([[g.x+g.w/2+2,cy-5],[g.x+g.w/2-3,cy+2],[g.x+g.w/2+1,cy+2],[g.x+g.w/2-2,cy+8]],null,1.5);}}
@@ -2998,7 +3156,7 @@ function drawGate(g,t){const h=g.h*(1-g.open);
   const on=g.opening;rr(v.x-11,v.y-4,22,12,3);ctx.fillStyle='#5a3a1e';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=OUT;ctx.stroke();
   const a=on?.7:-.7;strokeLine([[v.x,v.y],[v.x+Math.sin(a)*18,v.y-Math.cos(a)*18]],'#9a9a9a',3);ell(v.x+Math.sin(a)*19,v.y-Math.cos(a)*19,4.5,4.5,0,on?'#3fae49':'#e8322b',2);
   if(!on&&Math.sin(t*4)>0)hudText('palanca',v.x,v.y-34,11,'#ffe08a','center');}}
-function drawFragile(f,t){const jx=f.shake>0?(Math.random()-.5)*4:0,x=f.x+jx;if(f.art&&art11(f.hits&&f.hits.length?'caja_agrietada':f.art,x-4,f.y-4,f.w+8,f.h+8))return;
+function drawFragile(f,t){if(f.art==='latch')return;const jx=f.shake>0?(Math.random()-.5)*4:0,x=f.x+jx;if(f.art&&art11(f.hits&&f.hits.length?'caja_agrietada':f.art,x-4,f.y-4,f.w+8,f.h+8))return;
  if(f.sync){if(ok(TEX.crate))tile(TEX.crate,x,f.y,f.w,f.h,f.w,f.w*.9);else{ctx.fillStyle='#8a6038';ctx.fillRect(x,f.y,f.w,f.h);}
   ctx.fillStyle='#5b6670';for(let yy=f.y+12;yy<f.y+f.h-8;yy+=58){ctx.fillRect(x-2,yy,f.w+4,8);ctx.lineWidth=1.5;ctx.strokeStyle=OUT;ctx.strokeRect(x-2,yy,f.w+4,8);for(const nx of[x+6,x+f.w-6])ell(nx,yy+4,2,2,0,'#c0c6cc',0);}
   if(f.hitT>0){ctx.globalAlpha=f.hitT/.45*.5;ctx.fillStyle='#fff3a0';ctx.fillRect(x,f.y,f.w,f.h);ctx.globalAlpha=1;}
@@ -3147,7 +3305,8 @@ function draw(t){
  for(const p of pops){ctx.globalAlpha=clamp(1.4-p.t,0,1);hudText(p.text,p.x,p.y,20,p.color,'center');}ctx.globalAlpha=1;
  if(inGame())drawLighting(t);
  ctx.setTransform(DPR,0,0,DPR,0,0);
- if(inGame()){if(L.rain)drawRain();if(hurtFx>0){const v=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.7);v.addColorStop(0,'rgba(200,0,0,0)');v.addColorStop(1,'rgba(200,0,0,'+(Math.min(.38,hurtFx*.45))+')');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);}drawHUD();}
+if(tour&&state==='play')drawTour(t);
+ if(inGame()&&!tour){if(L.rain)drawRain();if(hurtFx>0){const v=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.7);v.addColorStop(0,'rgba(200,0,0,0)');v.addColorStop(1,'rgba(200,0,0,'+(Math.min(.38,hurtFx*.45))+')');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);}drawHUD();}
 }
 
 /* ---------- bucle ---------- */
@@ -3157,12 +3316,13 @@ function frame(now){const dt=clamp((now-last)/1000,0,.05);last=now;clock+=dt; //
  if(netRole())netSweep(dt);
  if(titleCard&&state==='play'){titleCard.t+=dt;if(titleCard.t>titleCard.dur)titleCard=null;}
  if(state==='play'){
-  if(netRole()==='client')clientFrame(dt);
+  if(tour)tourFrame(dt);
+  else if(netRole()==='client')clientFrame(dt);
   else{readInputs();acc+=dt;let n=0;while(acc>=DT&&n<14){step(DT);for(const c of chickens){c.ctrl.jp=false;c.ctrl.ap=false;c.ctrl.ab=false;c.ctrl.pu=false;c.ctrl.hit=false;}acc-=DT;n++;}if(n===14)acc=0;post(dt);
-   if(netRole()==='host'&&state==='play'){netSnapT-=dt;if(netSnapT<=0){netSnapT=1/30;RRNet.broadcast(snapshot());}}}}
+   if(netRole()==='host'&&state==='play'){netSnapT-=dt;if(netSnapT<=0){netSnapT=RRNet.congested()?1/12:1/30;RRNet.broadcast(snapshot());}}}}
  else if(state==='win'&&advT>0){if(banner){banner.t+=dt;if(banner.t>banner.dur)banner=null;}
   if(netRole()!=='client'){advT-=dt;if(advT<=0&&chickens.length)advanceLevel();}}
- else if(state==='loading'){loadT+=dt;const k=Math.min(1,loadT/loadDur);document.getElementById('loadBar').style.width=(k*100).toFixed(1)+'%';if(k>=1&&loadCb){const f=loadCb;loadCb=null;f();}}
+ else if(state==='loading'){loadT+=dt;const k=loadT>loadDur+25?1:Math.min(1,loadT/loadDur,loadReady());document.getElementById('loadBar').style.width=(k*100).toFixed(1)+'%';if(k>=1&&loadCb){const f=loadCb;loadCb=null;f();}}
  else if(state==='menu'||state==='press')menuDemo(dt);
  if(bindCap&&bindCap.kind==='pad'&&now-bindCap.t>8000){bindCap=null;$('optNote').textContent='Tiempo agotado: no se cambió nada.';renderOptions();}
  if(!ov.classList.contains('hide')){menuPads();if(curPanel==='options'&&optTab==='pad')updatePadTester();}
@@ -3171,7 +3331,7 @@ function frame(now){const dt=clamp((now-last)/1000,0,.05);last=now;clock+=dt; //
  updateCamera(dt);draw(clock);requestAnimationFrame(frame);}
 function menuDemo(dt){
  const poses=['idle','run','air','anchor','hang','idle'],k=Math.floor(clock/1.6);
- if(chickens.length!==6||players.length){N=6;boxes=[];bales=[];P=null;calf=null;projs.length=0;pegs.length=0;gates=[];fragile=[];movers=[];milk=null;corn=[];chickens=[2,1,16,19,20,21].map((d,i)=>makeChicken(i,d));segs=[];for(let i=0;i<5;i++)segs.push({a:i,b:i+1,max:MAXL,base:MAXL,rest:REST});players=[];meIdx=0;}
+ if(chickens.length!==6||players.length){N=6;boxes=[];bales=[];P=null;calf=null;projs.length=0;pegs.length=0;gates=[];fragile=[];movers=[];milk=null;corn=[];chickens=[2,1,16,19,20,21].map((d,i)=>{ensureDef(DEFS[d]);return makeChicken(i,d);});segs=[];for(let i=0;i<5;i++)segs.push({a:i,b:i+1,max:MAXL,base:MAXL,rest:REST});players=[];meIdx=0;}
  chickens.forEach((c,i)=>{c.anim+=dt;c.st=poses[(i+k)%6];c.face=1;c.x=420+i*70;c.y=-R-(c.st==='air'?40:c.st==='hang'?60:0);});
 }
 /* mandos en los menús: cualquier botón en la pantalla de inicio, Start para sumarse en el juego local, reasignar botones */
@@ -3197,7 +3357,7 @@ function applyTouchMode(){const m=RRConfig.settings.hud.touch,was=TOUCH_UI;
  TOUCH_UI=m==='on'?true:m==='off'?false:!!(window.RR_MOBILE||touchSeen);document.documentElement.classList.toggle('touchui',TOUCH_UI);
  if(was!==TOUCH_UI&&touchReady)try{refreshPadUi();}catch(e){}}
 applyTouchMode();
-function onRealTouch(e){if(e.pointerType&&e.pointerType!=='touch')return;
+function onRealTouch(e){if(e.pointerType&&e.pointerType!=='touch')return;if(tour&&state==='play'&&tour.t>.35)tour.skip=true;
  if(RRPad.device==='pad')RRPad.setDevice('kb'); // tocar la pantalla vuelve a mostrar los botones táctiles
  if(touchSeen)return;touchSeen=true;try{localStorage.setItem('rr_touch','1');}catch(err){}applyTouchMode();}
 addEventListener('pointerdown',onRealTouch,true);addEventListener('touchstart',onRealTouch,{capture:true,passive:true});
@@ -3440,7 +3600,7 @@ function lvCardHtml(l,i,sel){const K=CHASERS[l.chaser];return`<button type="butt
 const lobbyTeam=()=>lobby.slots.slice(0,Math.max(2,lobby.count)).map(s=>DEFS[s.char]);
 function renderOpc(){const LV=LEVELS[levelIdx];$('lvlGrid').innerHTML=LEVELS.map((l,i)=>lvCardHtml(l,i,levelIdx)).join('');
  $('cfgChaser').innerHTML=cfgChaserBtn(LV,lobby.chaser);$('lvlInfo').innerHTML=levelInfoHtml(levelIdx,lobbyTeam());}
-function setBird(i,c){if(!owns(c))return false;const n=Math.max(2,lobby.count);lobby.touched=true;const other=lobby.slots.findIndex((s,j)=>j!==i&&j<n&&s.char===c);if(other>=0)lobby.slots[other].char=lobby.slots[i].char;lobby.slots[i].char=c;return true;}
+function setBird(i,c){if(!owns(c))return false;ensureDef(DEFS[c]);const n=Math.max(2,lobby.count);lobby.touched=true;const other=lobby.slots.findIndex((s,j)=>j!==i&&j<n&&s.char===c);if(other>=0)lobby.slots[other].char=lobby.slots[i].char;lobby.slots[i].char=c;return true;}
 function cycleBird(i,d){const L=DEFS.map((x,k)=>k).filter(owns);let c;
  if(d){const at=L.indexOf(lobby.slots[i].char);c=L[((at<0?0:at)+d+L.length)%L.length];}else c=L[Math.floor(Math.random()*L.length)];setBird(i,c);}
 /* LT/RT (o X al azar) del mando k cambian el ave de su jugador, aunque el foco esté en otra parte */
@@ -3555,13 +3715,18 @@ function loadLevel(after,dur){const LV=LEVELS[levelIdx],n=LOADART[LV.esc]?LV.esc
  $('loadImg').src=src;$('loadBg').style.backgroundImage=`url(${src})`;
  Object.assign(bx.style,{left:r[0]/13.76+'%',top:r[1]/7.68+'%',width:(r[2]-r[0])/13.76+'%',height:(r[3]-r[1])/7.68+'%'});
  $('loadScen').textContent=LV.scen;$('loadName').textContent=(LV.sub?LV.sub+' · ':'')+LV.name;
- $('loadTip').textContent='Consejo: '+TIPS[Math.floor(Math.random()*TIPS.length)];$('loadBar').style.width='0';loadT=0;loadDur=dur||2.6;loadCb=after;show('loading');RRAudio.play('carga1');}
-function realStart(net){L=LEVELS[levelIdx];resetDynamics();cam.x=L.cps[0].x;cam.y=-200;buildTeam(!!net);meIdx=0;
+ $('loadTip').textContent='Consejo: '+TIPS[Math.floor(Math.random()*TIPS.length)];$('loadBar').style.width='0';loadT=0;loadDur=dur||2.6;loadCb=after;show('loading');RRAudio.play('carga1');prefetchMatch(LV);}
+// pide primero lo que la partida va a usar: las aves del equipo y el arte del subnivel
+let loadNeed=null;
+function prefetchMatch(LV){const ds=lobby.slots.slice(0,Math.max(2,lobby.count)).map(q=>DEFS[q.char]).filter(Boolean);ds.forEach(ensureDef);if(LV&&LV.g11)g11Assets();
+ const total=ds.reduce((a,d)=>a+framesOf(d).length,0)+(LV&&LV.g11?Object.keys(ESC11.img).length+Object.keys(ESC11.anim).length:0);loadNeed={ds,total:Math.max(1,total)};}
+const loadReady=()=>{if(!loadNeed)return 1;const left=loadNeed.ds.reduce((a,d)=>a+pendingOf(d),0)+g11Pending();return 1-left/loadNeed.total;};
+function realStart(net){L=LEVELS[levelIdx];if(L.g11)g11Assets();resetDynamics();cam.x=L.cps[0].x;cam.y=-200;buildTeam(!!net);meIdx=0;
  if(net){players.forEach((p,k)=>{const np=net.players[k];p.alias=np.alias;p.label=np.alias.slice(0,12);p.netId=np.id;
    if(netRole()==='host')p.dev=np.id==='host'?'local':'net:'+np.id;else p.dev=np.id===RRNet.myId?'local':'remote';
    if((netRole()==='host'&&np.id==='host')||(netRole()==='client'&&np.id===RRNet.myId))meIdx=k;});}
  else{const pr=RRConfig.active();if(pr&&players[0])players[0].label=pr.alias.slice(0,12);}
- cpIndex=0;deaths=0;playTime=0;best=0;blood=BLOOD_MAX;hurtFx=healFx=drainAcc=buffSpd=flapT=reelT=revealT=0;banner=null;titleCard={title:(L.sub?L.sub+' · ':'')+L.name,sub:L.scen,t:0,dur:2.4};setupChaser();respawn(true);if(banner)banner.t=-2.2; // el grito del perseguidor entra después del nombre del nivel
+ cpIndex=0;deaths=0;playTime=0;best=0;blood=BLOOD_MAX;hurtFx=healFx=drainAcc=buffSpd=flapT=reelT=revealT=0;banner=null;titleCard={title:(L.sub?L.sub+' · ':'')+L.name,sub:L.scen,t:0,dur:2.4};setupChaser();respawn(true);startTour();if(banner)banner.t=-2.2; // el grito del perseguidor entra después del nombre del nivel
  state='play';curPanel='';hideOv();RRAudio.play(L.music||'escenario1');}
 function openPause(fromOptions){syncOnlineButtons();if(netRole()){netMenu=true;show('pause',true);$('pauseSub').textContent='La partida online sigue corriendo.';}
  else{show('pause');$('pauseSub').textContent='El gallinero espera.';}$('btnNest').classList.toggle('hide',!!netRole());}
@@ -3669,10 +3834,11 @@ async function joinRoom(code,from){code=RRNet.normCode(code);if(joinTry)return;
  if(netRole()){if(from==='invite')friendToast('Ya estás en una sala: sal de ella para unirte a otra.');return;}
  const t=joinTry={code,from};$('joining').classList.remove('bad');$('joinTitle').textContent=from==='invite'?'Uniéndose a la partida…':'Uniéndose a la sala…';
  $('joinCode').textContent=code?'SALA '+code:'';$('joinText').textContent='Conectando con el servidor…';show('joining');joinAnim(true);
+ RRNet.on('status',m=>{if(joinTry===t)$('joinText').textContent=m;});
  try{await RRNet.join(code);if(joinTry!==t)return;room.players=[];room.started=false;rejoined=false;
   $('joinText').textContent='Conectado. Esperando al anfitrión…';
   RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),cty:myCty(),char:onlineChar(),tok:netTok});
-  t.to=setTimeout(()=>joinFail(t,'El anfitrión no respondió. Prueba de nuevo.'),12000);}
+  t.to=setTimeout(()=>joinFail(t,'El anfitrión no respondió. Prueba de nuevo.'),20000);}
  catch(err){joinFail(t,err.message||String(err));}}
 function joinDone(){if(!joinTry)return;clearTimeout(joinTry.to);joinTry=null;joinAnim(false);}
 $('joinCancel').addEventListener('click',()=>{const t=joinTry;if(!t)return;clearTimeout(t.to);joinTry=null;joinAnim(false);RRNet.leave();if(t.from==='invite')show('title');else{renderOnline();show('online');}});
@@ -4078,7 +4244,8 @@ function autoFull(e){if(document.fullscreenElement||document.webkitFullscreenEle
  try{const p=rq.call(el,{navigationUI:'hide'});if(p&&p.then)p.then(()=>{fsBusy=false;lock();},()=>{fsBusy=false;});else{fsBusy=false;lock();}}catch(err){fsBusy=false;}}
 function bootHints(){const pad=RRPad.count>0,A=RRPad.html(RRPad.confirmIdx());$('studioHint').innerHTML=TOUCH_UI&&!pad?'Toca para saltar':(pad?A:'<span class="gl key">Enter</span>')+' Saltar';$('introSkipGl').innerHTML=$('studioNextGl').innerHTML=pad?A:TOUCH_UI?'':'<span class="gl key">Enter</span>';}
 function bootStudio(){show('studio');bootHints();const st=panels.studio;st.classList.remove('go','out');void st.offsetWidth;st.classList.add('go');
- introVid.preload='auto';introVid.src=INTRO_SRC;try{introVid.load();}catch(e){}
+ // con datos ahorrados o red 2G/3G no se baja el video (12 MB): del logo se pasa directo al inicio
+ if(typeof slowNet==='function'&&slowNet())introBad=true;else{introVid.preload='auto';introVid.src=INTRO_SRC;try{introVid.load();}catch(e){}}
  studioWait=false;$('studioNextBox').classList.add('hide');$('studioHint').classList.remove('hide');clearTimeout(bootTimer);bootTimer=setTimeout(studioDone,3700);}
 /* el video solo puede sonar si la persona ya tocó la página: si tocó durante el logo, sigue solo; si no, el logo espera en «Siguiente» */
 let studioWait=false;
@@ -4127,7 +4294,7 @@ if(location.hash==='#debug')window.RRR={
  rigPreview(cv,list){const sv=ctx;ctx=cv.getContext('2d');try{for(const it of list){ctx.save();ctx.translate(it.x,it.y);ctx.scale(it.s||1,it.s||1);
    if(it.chaser){const K=CHASERS[it.chaser],p={K,h:K.h,face:1,vx:it.moving?200:0,grounded:true,walk:it.walk||0,state:it.state||'chase'};drawChaserSpr(p,it.t||0);}
    else{const d=DEFS[it.def],q=legPose({vy:it.vy||0},it.st,it.t||0);drawRig(d.rig,d.frames.idle.h,.5,.22,q[0],q[1],q[2],q[3]);}ctx.restore();}}finally{ctx=sv;}},
- g11:()=>g11,cp:k=>{cpIndex=k;respawn();},
+ g11:()=>g11,cp:k=>{cpIndex=k;respawn();},tour:()=>tour,skipTour:()=>{if(tour)endTour();},route:()=>routeOf(),
  defs:()=>DEFS.map(d=>[d.name,d.frames.idle&&d.frames.idle.w,d.frames.idle&&d.frames.idle.h,d.frames.idle&&d.frames.idle.cx,!!d.fullAnim,!!d.look]),
  renderRoom,renderOnline,cuts:()=>({aves:DEFS.filter(d=>d.cut).map(d=>({name:d.name,img:d.frames.idle.img})),perseguidores:Object.values(CHASERS).filter(K=>K.spr).map(K=>({name:K.name,img:K.spr.img}))}),
  use:c=>useAbility(c),kill:(c,how)=>kill(c,how),capture:c=>capture(c),pause(){state='pause';},show,snapshot,applySnap,LEVELS};
