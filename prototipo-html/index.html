@@ -428,6 +428,36 @@ html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
 /* menú principal: botón de la tienda */
 .menu .shopbtn{position:relative;background:linear-gradient(#ffe06a,#f2a22a 60%,#d9821c);box-shadow:0 6px 0 #1b1b1b,0 0 24px rgba(255,200,60,.55)}
 .menu .shopbtn .newtag{position:absolute;top:-12px;right:-10px;font:400 14px "Lilita One",system-ui;background:#d23a1f;color:#fff;border:3px solid #1b1b1b;border-radius:999px;padding:1px 9px;transform:rotate(8deg);animation:tagPulse 1.6s ease-in-out infinite;-webkit-text-stroke:0}
+/* menú principal con los assets de img/menu_assets: tabla normal, tabla partida al seleccionar, resplandor azul e iconos dorados */
+.menu.mv{width:min(480px,calc(var(--vw)*90),52vh);gap:clamp(2px,1vh,10px);margin-top:4px}
+.menu.mv button{position:relative;display:flex;align-items:center;justify-content:center;gap:4%;padding-inline:13% 12%!important;width:100%;aspect-ratio:451/138;min-height:0;padding:0;margin:0;border:0;background:none;box-shadow:none;color:transparent;font-size:0;-webkit-text-stroke:0;outline:none;transform:rotate(-3deg);transition:transform .22s cubic-bezier(.3,1.4,.5,1);overflow:visible}
+.menu.mv button:nth-child(even){transform:rotate(3deg)}
+.menu.mv button:focus-visible,.menu.mv button:hover,html.navmode .menu.mv button.nf{transform:rotate(3deg)}
+.menu.mv button:nth-child(even):focus-visible,.menu.mv button:nth-child(even):hover,html.navmode .menu.mv button.nf:nth-child(even){transform:rotate(-3deg)}
+.menu.mv button::before{content:"";position:absolute;inset:0;background:var(--tb) center/100% 100% no-repeat;filter:drop-shadow(0 6px 0 rgba(27,27,27,.9));z-index:0;transition:background-image .05s}
+.menu.mv button::after{content:"";position:absolute;inset:-9px -12px;background:url(img/menu_assets/efectos/brillo_1.png) center/100% 100% no-repeat;opacity:0;transition:opacity .15s;z-index:0;pointer-events:none}
+.menu.mv button>*{position:relative;z-index:1}
+.menu.mv button:focus-visible,.menu.mv button:hover,html.navmode .menu.mv button.nf{background:none;color:transparent;outline:none}
+.menu.mv button:focus-visible::before,.menu.mv button:hover::before,html.navmode .menu.mv button.nf::before{background-image:var(--ts)}
+.menu.mv button:focus-visible::after,.menu.mv button:hover::after,html.navmode .menu.mv button.nf::after{opacity:1}
+.menu.mv .mico{flex:none;height:56%;width:auto;z-index:1;filter:drop-shadow(0 2px 0 #1b1b1b);transition:filter .15s}
+.menu.mv button:focus-visible .mico,.menu.mv button:hover .mico,html.navmode .menu.mv button.nf .mico{filter:sepia(1) saturate(8) hue-rotate(-6deg) brightness(1.12) drop-shadow(0 2px 0 #1b1b1b)}
+.menu.mv .mtxt{height:36%;width:auto;max-width:68%;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 0 #1b1b1b)}
+.menu.mv .mnew{position:absolute;right:-18px;top:-22px;height:52%;width:auto;z-index:2;animation:tagPulse 1.6s ease-in-out infinite;pointer-events:none}
+.menu.mv .shopbtn{background:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.menu.mv .mnew{animation:none}.menu.mv button{transition:none}}
+/* pausa: botones grandes con icono y guía de controles */
+.pmenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:8px 0}
+.pmenu button{display:flex;align-items:center;gap:12px;justify-content:flex-start;font-size:19px;text-align:left}
+.pmenu .pico{display:inline-flex;justify-content:center;width:30px;font-size:20px}
+.guide h3{margin:6px 0 4px;font:400 20px "Lilita One",system-ui;color:#7a3a12}
+.guide p{margin:4px 0;font-size:14.5px;line-height:1.45}
+.gtab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.gtab th,.gtab td{border-bottom:2px solid #d6b47a;padding:5px 6px;text-align:left;vertical-align:middle}
+.gtab thead th{font-weight:800;color:#7a3a12}
+.gtab .cur{background:#ffe08a;font-weight:800}
+.gtab tbody th{font-weight:700}
+.pacts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}.pacts button{font-size:13px;padding:4px 8px;min-height:0}.pfr{font-size:13px;font-weight:800;color:#2f6a2a}
 @keyframes tagPulse{50%{transform:rotate(8deg) scale(1.12)}}
 
 /* ---------- teléfono y tableta: controles en pantalla, márgenes seguros y ajuste a la pantalla ---------- */
@@ -790,12 +820,11 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
   <div class="screen hide" id="title">
     <div class="topbar"><span class="chip padchip" id="padChip" role="status"></span><button type="button" class="chip fbtn" id="friendsBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="friendsPop"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19.5c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.1c2.6.1 4.6 1.8 5.3 4.6"/></svg>Amigos<b class="fbadge hide" id="fBadge"></b></button><button type="button" class="chip" id="profileChip" title="Cuenta y alias"></button></div>
     <img class="logoimg small" src="img/titulo.webp" alt="Run! Rooster Run!">
-    <nav class="menu" aria-label="Menú principal">
-      <button type="button" id="mLocal" autofocus>Jugar en local</button>
-      <button type="button" id="mOnline">Jugar online</button>
-      <button type="button" id="mShop" class="shopbtn"><span aria-hidden="true">🛒</span> Tienda <b class="newtag">¡Nuevo!</b></button>
-      <button type="button" id="mOptions" class="alt">Opciones</button>
-      <button type="button" id="mAccount" class="alt">Cuenta y alias</button>
+    <nav class="menu mv" aria-label="Menú principal">
+      <button type="button" id="mLocal" autofocus aria-label="Jugar en local" style="--tb:url('img/menu_assets/tablas/normal_1.png');--ts:url('img/menu_assets/tablas/seleccionada_1.png')"><img class="mico" src="img/menu_assets/iconos/granja.png" alt=""><img class="mtxt" src="img/menu_assets/textos/jugar_en_local.png" alt=""></button>
+      <button type="button" id="mOnline" aria-label="Jugar online" style="--tb:url('img/menu_assets/tablas/normal_2.png');--ts:url('img/menu_assets/tablas/seleccionada_2.png')"><img class="mico" src="img/menu_assets/iconos/online.png" alt=""><img class="mtxt" src="img/menu_assets/textos/jugar_online.png" alt=""></button>
+      <button type="button" id="mShop" class="shopbtn" aria-label="Tienda (nuevo)" style="--tb:url('img/menu_assets/tablas/normal_3.png');--ts:url('img/menu_assets/tablas/seleccionada_3.png')"><img class="mico" src="img/menu_assets/iconos/tienda.png" alt=""><img class="mtxt" src="img/menu_assets/textos/tienda.png" alt=""><img class="mnew" src="img/menu_assets/iconos/nuevo.png" alt=""></button>
+      <button type="button" id="mOptions" class="alt" aria-label="Opciones" style="--tb:url('img/menu_assets/tablas/normal_4.png');--ts:url('img/menu_assets/tablas/seleccionada_4.png')"><img class="mico" src="img/menu_assets/iconos/opciones.png" alt=""><img class="mtxt" src="img/menu_assets/textos/opciones.png" alt=""></button>
     </nav>
     <p class="hint" id="titleHint"></p>
   </div>
@@ -1066,12 +1095,22 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
     <div class="btns"><button type="button" class="alt" id="reconCancel" autofocus>Cancelar y salir</button></div>
   </div>
   <div class="sign hide" id="pause">
-    <h1>Pausa</h1>
+    <h1 id="pauseTitle">Pausa</h1>
     <p class="sub" id="pauseSub">El gallinero espera.</p>
-    <div class="btns"><button type="button" id="btnResume" autofocus>Continuar</button><button type="button" class="alt" id="btnNest">Volver al nido (−10 %)</button><button type="button" class="alt" id="btnRoomP">Volver a la sala</button><button type="button" class="alt" id="btnPauseOpt">Opciones</button><button type="button" class="alt" id="btnMenu1">Menú principal</button></div>
-    <h2>Controles</h2>
-    <section class="voice" id="pauseVoice" aria-label="Chat de voz"></section>
-    <div class="needs" id="pauseCtl"></div>
+    <div id="pauseMain">
+      <div class="pmenu">
+        <button type="button" id="btnResume" autofocus><span class="pico" aria-hidden="true">▶</span>Continuar</button>
+        <button type="button" class="alt" id="btnGuide"><span class="pico" aria-hidden="true">📖</span>Cómo se juega y controles</button>
+        <button type="button" class="alt" id="btnPauseOpt"><span class="pico" aria-hidden="true">⚙</span>Opciones</button>
+        <button type="button" class="alt" id="btnRoomP"><span class="pico" aria-hidden="true">👥</span>Volver a la sala</button>
+        <button type="button" class="alt" id="btnMenu1"><span class="pico" aria-hidden="true">🏠</span>Menú principal</button>
+      </div>
+      <section class="voice" id="pauseVoice" aria-label="Chat de voz"></section>
+    </div>
+    <div id="pauseGuide" class="hide">
+      <div class="needs guide" id="guideBody"></div>
+      <div class="pmenu"><button type="button" class="alt" id="btnGuideBack"><span class="pico" aria-hidden="true">◀</span>Volver a la pausa</button></div>
+    </div>
   </div>
   <div class="sign hide" id="caught">
     <h1>¡Atrapados!</h1>
@@ -1143,15 +1182,15 @@ function seqAnims(ave,M){const A={};for(const k in M){const m=M[k];A[k]=Array.fr
  if(M.fall&&M.fall.n<=6)A.fallAir=A.fall.slice(0,4); // los últimos cuadros de 'fall' son el golpe contra el suelo
  return{idle:A.idle[0],anims:A};}
 const DEFS=[
- {name:'Nugget',role:'Pollito bebé',wing:'#ffe56e',col:'#ffd83d',fullAnim:true,frames:seqAnims('nugget',{"idle":{"n":6,"w":36.2,"h":48.0,"cx":0.466},"gesto":{"n":6,"w":42.6,"h":51.5,"cx":0.48},"sleep":{"n":6,"w":40.6,"h":48.3,"cx":0.444},"run":{"n":8,"w":37.8,"h":44.5,"cx":0.557},"jump":{"n":6,"w":40.0,"h":58.9,"cx":0.452},"glider":{"n":6,"w":61.1,"h":38.4,"cx":0.526},"flap":{"n":6,"w":59.8,"h":37.8,"cx":0.483},"fall":{"n":6,"w":49.3,"h":45.8,"cx":0.499},"land":{"n":6,"w":50.2,"h":50.9,"cx":0.521},"climb":{"n":6,"w":38.4,"h":50.2,"cx":0.492},"climb_down":{"n":6,"w":38.7,"h":51.2,"cx":0.488},"hang":{"n":6,"w":45.1,"h":53.8,"cx":0.486},"reel":{"n":6,"w":50.9,"h":42.2,"cx":0.401},"hold":{"n":8,"w":45.1,"h":52.5,"cx":0.536},"grab":{"n":6,"w":48.3,"h":50.6,"cx":0.472},"push":{"n":6,"w":50.2,"h":49.6,"cx":0.483},"hit":{"n":6,"w":51.5,"h":45.4,"cx":0.474},"charge":{"n":6,"w":64.3,"h":38.7,"cx":0.537},"pushed":{"n":6,"w":52.8,"h":52.2,"cx":0.462},"scared":{"n":6,"w":49.9,"h":49.6,"cx":0.449},"explodes":{"n":6,"w":52.8,"h":53.1,"cx":0.539},"ability":{"n":8,"w":54.4,"h":52.8,"cx":0.478},"ability2":{"n":8,"w":42.6,"h":46.7,"cx":0.521}})},
- {name:'Rocko',role:'Gallo de pelea',wing:'#3d332d',col:'#2e2723',fullAnim:true,frames:seqAnims('rocko',{"idle":{"n":6,"w":40.0,"h":66.6,"cx":0.522},"gesto":{"n":6,"w":40.6,"h":64.6,"cx":0.523},"run":{"n":8,"w":47.7,"h":58.9,"cx":0.501},"jump":{"n":6,"w":51.2,"h":57.6,"cx":0.49},"glider":{"n":6,"w":55.0,"h":53.8,"cx":0.488},"fall":{"n":6,"w":56.6,"h":55.4,"cx":0.491},"climb":{"n":6,"w":33.3,"h":57.9,"cx":0.494},"hang":{"n":6,"w":41.3,"h":47.0,"cx":0.456},"reel":{"n":6,"w":52.8,"h":46.1,"cx":0.462},"hold":{"n":8,"w":45.4,"h":53.8,"cx":0.472},"grab":{"n":6,"w":53.4,"h":56.3,"cx":0.438},"push":{"n":6,"w":40.6,"h":49.9,"cx":0.488},"hit":{"n":6,"w":48.3,"h":54.1,"cx":0.462},"pushed":{"n":6,"w":51.2,"h":52.8,"cx":0.445},"scared":{"n":6,"w":45.8,"h":56.3,"cx":0.471},"explodes":{"n":6,"w":42.2,"h":56.6,"cx":0.499},"ability":{"n":8,"w":56.0,"h":53.1,"cx":0.522},"ability2":{"n":8,"w":51.5,"h":52.8,"cx":0.451}})},
+ {name:'Nugget',role:'Pollito bebé',wing:'#ffe56e',col:'#ffd83d',fullAnim:true,frames:seqAnims('nugget',{"idle":{"n":6,"w":36.4,"h":48.0,"cx":0.466},"gesto":{"n":6,"w":39.5,"h":48.0,"cx":0.48},"sleep":{"n":6,"w":40.7,"h":48.0,"cx":0.444},"run":{"n":8,"w":40.9,"h":48.0,"cx":0.555},"jump":{"n":6,"w":40.2,"h":59.0,"cx":0.452},"glider":{"n":6,"w":61.0,"h":38.5,"cx":0.524},"flap":{"n":6,"w":59.0,"h":37.7,"cx":0.483},"fall":{"n":6,"w":48.0,"h":44.7,"cx":0.499},"land":{"n":6,"w":47.4,"h":48.0,"cx":0.52},"climb":{"n":6,"w":36.8,"h":48.0,"cx":0.491},"climb_down":{"n":6,"w":36.4,"h":48.0,"cx":0.487},"hang":{"n":6,"w":40.3,"h":48.0,"cx":0.486},"reel":{"n":6,"w":48.0,"h":39.9,"cx":0.401},"hold":{"n":8,"w":41.5,"h":48.0,"cx":0.534},"grab":{"n":6,"w":46.0,"h":48.0,"cx":0.472},"push":{"n":6,"w":48.0,"h":47.2,"cx":0.482},"hit":{"n":6,"w":48.0,"h":42.3,"cx":0.474},"charge":{"n":6,"w":63.8,"h":38.7,"cx":0.533},"pushed":{"n":6,"w":48.0,"h":47.4,"cx":0.463},"scared":{"n":6,"w":48.0,"h":47.8,"cx":0.449},"explodes":{"n":6,"w":47.8,"h":48.0,"cx":0.537},"ability":{"n":8,"w":48.0,"h":46.6,"cx":0.477},"ability2":{"n":8,"w":43.9,"h":48.0,"cx":0.48}})},
+ {name:'Rocko',role:'Gallo de pelea',wing:'#3d332d',col:'#2e2723',fullAnim:true,frames:seqAnims('rocko',{"idle":{"n":6,"w":40.6,"h":66.6,"cx":0.519},"gesto":{"n":6,"w":41.2,"h":64.7,"cx":0.516},"run":{"n":8,"w":48.1,"h":58.9,"cx":0.499},"jump":{"n":6,"w":51.1,"h":57.2,"cx":0.487},"glider":{"n":6,"w":54.9,"h":53.8,"cx":0.486},"fall":{"n":6,"w":56.7,"h":55.4,"cx":0.49},"climb":{"n":6,"w":33.5,"h":57.6,"cx":0.49},"hang":{"n":6,"w":41.5,"h":47.2,"cx":0.452},"reel":{"n":6,"w":46.3,"h":40.6,"cx":0.459},"hold":{"n":8,"w":45.8,"h":54.1,"cx":0.469},"grab":{"n":6,"w":53.4,"h":56.3,"cx":0.438},"push":{"n":6,"w":41.2,"h":50.1,"cx":0.482},"hit":{"n":6,"w":48.2,"h":54.3,"cx":0.461},"pushed":{"n":6,"w":51.3,"h":52.7,"cx":0.443},"scared":{"n":6,"w":45.9,"h":56.3,"cx":0.471},"explodes":{"n":6,"w":42.8,"h":57.1,"cx":0.498},"ability":{"n":8,"w":56.2,"h":53.5,"cx":0.519},"ability2":{"n":8,"w":51.2,"h":52.5,"cx":0.45}})},
  {name:'Cluck',role:'Pollo clásico',wing:'#f4ecdb',col:'#fffaf0',frames:{idle:{src:'sprites/cluck.png',w:66,h:66,cx:.486},
   run:[{src:'sprites/cluck_run1.png',w:51,h:57,cx:.516},{src:'sprites/cluck_run2.png',w:51,h:57,cx:.515}],
   air:{src:'sprites/cluck_air.png',w:55.8,h:54.3,cx:.478},anchor:{src:'sprites/cluck_anchor.png',w:49.8,h:51.8,cx:.475},
   push:(()=>{const f=[{src:'sprites/cluck_push1.png',w:67.2,h:49.6,cx:0.471},{src:'sprites/cluck_push2.png',w:56.5,h:51.1,cx:0.466},{src:'sprites/cluck_push3.png',w:51.6,h:59.0,cx:0.485},{src:'sprites/cluck_push4.png',w:50.9,h:62.3,cx:0.503}];return[f[0],f[1],f[2],f[3],f[2],f[1]];})(),pull:{src:'sprites/cluck_pull.png',w:68.4,h:62,cx:.36},gas:{src:'sprites/cluck_gas.png',w:67.5,h:65,cx:.6}}},
- {name:'Pico',role:'Pollo criollo',wing:'#93652a',col:'#a8742f',fullAnim:true,frames:seqAnims('pico',{"idle":{"n":6,"w":43.2,"h":56.3,"cx":0.491},"gesto":{"n":6,"w":50.2,"h":58.9,"cx":0.454},"run":{"n":8,"w":44.2,"h":53.8,"cx":0.539},"jump":{"n":6,"w":47.4,"h":72.0,"cx":0.51},"fall":{"n":6,"w":47.4,"h":59.8,"cx":0.434},"climb":{"n":6,"w":51.8,"h":63.4,"cx":0.493},"hang":{"n":6,"w":52.8,"h":62.4,"cx":0.462},"hold":{"n":8,"w":55.7,"h":53.8,"cx":0.479},"grab":{"n":6,"w":49.0,"h":46.4,"cx":0.453},"push":{"n":6,"w":62.1,"h":61.8,"cx":0.477},"hit":{"n":6,"w":56.0,"h":53.4,"cx":0.475},"pushed":{"n":6,"w":62.4,"h":62.7,"cx":0.475},"scared":{"n":6,"w":52.2,"h":62.1,"cx":0.497},"ability2":{"n":8,"w":36.5,"h":58.6,"cx":0.472}})},
- {name:'Cumbre',role:'Pollo alpinista',wing:'#dfe3e8',col:'#eef0f2',fullAnim:true,frames:seqAnims('cumbre',{"idle":{"n":6,"w":53.4,"h":57.0,"cx":0.475},"lazo":{"n":6,"w":70.7,"h":57.9,"cx":0.451},"run":{"n":8,"w":49.9,"h":54.7,"cx":0.508},"jump":{"n":6,"w":58.9,"h":60.8,"cx":0.507},"glider":{"n":6,"w":57.0,"h":58.9,"cx":0.502},"fall":{"n":6,"w":62.4,"h":64.0,"cx":0.478},"hold":{"n":6,"w":52.2,"h":53.8,"cx":0.465},"grab":{"n":6,"w":54.7,"h":50.6,"cx":0.485},"push":{"n":6,"w":60.2,"h":51.5,"cx":0.411},"ability":{"n":8,"w":64.0,"h":57.9,"cx":0.446},"explodes":{"n":6,"w":61.8,"h":62.4,"cx":0.48},"hang":{"n":6,"w":45.8,"h":56.6,"cx":0.416},"reel":{"n":6,"w":62.1,"h":56.6,"cx":0.426},"hit":{"n":6,"w":57.9,"h":59.5,"cx":0.435},"pushed":{"n":6,"w":73.0,"h":59.2,"cx":0.497},"climb":{"n":6,"w":42.6,"h":58.6,"cx":0.498},"climb_down":{"n":6,"w":41.9,"h":60.5,"cx":0.48},"scared":{"n":6,"w":58.2,"h":62.1,"cx":0.489}})},
- {name:'Sparky',role:'Pollo ciborg',wing:'#dde2e7',col:'#f1f3f5',fullAnim:true,frames:(()=>{const M={"ability":{"n":8,"w":64.0,"h":68.5,"cx":0.509},"bend":{"n":8,"w":47.7,"h":59.8,"cx":0.536},"climb":{"n":6,"w":56.0,"h":68.2,"cx":0.495},"explodes":{"n":8,"w":64.0,"h":61.4,"cx":0.497},"fall":{"n":8,"w":62.4,"h":59.2,"cx":0.487},"glider":{"n":8,"w":62.4,"h":63.0,"cx":0.481},"grab":{"n":6,"w":71.4,"h":62.1,"cx":0.46},"hit":{"n":6,"w":68.8,"h":63.7,"cx":0.469},"hold":{"n":8,"w":61.4,"h":60.5,"cx":0.478},"idle":{"n":8,"w":49.3,"h":63.7,"cx":0.542},"jump":{"n":8,"w":62.1,"h":64.6,"cx":0.518},"push":{"n":8,"w":63.7,"h":63.4,"cx":0.501},"pushed":{"n":6,"w":69.8,"h":65.3,"cx":0.506},"run":{"n":8,"w":53.1,"h":62.1,"cx":0.558},"scared":{"n":6,"w":52.2,"h":62.7,"cx":0.516},"sleep":{"n":8,"w":56.3,"h":62.1,"cx":0.533}},A={};Object.assign(M,{"climb_down":{"n":6,"w":53.8,"h":68.2,"cx":0.508},"hang":{"n":6,"w":63.0,"h":67.5,"cx":0.496},"reel":{"n":6,"w":70.4,"h":67.5,"cx":0.465}}); // acciones que llegaron después (tools/sprites/preparar_aves.py sparky)
+ {name:'Pico',role:'Pollo criollo',wing:'#93652a',col:'#a8742f',fullAnim:true,frames:seqAnims('pico',{"idle":{"n":6,"w":45.2,"h":56.3,"cx":0.492},"gesto":{"n":6,"w":45.0,"h":52.4,"cx":0.453},"run":{"n":8,"w":45.9,"h":55.6,"cx":0.537},"jump":{"n":6,"w":48.4,"h":71.9,"cx":0.509},"flap":{"n":6,"w":54.2,"h":54.9,"cx":0.51},"fall":{"n":6,"w":56.5,"h":57.2,"cx":0.477},"explodes":{"n":6,"w":53.9,"h":47.3,"cx":0.485},"climb":{"n":6,"w":52.2,"h":63.7,"cx":0.492},"hang":{"n":6,"w":47.1,"h":55.6,"cx":0.461},"reel":{"n":6,"w":53.5,"h":56.8,"cx":0.434},"hold":{"n":8,"w":57.5,"h":55.4,"cx":0.48},"grab":{"n":6,"w":49.0,"h":46.4,"cx":0.451},"push":{"n":6,"w":62.6,"h":62.1,"cx":0.475},"hit":{"n":6,"w":53.5,"h":52.8,"cx":0.48},"pushed":{"n":6,"w":55.8,"h":56.1,"cx":0.475},"scared":{"n":6,"w":47.5,"h":55.6,"cx":0.508},"ability2":{"n":8,"w":46.1,"h":55.4,"cx":0.521}})},
+ {name:'Cumbre',role:'Pollo alpinista',wing:'#dfe3e8',col:'#eef0f2',fullAnim:true,frames:seqAnims('cumbre',{"idle":{"n":6,"w":53.2,"h":57.0,"cx":0.474},"lazo":{"n":6,"w":70.7,"h":58.1,"cx":0.452},"run":{"n":8,"w":52.0,"h":57.0,"cx":0.507},"jump":{"n":6,"w":55.2,"h":57.0,"cx":0.507},"glider":{"n":6,"w":55.4,"h":57.0,"cx":0.501},"fall":{"n":6,"w":55.6,"h":57.0,"cx":0.476},"hold":{"n":6,"w":57.0,"h":52.2,"cx":0.482},"grab":{"n":6,"w":57.0,"h":52.7,"cx":0.484},"push":{"n":6,"w":57.0,"h":48.9,"cx":0.411},"ability":{"n":8,"w":57.0,"h":51.6,"cx":0.447},"ability2":{"n":6,"w":57.9,"h":47.3,"cx":0.362},"explodes":{"n":6,"w":56.3,"h":57.0,"cx":0.478},"hang":{"n":6,"w":46.1,"h":57.0,"cx":0.416},"reel":{"n":6,"w":57.0,"h":52.2,"cx":0.426},"hit":{"n":6,"w":55.4,"h":57.0,"cx":0.435},"pushed":{"n":6,"w":73.0,"h":59.1,"cx":0.497},"climb":{"n":6,"w":39.8,"h":57.0,"cx":0.507},"climb_down":{"n":6,"w":39.4,"h":55.0,"cx":0.488},"scared":{"n":6,"w":54.1,"h":57.0,"cx":0.464}})},
+ {name:'Sparky',role:'Pollo ciborg',wing:'#dde2e7',col:'#f1f3f5',fullAnim:true,frames:(()=>{const M={"idle":{"n":8,"w":49.0,"h":63.7,"cx":0.541},"sleep":{"n":8,"w":56.1,"h":61.9,"cx":0.532},"run":{"n":8,"w":53.2,"h":62.1,"cx":0.553},"jump":{"n":8,"w":62.1,"h":64.5,"cx":0.517},"glider":{"n":8,"w":62.4,"h":62.9,"cx":0.481},"fall":{"n":8,"w":62.4,"h":59.0,"cx":0.484},"explodes":{"n":8,"w":63.7,"h":61.1,"cx":0.496},"bend":{"n":8,"w":48.0,"h":59.5,"cx":0.533},"push":{"n":8,"w":63.4,"h":63.4,"cx":0.499},"hold":{"n":8,"w":61.1,"h":60.3,"cx":0.476},"ability":{"n":8,"w":60.0,"h":64.0,"cx":0.505},"grab":{"n":6,"w":71.5,"h":62.1,"cx":0.458},"scared":{"n":6,"w":54.5,"h":65.0,"cx":0.515},"climb":{"n":6,"w":51.9,"h":63.2,"cx":0.495},"climb_down":{"n":6,"w":49.3,"h":62.4,"cx":0.505},"pushed":{"n":6,"w":61.9,"h":58.7,"cx":0.514},"charge":{"n":6,"w":63.4,"h":60.0,"cx":0.528},"hit":{"n":6,"w":68.5,"h":63.7,"cx":0.467},"reel":{"n":6,"w":67.1,"h":64.7,"cx":0.466},"hang":{"n":6,"w":60.8,"h":66.3,"cx":0.511}},A={}; // acciones que llegaron después (tools/sprites/preparar_aves.py sparky)
   for(const k in M){const m=M[k];A[k]=Array.from({length:m.n},(_,i)=>({src:`sprites/sparky/sparky_${k}_${i+1}.png`,w:m.w,h:m.h,cx:m.cx,clean:true}));}A.hang=A.hang.map(f=>({...f,rx:.5}));Object.defineProperty(A,'_swing',{value:true}); // no enumerable: framesOf solo recorre cuadros // colgando de la cuerda: la cuerda sale de la cabeza
   return{idle:A.idle[0],anims:A};})()},
 ];
@@ -1159,7 +1198,7 @@ const DEFS=[
 DEFS.push(
  {name:'Clara',role:'Gallina clásica',wing:'#e9dfcc',col:'#fbf6ec',look:{sp:'hen',body:'#fbf6ec',wing:'#e9dfcc',comb:'#e0302a',tail:'#e9dfcc',acc:['bandana']}},
  {name:'Nube',role:'Gallina sedosa',wing:'#f4f4f4',col:'#fbfbfb',fullAnim:true,frames:(()=>{const S=.177,mk=(a,i,w,h)=>({src:`sprites/nube/nube_${a}_${i}.png`,w:+(w*S).toFixed(1),h:+(h*S).toFixed(1),cx:.5,clean:true}),seq=(a,w,h)=>[1,2,3,4,5,6,7,8].map(i=>mk(a,i,w,h));const idle=seq('idle',270,374),run=seq('run',299,327),air=seq('air',309,324);return{idle:idle[0],idleAnim:idle,run:run,air:air[3],airAnim:air};})()},
- {name:'Sombra',role:'Gallina táctica',wing:'#2f3550',col:'#22263a',fullAnim:true,frames:seqAnims('sombra',{"idle":{"n":6,"w":50.9,"h":59.8,"cx":0.496},"gesto":{"n":6,"w":46.4,"h":57.3,"cx":0.469},"run":{"n":8,"w":45.1,"h":49.3,"cx":0.487},"glider":{"n":6,"w":57.6,"h":52.8,"cx":0.524},"fall":{"n":6,"w":59.2,"h":58.9,"cx":0.466},"climb":{"n":6,"w":38.7,"h":59.8,"cx":0.519},"climb_down":{"n":6,"w":38.1,"h":61.4,"cx":0.489},"hang":{"n":6,"w":48.6,"h":52.8,"cx":0.41},"reel":{"n":6,"w":58.2,"h":46.7,"cx":0.461},"hold":{"n":8,"w":53.8,"h":51.5,"cx":0.493},"grab":{"n":6,"w":49.0,"h":43.5,"cx":0.44},"push":{"n":6,"w":53.8,"h":42.6,"cx":0.479},"hit":{"n":6,"w":57.0,"h":54.1,"cx":0.457},"pushed":{"n":6,"w":57.3,"h":55.4,"cx":0.488},"scared":{"n":6,"w":49.9,"h":51.5,"cx":0.509},"explodes":{"n":6,"w":61.1,"h":58.9,"cx":0.485},"ability":{"n":6,"w":47.0,"h":58.9,"cx":0.537},"ability2":{"n":6,"w":68.8,"h":57.6,"cx":0.504}})},
+ {name:'Sombra',role:'Gallina táctica',wing:'#2f3550',col:'#22263a',fullAnim:true,frames:seqAnims('sombra',{"idle":{"n":6,"w":51.1,"h":59.8,"cx":0.495},"gesto":{"n":6,"w":46.8,"h":57.4,"cx":0.468},"run":{"n":8,"w":45.7,"h":49.5,"cx":0.486},"glider":{"n":6,"w":57.6,"h":52.8,"cx":0.522},"fall":{"n":6,"w":59.1,"h":58.8,"cx":0.465},"climb":{"n":6,"w":39.1,"h":59.8,"cx":0.517},"climb_down":{"n":6,"w":38.3,"h":61.2,"cx":0.486},"hang":{"n":6,"w":48.4,"h":52.8,"cx":0.41},"reel":{"n":6,"w":57.9,"h":46.9,"cx":0.461},"hold":{"n":8,"w":53.1,"h":51.6,"cx":0.49},"grab":{"n":6,"w":48.9,"h":43.6,"cx":0.44},"push":{"n":6,"w":53.6,"h":42.6,"cx":0.477},"hit":{"n":6,"w":57.1,"h":54.3,"cx":0.457},"pushed":{"n":6,"w":57.4,"h":55.2,"cx":0.489},"scared":{"n":6,"w":50.0,"h":51.6,"cx":0.502},"explodes":{"n":6,"w":61.0,"h":58.8,"cx":0.482},"ability":{"n":6,"w":44.1,"h":55.0,"cx":0.532},"ability2":{"n":6,"w":60.5,"h":51.1,"cx":0.499}})},
  {name:'Chispa',role:'Pollita acróbata',wing:'#ffe56e',col:'#ffd83d',look:{sp:'chick',body:'#ffd83d',wing:'#ffe56e',acc:['freckles','tuft']}},
  {name:'Bunker',role:'Gallo rudo',wing:'#6e2c14',col:'#8a3a1c',look:{sp:'rooster',body:'#8a3a1c',wing:'#6e2c14',comb:'#d42a1e',tail:'#4a1e0e',acc:['vest','brow'],sc:1.1}},
  {name:'Bandido',role:'Gallo malandrín',wing:'#c96a18',col:'#e8892a',look:{sp:'rooster',body:'#e8892a',wing:'#c96a18',comb:'#d42a1e',tail:'#a8481a',acc:['cap','chain']}},
@@ -1167,7 +1206,7 @@ DEFS.push(
  {name:'Tango',role:'Gallo tropical',wing:'#2a7de1',col:'#f08a24',look:{sp:'rooster',body:'#f08a24',wing:'#2a7de1',comb:'#e0302a',tail:'#1fa38a',acc:['tropic']}},
  {name:'Miel',role:'Gallina tierna',wing:'#f5b58a',col:'#ffc9a0',look:{sp:'hen',body:'#ffc9a0',wing:'#f5b58a',comb:'#ff8fa3',tail:'#f2a987',acc:['bow','scarf']}},
  {name:'Yema',role:'Pollita de cascarón',wing:'#ffe98a',col:'#ffe14a',look:{sp:'chick',body:'#ffe14a',wing:'#ffe98a',acc:['eggshell']}},
- {name:'Capitán Cuack',role:'Pato aviador',wing:'#e6e1d6',col:'#f4f1ea',fullAnim:true,frames:seqAnims('cuack',{"idle":{"n":6,"w":43.5,"h":57.0,"cx":0.479},"run":{"n":6,"w":43.8,"h":58.6,"cx":0.512},"jump":{"n":6,"w":47.0,"h":59.5,"cx":0.495},"glider":{"n":6,"w":71.7,"h":49.6,"cx":0.503},"fall":{"n":6,"w":56.3,"h":51.8,"cx":0.48},"explodes":{"n":6,"w":65.6,"h":45.8,"cx":0.496},"hold":{"n":6,"w":58.9,"h":52.2,"cx":0.445},"reel":{"n":6,"w":61.4,"h":47.0,"cx":0.455},"hang":{"n":6,"w":42.6,"h":58.9,"cx":0.516},"climb":{"n":6,"w":36.8,"h":58.9,"cx":0.492},"climb_down":{"n":6,"w":36.8,"h":59.8,"cx":0.5},"push":{"n":6,"w":54.4,"h":51.8,"cx":0.51},"grab":{"n":6,"w":46.4,"h":53.4,"cx":0.457},"hit":{"n":6,"w":57.6,"h":49.9,"cx":0.504},"pushed":{"n":6,"w":48.3,"h":53.4,"cx":0.477},"scared":{"n":6,"w":42.6,"h":56.6,"cx":0.479},"ability":{"n":6,"w":64.0,"h":50.2,"cx":0.48},"ability2":{"n":6,"w":57.0,"h":56.3,"cx":0.457}})},
+ {name:'Capitán Cuack',role:'Pato aviador',wing:'#e6e1d6',col:'#f4f1ea',fullAnim:true,frames:seqAnims('cuack',{"idle":{"n":6,"w":44.3,"h":57.0,"cx":0.477},"run":{"n":6,"w":44.3,"h":59.0,"cx":0.51},"jump":{"n":6,"w":47.6,"h":59.7,"cx":0.493},"glider":{"n":6,"w":71.0,"h":49.3,"cx":0.5},"fall":{"n":6,"w":55.8,"h":51.5,"cx":0.48},"explodes":{"n":6,"w":65.4,"h":45.9,"cx":0.495},"hold":{"n":6,"w":58.9,"h":52.1,"cx":0.444},"reel":{"n":6,"w":61.4,"h":47.0,"cx":0.455},"hang":{"n":6,"w":41.8,"h":58.9,"cx":0.505},"climb":{"n":6,"w":37.2,"h":58.9,"cx":0.489},"climb_down":{"n":6,"w":40.9,"h":66.7,"cx":0.491},"push":{"n":6,"w":54.4,"h":52.0,"cx":0.508},"grab":{"n":6,"w":46.7,"h":53.4,"cx":0.456},"hit":{"n":6,"w":57.7,"h":50.0,"cx":0.502},"pushed":{"n":6,"w":48.6,"h":53.4,"cx":0.477},"scared":{"n":6,"w":42.7,"h":56.7,"cx":0.478},"ability":{"n":6,"w":63.1,"h":50.1,"cx":0.479},"ability2":{"n":6,"w":57.0,"h":56.5,"cx":0.456}})},
  {name:'Maestro Pluma',role:'Faisán sabio',wing:'#7a4a1e',col:'#a2281e',look:{sp:'pheasant',body:'#a2281e',head:'#e8b62a',wing:'#7a4a1e',tail:'#b07a2a',acc:['cloak','glasses','beard','cane']}},
  {name:'Compa Rey',role:'Faisán vallenatero',wing:'#c7891e',col:'#b0241c',look:{sp:'pheasant',body:'#b0241c',head:'#e8a82a',wing:'#c7891e',tail:'#9a6a24',acc:['vueltiao']}},
  {name:'Diva Esmeralda',role:'Pavo real',wing:'#0f7f8c',col:'#12a39a',look:{sp:'peacock',body:'#12a39a',head:'#1580c4',wing:'#0f7f8c',acc:['lashes']}},
@@ -1650,7 +1689,7 @@ function respawn(first){const cp=L.cps[cpIndex],sp=Math.min(40,(cp.w||240)/N);
  segs.forEach(s=>{s.max=s.base;s.rest=REST});dying=null;deathFx.length=0;
  for(let i=projs.length-1;i>=0;i--)if(projs[i].enemy)projs.splice(i,1);
  if(P){P.carry=null;P.stun=0;P.vx=P.vy=0;P.phys=false;P.hideCd=0;const cpP=L.pan==='x'?cp.x:-(cp.y-R);
-  if(first){const gap=START_GAP*DK().gap;P.sp=cpP-gap;P.dist=gap;P.trend=0;P.state='intro';P.t=0;P.boost=14;setBanner(P.K.shout,P.K.name+' los vio: está a '+Math.round(gap/PASO)+' pasos · ¡corran!',3.2);}
+  if(first){const gap=(L.gap||START_GAP)*DK().gap;P.sp=cpP-gap;P.dist=gap;P.trend=0;P.state='intro';P.t=0;P.boost=14;setBanner(P.K.shout,P.K.name+' los vio: está a '+Math.round(gap/PASO)+' pasos · ¡corran!',3.2);}
   else{P.sp=Math.min(P.sp,cpP-START_GAP*.55);P.dist=cpP-P.sp;P.state='wait';P.t=0;}}}
 function pop(x,y,text,color){pops.push({x,y,text,color:color||'#fff',t:0});}
 function puff(x,y,n,col){for(let k=0;k<n;k++)parts.push({x,y,vx:(Math.random()-.5)*160,vy:-Math.random()*80,r:4+Math.random()*5,life:0,max:.45+Math.random()*.3,col:col||'#c9a97a'});}
@@ -1664,7 +1703,7 @@ addEventListener('keydown',e=>{
  if(!keys[e.code])pressed[e.code]=true;keys[e.code]=true;
  const S=RRConfig.settings.keys.sys;
  if(tour&&state==='play'&&!e.repeat&&!S.pause.includes(e.code)){tour.skip=true;return;}
- if(state==='play'&&!e.repeat){if(S.pause.includes(e.code))openPause();else if(S.nest.includes(e.code)&&!netMenu)backToNest();
+ if(state==='play'&&!e.repeat){if(S.pause.includes(e.code))openPause();
   else if(S.voice&&S.voice.includes(e.code)&&netRole()&&RRVoice.on){if(RRConfig.settings.voice.ptt)RRVoice.talk(true);else RRVoice.toggleMic();}}
 });
 addEventListener('keyup',e=>{keys[e.code]=false;if(RRConfig.settings.voice.ptt&&RRConfig.settings.keys.sys.voice.includes(e.code))RRVoice.talk(false);});
@@ -1698,7 +1737,7 @@ function readInputs(){
   const remote=p.dev.startsWith('net:');let inp=devInput(p.dev,solo);
   if(netMenu&&!remote)inp={};
   if(p===locals[0]){const MS=RRConfig.settings.mouse;if(mouseAb&&MS.rightAbility)inp.ab=true;if(wheelDir&&MS.wheelSwitch)cycle(p,wheelDir);}
-  if(!remote){if(inp.pause&&state==='play')openPause();else if(inp.nest&&!netMenu)backToNest();}
+  if(!remote){if(inp.pause&&state==='play')openPause();}
   if(inp.next)cycle(p,1);if(inp.prev)cycle(p,-1);
   if(!remote&&(p.dev==='kb1'||solo))for(let d=1;d<=N;d++)if(pressed['Digit'+d]||pressed['Numpad'+d])selectFor(p,d-1);
   const k=chickens[p.sel].ctrl;k.l=k.l||!!inp.l;k.r=k.r||!!inp.r;k.jh=k.jh||!!inp.jh;k.jp=k.jp||!!inp.jp;k.ap=k.ap||!!inp.ap;k.pu=k.pu||!!inp.pu;k.hit=k.hit||!!inp.hit;k.dh=k.dh||!!inp.dh;k.ab=k.ab||!!inp.ab;
@@ -2454,7 +2493,7 @@ const prog=c=>L.pan==='x'?c.x:-c.y;
 function setupChaser(){let key=lobby.chaser==='ninguno'&&(location.hash==='#debug'||EDITOR)?'ninguno':L.chaser;
  if(key==='sorpresa'){const ks=Object.keys(CHASERS);key=ks[Math.floor(Math.random()*ks.length)];}
  if(key==='ninguno'||!CHASERS[key]){P=null;return;}const K=CHASERS[key];
- P={key,K,phys:false,sp:0,dist:START_GAP,trend:0,hideCd:0,x:L.spawnC.x,y:L.spawnC.y,vx:0,vy:0,w:K.w,h:K.h,face:1,grounded:false,blocked:false,state:'intro',t:0,stun:0,cd:0,throwCd:2.5,carry:null,stuck:0,walk:0,boost:0,lastX:L.spawnC.x,target:null,hookCd:2,hookFx:0,hookTo:null,lit:false,litT:0,noiseCd:0,barkCd:0,leapCd:1,underT:0,leapTo:null};}
+ P={key,K,phys:false,sp:0,dist:L.gap||START_GAP,trend:0,hideCd:0,x:L.spawnC.x,y:L.spawnC.y,vx:0,vy:0,w:K.w,h:K.h,face:1,grounded:false,blocked:false,state:'intro',t:0,stun:0,cd:0,throwCd:2.5,carry:null,stuck:0,walk:0,boost:0,lastX:L.spawnC.x,target:null,hookCd:2,hookFx:0,hookTo:null,lit:false,litT:0,noiseCd:0,barkCd:0,leapCd:1,underT:0,leapTo:null};}
 /* Firulais oye el ruido: caídas fuertes, tablas rotas, explosiones, pestillos. Mientras no se ve, avanza su rastro. */
 function noise(amt,txt){if(!P||!P.K.ears||P.state==='intro'||state!=='play'||P.noiseCd>0)return;P.noiseCd=.9;const tg=laggard();
  if(!P.phys){P.sp+=amt;if(tg)pop(tg.x,tg.y-78,'¡GUAU! '+P.K.short+' oyó '+(txt||'algo')+' −'+Math.max(1,Math.round(amt/PASO))+' pasos','#ffb38a');}else P.boost=Math.max(P.boost,1.5);}
@@ -2566,7 +2605,7 @@ function updateChaser(dt){if(!P||state!=='play')return;const K=P.K;P.t+=dt;P.cd-
  if(P.state==='windup'){physP(dt,0);if(P.t>(K.cat?.24:K.dog?.3:.4)+(tg.def.stealth?.25:0)){const v=victimInReach();if(v)capture(v);else{P.state='chase';P.cd=.7;}}return;}
  if(P.cd<=0&&P.grounded){const v=victimInReach();if(v){P.state='windup';P.t=0;P.face=Math.sign(v.x-P.x)||P.face;return;}}
  if(K.thr&&P.throwCd<=0&&P.grounded&&Math.abs(dx)<640&&(K.low?Math.abs(dx)>P.w/2+K.reach+R+40&&tg.y+R>P.y-P.h-K.up-60:tg.y+R<P.y-P.h-K.up+20)){throwAt(tg);}
- let dir=Math.abs(dx)>16?Math.sign(dx):0;const sp=K.spd*(P.boost>0?1.3:1)*(dist>600?1.25:1)*(P.lit?1.3:1);
+ let dir=Math.abs(dx)>16?Math.sign(dx):0;const sp=K.spd*(L.chase||1)*(P.boost>0?1.3:1)*(dist>600?1.25:1)*(P.lit?1.3:1);
  // objetivo debajo: elige un lado y camina hasta el borde para dejarse caer (sin cambiar de lado a medio camino)
  if(tg.y+R>P.y+60&&Math.abs(dx)<160&&P.grounded){if(!P.dropDir)P.dropDir=P.face||1;dir=P.dropDir;}else if(P.grounded)P.dropDir=0;
  let edge=false;if(dir&&P.grounded&&!K.cat&&tg.y+R<P.y+40&&!floorAhead(dir)){dir=0;edge=true;} // objetivo arriba o a su altura: no se tira al vacío, busca saltar
@@ -3234,7 +3273,7 @@ function drawHUD(){
  if(practice)hudText('MODO PRÁCTICA',26,106,12,'#9cff8a');
  if(netRole()&&RRVoice.on){const vs=RRVoice.state();hudText(vs.live?(vs.mic?'🎙 Voz: micrófono abierto':'🔇 Voz: micrófono silenciado'):'🎧 Voz: solo escuchas',26,134,13,vs.live&&vs.mic?'#9cff8a':'#ffd0c4');if(talkNames.length)hudText('🗣 '+talkNames.slice(0,3).join(', '),26,152,13,'#fff');}
  {const M=RRConfig.settings.pad.map,S=RRConfig.settings.keys.sys,pad=RRPad.device==='pad'&&RRPad.list().length;
-  if(!TOUCH_UI||pad)drawHints(W-16,26,[[pad?{pad:M.pause[0]??9}:{key:RRConfig.keyLabel(S.pause[0])},'pausa'],...(netRole()?[]:[[pad?{pad:M.nest[0]??8}:{key:RRConfig.keyLabel(S.nest[0])},'nido (−10 %)']])],15);}
+  if(!TOUCH_UI||pad)drawHints(W-16,26,[[pad?{pad:M.pause[0]??9}:{key:RRConfig.keyLabel(S.pause[0])},'pausa']],15);}
  drawBloodBar();drawChaserHud(clock);drawAlert(clock);
  const gap=8,cw=Math.min(162,(W-24-gap*(N-1))/N),ch=88,tot=N*cw+gap*(N-1),x0=(W-tot)/2,y0=H-ch-12;
  chickens.forEach((c,i)=>{const x=x0+i*(cw+gap),pl=players.find(p=>p.sel===i),ctrlP=pl||players[0];
@@ -3355,7 +3394,7 @@ const PANELS={studio:'press',intro:'press',press:'press',shop:'menu',title:'menu
 const panels={};for(const k in PANELS)panels[k]=$(k);
 let curPanel='press',optReturn='title';
 let shownAt=0;
-function show(name,keepState){document.documentElement.classList.remove('playing');if(fOpen&&name!=='title'&&name!=='room')closeFriends(true);curPanel=name;if(name==='press')RRAudio.titleDrop();shownAt=performance.now();RRNav.reset();if(!keepState)state=PANELS[name];for(const k in panels)panels[k].classList.toggle('hide',k!==name);ov.classList.remove('hide');ov.scrollTop=0;renderPrompts();if(name==='pause'){$('pauseCtl').innerHTML=ctlHtml();renderVoice();}
+function show(name,keepState){document.documentElement.classList.remove('playing');if(fOpen&&name!=='title'&&name!=='room')closeFriends(true);curPanel=name;if(name==='press')RRAudio.titleDrop();shownAt=performance.now();RRNav.reset();if(!keepState)state=PANELS[name];for(const k in panels)panels[k].classList.toggle('hide',k!==name);ov.classList.remove('hide');ov.scrollTop=0;renderPrompts();if(name==='pause')renderVoice();
  if(name==='title'||name==='account'||name==='shop'||(name==='options'&&optReturn==='title'))RRAudio.play('menu');
  else if(name==='lobby'||name==='online'||name==='room')RRAudio.play('escenario1');
  if(PANELS[name]!=='press'&&name!=='loading')setTimeout(()=>{if(curPanel===name&&(!document.activeElement||!panels[name].contains(document.activeElement)))RRNav.first();},30);}
@@ -3386,21 +3425,10 @@ function renderHints(){const has=RRPad.count>0,g=i=>RRPad.html(i),A=RRPad.confir
  $('pressHint').innerHTML=TOUCH_UI&&!has?'Toca la pantalla para empezar':has?`Pulsa cualquier tecla, haz clic o pulsa ${g(A)} en el mando`:'Pulsa cualquier tecla o haz clic';
  $('titleHint').innerHTML=(has?`<span class="padonly">${g(12)}${g(13)} moverse · ${g(A)} aceptar · ${g(B)} volver</span>`:'')+`<span class="kbonly">Flechas para moverte · Enter aceptar · Esc volver</span>`;
  $('optHint').innerHTML=has?`Con mando: ${g(4)} ${g(5)} cambian de pestaña.`:'';}
-function refreshPadUi(){renderHints();renderPrompts();renderPadChip();if(curPanel==='lobby')renderLobby();else if(curPanel==='room')renderRoom();else if(curPanel==='options')renderOptions();else if(curPanel==='pause')$('pauseCtl').innerHTML=ctlHtml();else if(curPanel==='studio'||curPanel==='intro')bootHints();}
-RRPad.on('device',()=>{renderPrompts();if(curPanel==='lobby')$('btnPlay').innerHTML=runHtml('¡A correr!');else if(curPanel==='room')renderRoom();if(curPanel==='pause')$('pauseCtl').innerHTML=ctlHtml();});
+function refreshPadUi(){renderHints();renderPrompts();renderPadChip();if(curPanel==='lobby')renderLobby();else if(curPanel==='room')renderRoom();else if(curPanel==='options')renderOptions();else if(curPanel==='pause'){if(!$('pauseGuide').classList.contains('hide'))renderGuide();}else if(curPanel==='studio'||curPanel==='intro')bootHints();}
+RRPad.on('device',()=>{renderPrompts();if(curPanel==='lobby')$('btnPlay').innerHTML=runHtml('¡A correr!');else if(curPanel==='room')renderRoom();if(curPanel==='pause'){if(!$('pauseGuide').classList.contains('hide'))renderGuide();}});
 RRPad.on('change',e=>{refreshPadUi();
  if(!e.connected&&state==='play'&&players.some(p=>p.dev.startsWith('gp')&&!RRPad.list()[padIdxOf(p.dev)])){openPause();$('pauseSub').textContent='Se desconectó un mando ('+e.info.name+'). Reconéctalo y pulsa Continuar.';}});
-/* controles de cada jugador local, para la pausa */
-function ctlHtml(){const M=RRConfig.settings.pad.map,kl=c=>`<span class="gl key">${esc(c)}</span>`,pads=RRPad.list();
- const locals=players.filter(p=>p.dev.startsWith('kb')||p.dev.startsWith('gp')||p.dev==='local');if(!locals.length)return'';
- const padRows=st=>{const g=i=>RRPad.html(i,st);return[[g(14)+g(15),'moverse'],[g(M.jump[0]),'saltar / aletear'],[g(M.down[0]),'anclar / bajar'],[g(M.ab[0]),'habilidad'],[g(M.prev[0])+g(M.next[0]),'cambiar de ave']];};
- const keyRows=dev=>{const k=a=>kl(keyFor(dev,a));return[[k('l')+k('r'),'moverse'],[k('jump'),'saltar / aletear'],[k('down'),'anclar / bajar'],[k('ab'),'habilidad'],[k('prev')+k('next'),'cambiar de ave']];};
- const row=(p,name,rows)=>`<div><b style="color:${p.color}">${esc(p.label)}</b> · ${esc(name)}: ${rows.map(([h,l])=>`<span class="need">${h} ${l}</span>`).join('')}</div>`;
- return locals.map(p=>{
-  if(p.dev.startsWith('gp')){const k=padIdxOf(p.dev),gp=pads[k];return gp?row(p,RRPad.detect(gp).name,padRows(RRPad.style(k))):`<div><b style="color:${p.color}">${esc(p.label)}</b> · mando ${k+1} sin conectar: conéctalo para jugar con él</div>`;}
-  let out=TOUCH_UI&&(p.dev==='kb1'||p.dev==='local')?row(p,'pantalla táctil',[['◀ ▶','moverse'],['Saltar','saltar / aletear'],['Anclar','anclar / bajar'],['Golpe','golpear'],['Habilidad','habilidad'],['Ave ‹ ›','cambiar de ave']]):row(p,'teclado',keyRows(p.dev==='local'?'kb1':p.dev));
-  if(p.dev==='kb1'||p.dev==='local')for(const k of freePadIdx())out+=row(p,RRPad.detect(pads[k]).name,padRows(RRPad.style(k)));
-  return out;}).join('');}
 function goBack(){if(curPanel==='joining'){$('joinCancel').click();return;}if(curPanel==='account'){if(RRConfig.active())show('title');}else if(curPanel==='lobby'||curPanel==='online')show('title');else if(curPanel==='shop'){show(shopReturn);if(shopReturn==='lobby')renderLobby();}else if(curPanel==='room')askLeaveRoom();else if(curPanel==='pickLevel'||curPanel==='pickChaser')pickDone();else if(curPanel==='confirm')closeConfirm(false);else if(curPanel==='reconnect')cancelReconnect();
  else if(curPanel==='options'){if(optReturn==='pause')openPause(true);else show('title');}else if(curPanel==='pause')resume();}
 function pressStart(){if(curPanel!=='press'||(bootDone&&performance.now()-shownAt<600))return;RRAudio.blip('ok');RRAudio.play('menu');if(RRConfig.active())show('title');else{show('account');renderAccount();}}
@@ -3416,7 +3444,6 @@ function renderPadChip(){const pads=RRPad.list(),c=$('padChip');c.classList.togg
  if(PAD_BLOCKED&&!pads.length){c.textContent='🎮 Mandos: abre el juego con https';c.title='Este navegador solo deja usar mandos si la página se abre con https (por ejemplo en GitHub Pages) o desde localhost.';return;}
  c.textContent=pads.length?'🎮 '+(pads.length>1?pads.length+' mandos':RRPad.detect(pads[0]).name):'🎮 Sin mando (pulsa un botón)';c.title=pads.map((g,k)=>'Mando '+(k+1)+': '+g.id).join(' · ')||'Conecta un mando y pulsa cualquier botón para que el navegador lo detecte.';}
 $('profileChip').addEventListener('click',()=>{show('account');renderAccount();});
-$('mAccount').addEventListener('click',()=>{show('account');renderAccount();});
 $('mLocal').addEventListener('click',()=>{const p=RRConfig.active();setHubTab('lobby');if(p&&!lobby.touched&&owns(p.fav)){const o=lobby.slots.findIndex(q=>q.char===p.fav);if(o>0)lobby.slots[o].char=lobby.slots[0].char;lobby.slots[0].char=p.fav;}renderLobby();show('lobby');});
 $('mOnline').addEventListener('click',()=>{if(!RRConfig.active()){show('account');renderAccount('Para jugar online primero crea tu cuenta y tu alias.');return;}renderOnline();show('online');});
 $('mOptions').addEventListener('click',()=>{optReturn='title';renderOptions();show('options');});
@@ -3720,8 +3747,8 @@ function realStart(net){L=LEVELS[levelIdx];if(L.g11)g11Assets();resetDynamics();
  else{const pr=RRConfig.active();if(pr&&players[0])players[0].label=pr.alias.slice(0,12);}
  cpIndex=0;deaths=0;playTime=0;best=0;blood=BLOOD_MAX;hurtFx=healFx=drainAcc=buffSpd=flapT=reelT=revealT=0;banner=null;titleCard={title:(L.sub?L.sub+' · ':'')+L.name,sub:L.scen+' · Dificultad '+DK().name,t:0,dur:2.4};setupChaser();respawn(true);startTour();if(banner)banner.t=-2.2; // el grito del perseguidor entra después del nombre del nivel
  state='play';curPanel='';hideOv();RRAudio.play(L.music||'escenario1');}
-function openPause(fromOptions){syncOnlineButtons();if(netRole()){netMenu=true;show('pause',true);$('pauseSub').textContent='La partida online sigue corriendo.';}
- else{show('pause');$('pauseSub').textContent='El gallinero espera.';}$('btnNest').classList.toggle('hide',!!netRole());}
+function openPause(fromOptions){pauseView('main');syncOnlineButtons();if(netRole()){netMenu=true;show('pause',true);$('pauseSub').textContent='La partida online sigue corriendo.';}
+ else{show('pause');$('pauseSub').textContent='El gallinero espera.';}}
 function resume(){if(netMenu){netMenu=false;curPanel='';hideOv();return;}state='play';curPanel='';hideOv();}
 function toMenu(){if(netRole())return askLeaveRoom();chickens=[];P=null;renderTitle();show('title');}
 function win(){if(netRole()==='client')return;if(ED&&ED.testing)return ED.back('¡Llegaron a la meta!');state='win';unlockChaser(L.chaser);const title=L.goal.door?'¡Escaparon!':'¡Huevo de Oro!';
@@ -3738,10 +3765,34 @@ function endPanel(kind,title,text,canNext){netMenu=false;syncOnlineButtons();pan
  if(kind==='win'){$('winText').textContent=text;$('btnNext').classList.toggle('hide',!canNext||netRole()==='client');$('btnAgain').classList.toggle('hide',netRole()==='client');$('winWait').textContent=netRole()==='client'?'Esperando al anfitrión…':'';}
  else{$('caughtText').textContent=text;$('btnRetry').classList.toggle('hide',netRole()==='client');$('caughtWait').textContent=netRole()==='client'?'Esperando al anfitrión…':'';}
  show(kind);}
-function backToNest(){if(netRole())return;respawn();hurt(10,cam.x,cam.y-100,'de vuelta al nido');}
 $('btnResume').addEventListener('click',resume);
-$('btnNest').addEventListener('click',()=>{state='play';backToNest();resume();});
 $('btnPauseOpt').addEventListener('click',()=>{optReturn='pause';renderOptions();show('options',!!netRole());});
+/* pausa: vista principal o «Cómo se juega» (guía con los controles de cada dispositivo) */
+function pauseView(v){const g=v==='guide';$('pauseMain').classList.toggle('hide',g);$('pauseGuide').classList.toggle('hide',!g);$('pauseTitle').textContent=g?'Cómo se juega':'Pausa';
+ if(g)renderGuide();if(curPanel==='pause')setTimeout(()=>{if(curPanel==='pause')RRNav.first();},20);}
+function renderGuide(){const M=RRConfig.settings.pad.map,K=RRConfig.settings.keys,S=K.sys,pads=RRPad.count>0,touch=TOUCH_UI&&!pads;
+ const kb=(dev,a)=>((K[dev][a]||[]).map(c=>RRConfig.keyLabel(c)).join(' / ')||'—');
+ const pd=a=>(M[a]&&M[a][0]!==undefined?RRPad.html(M[a][0]):'—');
+ const now=pads?'mando':touch?'touch':'kb';
+ const rows=[
+  ['Moverse',kb('kb1','l')+' / '+kb('kb1','r'),kb('kb2','l')+' / '+kb('kb2','r'),RRPad.html(14)+RRPad.html(15),'◀ ▶'],
+  ['Saltar (mantén para aletear)',kb('kb1','jump'),kb('kb2','jump'),pd('jump'),'Saltar'],
+  ['Anclarse / bajar (en paredes y perchas)',kb('kb1','down'),kb('kb2','down'),pd('down'),'Anclar'],
+  ['Empujar a un compañero',kb('kb1','push'),kb('kb2','push'),M.push&&M.push[0]!==undefined?RRPad.html(M.push[0]):'—','Empujar'],
+  ['Golpear (rompe tablas y cajas)',kb('kb1','hit'),kb('kb2','hit'),pd('hit'),'Golpe'],
+  ['Habilidad del ave',kb('kb1','ab'),kb('kb2','ab'),pd('ab'),'Habilidad'],
+  ['Cambiar de ave',kb('kb1','prev')+' / '+kb('kb1','next'),kb('kb2','prev')+' / '+kb('kb2','next'),RRPad.html(M.prev[0])+RRPad.html(M.next[0]),'Ave ‹ ›'],
+  ['Pausa',(S.pause||[]).map(c=>RRConfig.keyLabel(c)).join(' / '),'—',pd('pause'),'—']];
+ const th=(k,t)=>`<th class="${now===k?'cur':''}">${t}</th>`,td=(k,v)=>`<td class="${now===k?'cur':''}">${v}</td>`;
+ const tab=`<table class="gtab"><thead><tr><th>Acción</th>${th('kb','Teclado (WASD)')}${th('kb','Teclado (flechas)')}${th('mando','Mando')}${th('touch','Pantalla táctil')}</tr></thead><tbody>`+
+  rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${td('kb',esc(r[1]))}${td('kb',esc(r[2]))}${td('mando',r[3])}${td('touch',esc(r[4]))}</tr>`).join('')+'</tbody></table>';
+ const dev=pads?'un mando conectado':touch?'pantalla táctil':'teclado';
+ $('guideBody').innerHTML=`<h3>Objetivo</h3><p>Lleguen juntos a la meta (la puerta o el Huevo de Oro) antes de que el perseguidor los atrape.</p>
+ <p>La sangre es compartida: cada golpe o caída la baja. Si llega a 0 %, la partida termina.</p>
+ <p>Los nidos de control guardan tu avance: si caes, vuelves al último nido que pasaste.</p>
+ <h3>Controles</h3><p class="fine">Estás usando <b>${dev}</b>. La columna resaltada es la que te sirve ahora.</p>${tab}`;}
+$('btnGuide').addEventListener('click',()=>pauseView('guide'));
+$('btnGuideBack').addEventListener('click',()=>pauseView('main'));
 const again=()=>{if(netRole()==='host')hostStart();else loadLevel(()=>realStart(),1.4);};
 $('btnAgain').addEventListener('click',again);$('btnRetry').addEventListener('click',again);
 function advanceLevel(){advT=0;levelIdx=Math.min(LEVELS.length-1,levelIdx+1);if(netRole()==='host'){room.level=levelIdx;hostStart();}else{renderLobby();loadLevel(()=>realStart());}}
@@ -3762,7 +3813,8 @@ function askLeaveRoom(){const host=netRole()==='host';
 function toRoomLocal(msg){chickens=[];P=null;netMenu=false;advT=0;confirmCtx=null;room.started=false;for(const p of room.players)if(p.id!=='host')p.ready=false;
  RRAudio.play('escenario1');show('room');renderRoom();$('roomNote').textContent=msg||'';}
 function hostToRoom(msg){if(netRole()!=='host')return;room.started=false;for(const p of room.players)if(p.id!=='host')p.ready=false;RRNet.broadcast({t:'toRoom',msg:msg||''});toRoomLocal(msg);broadcastLobby();}
-function syncOnlineButtons(){const on=!!netRole(),host=netRole()==='host';for(const id of['btnMenu1','btnMenu2','btnMenu3'])$(id).textContent=on?'Salir de la sala':'Menú principal';
+function syncOnlineButtons(){const on=!!netRole(),host=netRole()==='host';for(const id of['btnMenu2','btnMenu3'])$(id).textContent=on?'Salir de la sala':'Menú principal';
+ $('btnMenu1').innerHTML='<span class="pico" aria-hidden="true">'+(on?'🚪':'🏠')+'</span>'+(on?'Salir de la sala':'Menú principal');
  $('btnRoom2').classList.toggle('hide',!on);$('btnRoom3').classList.toggle('hide',!on);$('btnRoomP').classList.toggle('hide',!host);}
 $('btnRoomP').addEventListener('click',()=>askConfirm('¿Volver a la sala?','La partida termina para todos los jugadores y vuelven a la sala.','Sí, volver','Seguir jugando',()=>hostToRoom()));
 for(const id of['btnRoom2','btnRoom3'])$(id).addEventListener('click',()=>{if(netRole()==='host')hostToRoom();else toRoomLocal();});
@@ -3772,7 +3824,7 @@ function startReconnect(){const code=RRNet.code;if(!code){leaveRoom('Se perdió 
  RRVoice.disable();reconn={code,tries:0,cancel:false};netMenu=true;show('reconnect',true);
  const attempt=async()=>{const r=reconn;if(!r||r.cancel)return;r.tries++;$('reconText').textContent='Se perdió la conexión con la sala '+code+'. Intento '+r.tries+' de 5…';
   try{await RRNet.join(code);if(reconn!==r||r.cancel){RRNet.leave();return;}rejoined=true;reconn=null;room.players=[];
-   RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),cty:myCty(),char:onlineChar(),tok:netTok});$('reconText').textContent='Conectado. Volviendo a la sala…';}
+   RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),cty:myCty(),char:onlineChar(),tok:netTok,fc:myFc()});$('reconText').textContent='Conectado. Volviendo a la sala…';}
   catch(err){if(!reconn||r.cancel)return;if(r.tries>=5){reconn=null;leaveRoom('No se pudo volver a la sala '+code+'. Puede que el anfitrión la haya cerrado.');}else setTimeout(attempt,2500);}};
  attempt();}
 function cancelReconnect(){if(reconn)reconn.cancel=true;reconn=null;leaveRoom();}
@@ -3782,6 +3834,9 @@ $('reconCancel').addEventListener('click',cancelReconnect);
 const room={players:[],level:0,chaser:'nivel',practice:false,diff:'medio',started:false,hostAlias:''};
 const myAlias=()=>{const p=RRConfig.active();return p?p.alias:'Invitado';};
 const myCty=()=>{const p=RRConfig.active();return p&&cleanCty(p.country)||null;};
+/* código de amigo de la cuenta propia: viaja en la sala para poder agregar al jugador como amigo desde la lobby */
+const myFc=()=>{const p=RRConfig.active();return p?RRConfig.friendCode(p.id):null;};
+const cleanFc=c=>typeof c==='string'&&/^[A-HJ-NP-Z2-9]{6}$/.test(c)?c:null;
 const myFav=()=>{const p=RRConfig.active();return p&&owns(p.fav)?p.fav:2;};
 // ficha por navegador: si el mismo navegador entra otra vez a la sala, reemplaza su entrada en vez de sumar otra
 const netTok=(()=>{let t=null;try{t=localStorage.getItem('rrr.netTok');if(!t||!/^[a-z0-9]{8,24}$/.test(t)){t=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,16);localStorage.setItem('rrr.netTok',t);}}catch(e){t=t||Math.random().toString(36).slice(2,14);}return t;})();
@@ -3813,7 +3868,7 @@ function renderOnlineLevels(){$('onLvlGrid').innerHTML=LEVELS.map((l,i)=>lvCardH
 function renderOnline(){$('onlineWho').textContent=myAlias();$('onlineNote').textContent='';renderOnlineLevels();setHubPane('online','lobby');renderOnRoster();}
 $('onlineBack').addEventListener('click',goBack);
 $('onCreate').addEventListener('click',async()=>{$('onlineNote').textContent='Creando sala…';
- try{const code=await RRNet.host();Object.assign(room,{players:[{id:'host',alias:myAlias(),cty:myCty(),char:onlineChar(),ready:true}],level:levelIdx,chaser:'nivel',practice:false,diff:diffKey,started:false,hostAlias:myAlias()});
+ try{const code=await RRNet.host();Object.assign(room,{players:[{id:'host',alias:myAlias(),cty:myCty(),char:onlineChar(),ready:true,fc:myFc()}],level:levelIdx,chaser:'nivel',practice:false,diff:diffKey,started:false,hostAlias:myAlias()});
   show('room');setHubPane('room','lobby');renderRoom();$('roomNote').textContent='Sala '+code+' creada. Pásales el código a tus amigos.';}
  catch(err){$('onlineNote').textContent=err.message||String(err);}});
 /* unirse a una sala (por código o por invitación de un amigo): pantalla de carga hasta que llega la lista de la sala */
@@ -3829,7 +3884,7 @@ async function joinRoom(code,from){code=RRNet.normCode(code);if(joinTry)return;
  RRNet.on('status',m=>{if(joinTry===t)$('joinText').textContent=m;});
  try{await RRNet.join(code);if(joinTry!==t)return;room.players=[];room.started=false;rejoined=false;
   $('joinText').textContent='Conectado. Esperando al anfitrión…';
-  RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),cty:myCty(),char:onlineChar(),tok:netTok});
+  RRNet.toHost({t:'hello',v:RRNet.VERSION,alias:myAlias(),cty:myCty(),char:onlineChar(),tok:netTok,fc:myFc()});
   t.to=setTimeout(()=>joinFail(t,'El anfitrión no respondió. Prueba de nuevo.'),20000);}
  catch(err){joinFail(t,err.message||String(err));}}
 function joinDone(){if(!joinTry)return;clearTimeout(joinTry.to);joinTry=null;joinAnim(false);}
@@ -3839,8 +3894,11 @@ $('codeIn').addEventListener('input',e=>{e.target.value=RRNet.normCode(e.target.
 let leavingRoom=false;
 function leaveRoom(msg){if(joinTry){joinFail(joinTry,msg||'No se pudo entrar a la sala.');return;}leavingRoom=true;if(reconn){reconn.cancel=true;reconn=null;}confirmCtx=null;rejoined=false;RRVoice.disable();vozSent='';RRNet.leave();leavingRoom=false;room.players=[];room.started=false;netMenu=false;for(const k in netIns)delete netIns[k];for(const k in clientIn.c)clientIn.c[k]=0;chickens=[];P=null;meIdx=0;renderOnline();show('online');if(msg)$('onlineNote').textContent=msg;}
 $('roomLeave').addEventListener('click',()=>leaveRoom());
+$('roomPlayers').addEventListener('click',e=>{const f=e.target.closest('[data-fadd]'),m=e.target.closest('[data-mute]');
+ if(f){const r=RRAmigos.request((f.dataset.fname||'Jugador')+'#'+f.dataset.fadd);$('roomNote').textContent=r.msg;renderRoom();}
+ else if(m){const id=m.dataset.mute;RRVoice.setMuted(id,!RRVoice.isMuted(id));renderRoom();}});
 $('roomCopy').addEventListener('click',()=>{const c=RRNet.code||'';if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>{$('roomNote').textContent='Código '+c+' copiado.';}).catch(()=>{$('roomNote').textContent='Código: '+c;});});
-function lobbyMsg(){return{t:'lobby',players:room.players.map(p=>({id:p.id,alias:p.alias,cty:p.cty||null,char:p.char,ready:p.ready,v:p.voz?1:0,m:p.mic===false?0:1})),level:room.level,chaser:room.chaser,practice:room.practice,diff:room.diff,started:room.started};}
+function lobbyMsg(){return{t:'lobby',players:room.players.map(p=>({id:p.id,alias:p.alias,cty:p.cty||null,char:p.char,ready:p.ready,v:p.voz?1:0,m:p.mic===false?0:1,fc:p.fc||null})),level:room.level,chaser:room.chaser,practice:room.practice,diff:room.diff,started:room.started};}
 function broadcastLobby(){if(netRole()!=='host')return;RRNet.broadcast(lobbyMsg());if(curPanel==='room')renderRoom();voiceRoster();}
 function freeChar(want){const used=new Set(room.players.map(p=>p.char));if(!used.has(want))return want;for(const k of[...FREE_BIRDS,...DEFS.keys()])if(!used.has(k))return k;return want;}
 function uniqueAlias(a){let n=a,k=2;while(room.players.some(p=>p.alias.toLowerCase()===n.toLowerCase()))n=a.slice(0,13)+' '+(k++);return n;}
@@ -3851,7 +3909,7 @@ function hostMsg(id,d){
   // el mismo navegador reconectando: se quita la entrada vieja antes de aceptar la nueva
   if(tok)for(const q of room.players.filter(q=>q.tok===tok&&q.id!==id)){RRNet.kick(q.id);removePlayer(q.id);}
   if(room.players.some(p=>p.id===id))return;if(room.players.length>=RRNet.MAX_PLAYERS){RRNet.send(id,{t:'full'});return;}
-  const ch=freeChar(intIn(d.char,0,DEFS.length-1)??2);room.players.push({id,alias:uniqueAlias(cleanNetAlias(d.alias)),cty:cleanCty(d.cty),char:ch,ready:false,tok});
+  const ch=freeChar(intIn(d.char,0,DEFS.length-1)??2);room.players.push({id,alias:uniqueAlias(cleanNetAlias(d.alias)),cty:cleanCty(d.cty),char:ch,ready:false,tok,fc:cleanFc(d.fc)});
   RRNet.send(id,{t:'welcome',id,hostAlias:room.hostAlias});broadcastLobby();return;}
  const p=room.players.find(q=>q.id===id);if(!p)return;
  if(d.t==='pick'){const ch=intIn(d.char,0,DEFS.length-1);if(ch!==null&&!room.players.some(q=>q!==p&&q.char===ch)){p.char=ch;p.ready=false;}broadcastLobby();}
@@ -3885,7 +3943,7 @@ RRNet.on('hostLost',()=>{if(joinTry){joinFail(joinTry,'Se cortó la conexión co
 RRNet.on('error',msg=>{if(curPanel==='room')$('roomNote').textContent=msg;});
 function clientMsg(d){switch(d.t){
  case 'welcome':room.hostAlias=cleanNetAlias(d.hostAlias);break;
- case 'lobby':if(!Array.isArray(d.players))return;room.players=d.players.slice(0,6).map(p=>({id:String(p.id),alias:cleanNetAlias(p.alias),cty:cleanCty(p.cty),char:intIn(p.char,0,DEFS.length-1)??2,ready:!!p.ready,voz:!!p.v,mic:p.m!==0}));
+ case 'lobby':if(!Array.isArray(d.players))return;room.players=d.players.slice(0,6).map(p=>({id:String(p.id),alias:cleanNetAlias(p.alias),cty:cleanCty(p.cty),char:intIn(p.char,0,DEFS.length-1)??2,ready:!!p.ready,voz:!!p.v,mic:p.m!==0,fc:cleanFc(p.fc)}));
   room.level=intIn(d.level,0,LEVELS.length-1)??0;room.chaser=typeof d.chaser==='string'?d.chaser:'nivel';room.practice=!!d.practice;room.diff=DIFF[d.diff]?d.diff:'medio';
   if(rejoined){rejoined=false;toRoomLocal('Volviste a la sala'+(d.started?': hay una partida en curso, entrarás cuando termine.':'.'));voiceRoster();break;}
   joinDone();if(state==='menu'&&curPanel!=='room')show('room');if(curPanel==='room')renderRoom();voiceRoster();break;
@@ -3905,7 +3963,11 @@ function renderRoom(){$('roomPlayers').dataset.n=Math.max(1,room.players.length)
  const ul=$('roomPlayers');ul.textContent='';const myId=host?'host':RRNet.myId;
  room.players.forEach((p,i)=>{const li=document.createElement('li');li.className='ped rstage';li.style.setProperty('--pc',PCOLORS[i]);li.dataset.pid=p.id;
   const me=p.id===myId,ready=p.ready||p.id==='host',isHost=p.id==='host';
-  li.innerHTML=`<div class="pedtag"><b>${isHost?'Host':'J'+(i+1)}</b>${flagHtml(p.cty)}${esc(p.alias)}${me?' (tú)':''}</div><div class="pedbird"><canvas data-bird="${p.char}" data-key="rs${i}" data-face="${i%2?-1:1}"></canvas></div><i class="pedbase" aria-hidden="true"></i><div class="pedname">${esc(DEFS[p.char].name)}<small class="st${ready?' ok':''}">${isHost?'anfitrión':ready?'listo':'eligiendo'}</small></div>${p.voz?`<span class="vbadge" title="${p.mic===false?'Chat de voz con el micrófono silenciado':'Chat de voz activado'}">${p.mic===false?'🔇':'🎧'}</span>`:''}`;
+  // acciones: agregar como amigo (si trae su código) y silenciar su voz solo para mí
+  const pid=RRNet.peerIdOf(p.id),isF=!!p.fc&&RRAmigos.lists().friends.some(f=>f.code===p.fc);
+  const acts=(!me&&p.fc?(isF?'<span class="pfr">✓ Ya es tu amigo</span>':`<button type="button" class="alt" data-fadd="${esc(p.fc)}" data-fname="${esc(p.alias)}">＋ Agregar amigo</button>`):'')+
+    (!me&&pid&&p.voz?`<button type="button" class="alt" data-mute="${esc(pid)}">${RRVoice.isMuted(pid)?'🔊 Escuchar':'🔇 Silenciar'}</button>`:'');
+  li.innerHTML=`<div class="pedtag"><b>${isHost?'Host':'J'+(i+1)}</b>${flagHtml(p.cty)}${esc(p.alias)}${me?' (tú)':''}</div><div class="pedbird"><canvas data-bird="${p.char}" data-key="rs${i}" data-face="${i%2?-1:1}"></canvas></div><i class="pedbase" aria-hidden="true"></i><div class="pedname">${esc(DEFS[p.char].name)}<small class="st${ready?' ok':''}">${isHost?'anfitrión':ready?'listo':'eligiendo'}</small></div>${p.voz?`<span class="vbadge" title="${p.mic===false?'Chat de voz con el micrófono silenciado':'Chat de voz activado'}">${p.mic===false?'🔇':'🎧'}</span>`:''}${acts?`<div class="pacts">${acts}</div>`:''}`;
   ul.append(li);});
  const meRoom=room.players.find(p=>p.id===myId);$('roomShowCv').dataset.bird=meRoom?meRoom.char:2;
  $('roomSum').innerHTML=`<span>${esc(LEVELS[room.level].sub)} · ${esc(LEVELS[room.level].name)}</span><span>${room.players.length} jugador${room.players.length===1?'':'es'}</span>`;

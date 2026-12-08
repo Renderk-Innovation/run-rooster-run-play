@@ -176,6 +176,9 @@ addEventListener('keydown',e=>{
  if(ctrl&&c==='KeyY'){e.preventDefault();doRedo();return;}
  if(ctrl&&c==='KeyS'){e.preventDefault();save();return;}
  if(ctrl&&c==='KeyD'){e.preventDefault();dup();return;}
+ if(ctrl&&c==='KeyC'){e.preventDefault();copy();return;}
+ if(ctrl&&c==='KeyX'){e.preventDefault();cut();return;}
+ if(ctrl&&c==='KeyV'){e.preventDefault();paste();return;}
  if(c==='Escape'){if(placing){placing=null;renderPalette();}else{sel=null;renderProps();}return;}
  if(c==='Delete'||c==='Backspace'){e.preventDefault();del();return;}
  if(c.startsWith('Arrow')&&sel){e.preventDefault();const o=selObj(),K=KIND[sel.k],r=K.get(o),s=(grid>1?grid:1)*big;
@@ -201,6 +204,15 @@ function del(){if(!sel)return;const K=KIND[sel.k];if(K.one)return toast(K.name+'
  K.list(L()).splice(sel.i,1);sel=null;commit();}
 function dup(){if(!sel)return;const K=KIND[sel.k];if(K.one)return toast(K.name+' es una pieza única del nivel');
  const arr=K.list(L()),o=JSON.parse(JSON.stringify(arr[sel.i])),r=K.get(o);r.x+=grid>1?grid*3:30;K.set(o,r);arr.splice(sel.i+1,0,o);sel={k:sel.k,i:sel.i+1};commit();}
+/* portapapeles de piezas: Ctrl+C / Ctrl+X / Ctrl+V (también entre subniveles, si la pieza existe en el destino) */
+let clip=null;
+function copy(){if(!sel)return toast('Selecciona una pieza para copiarla');const K=KIND[sel.k];if(K.one)return toast(K.name+' es una pieza única: no se copia');
+ clip={k:sel.k,o:JSON.parse(JSON.stringify(selObj()))};toast('Copiado: '+K.name+' · Ctrl+V la pega donde está el ratón');}
+function cut(){if(!sel)return toast('Selecciona una pieza para cortarla');const K=KIND[sel.k];if(K.one)return toast(K.name+' es una pieza única: no se corta');copy();del();toast('Cortado: '+K.name+' · Ctrl+V la pega');}
+function paste(){if(!clip)return toast('No hay nada copiado');const K=KIND[clip.k],arr=K&&K.list(L());if(!arr)return toast('Esa pieza no existe en este subnivel');
+ const o=JSON.parse(JSON.stringify(clip.o)),r=K.get(o);
+ let q=mouse.in?{...r,x:snapV(mouse.x-r.w/2),y:snapV(mouse.y-r.h/2)}:{...r,x:r.x+(grid>1?grid*3:30),y:r.y+(grid>1?grid*3:30)};
+ q=magnetize(q);K.set(o,q);arr.push(o);sel={k:clip.k,i:arr.length-1};commit();}
 function order(d){if(!sel)return;const arr=KIND[sel.k].list(L()),j=sel.i+d;if(j<0||j>=arr.length)return;[arr[sel.i],arr[j]]=[arr[j],arr[sel.i]];sel.i=j;commit();
  toast(d>0?'Se dibuja más adelante (encima)':'Se dibuja más atrás (debajo)');}
 function place(x,y,keep){const T=placing,Lv=L(),K=KIND[T.k];const o=JSON.parse(JSON.stringify(T.make()));const arr=K.list(Lv);
@@ -336,9 +348,9 @@ function fieldHtml(path,key,v,lbl){const id='f_'+path.join('_');const L0='<label
  if(Array.isArray(v)&&v.every(x=>typeof x==='string'))return L0+'<textarea id="'+id+'" data-p="'+path.join('.')+'" data-lines="1" rows="'+Math.max(2,v.length)+'">'+esc(v.join('\n'))+'</textarea>';
  return L0+'<input type="text" class="json" id="'+id+'" data-p="'+path.join('.')+'" data-json="1" value="'+esc(JSON.stringify(v))+'">';}
 function renderProps(){const box=$('edProps');
- if(!sel){const Lv=L();const keys=['name','x0','x1','top','pan','chaser','music','scen','safeFalls','rain','need','notas'];
+ if(!sel){const Lv=L();const keys=['name','x0','x1','top','pan','chaser','gap','chase','music','scen','safeFalls','rain','need','notas'];
   box.innerHTML='<h3>Subnivel '+esc(Lv.sub)+'</h3><p class="hint">Nada seleccionado: estas son las propiedades del nivel. Haz clic en una pieza para editarla.</p><div class="fields">'+
-   keys.filter(k=>k in Lv).map(k=>fieldHtml(['L',k],k,Lv[k])).join('')+'</div>'+
+   keys.map(k=>fieldHtml(['L',k],k,Lv[k]!==undefined?Lv[k]:({gap:2600,chase:1,rain:false,safeFalls:false,need:[]})[k]??'')).join('')+'</div>'+'<p class="hint">gap: distancia inicial del perseguidor (por defecto 2600; la dificultad la multiplica). chase: velocidad del perseguidor (1 = normal).</p>'+
    '<p class="hint">Piezas: '+kindsFor(Lv).map(K=>{const n=K.list(Lv).length;return n&&!K.one?K.name+' '+n:'';}).filter(Boolean).join(' · ')+'</p>';return;}
  const K=KIND[sel.k],o=selObj();if(!o){box.innerHTML='';return;}
  let h='<h3>'+esc(K.name)+(K.one?'':' <small>#'+(sel.i+1)+' de '+K.list(L()).length+'</small>')+'</h3><div class="fields">';
@@ -420,7 +432,7 @@ body.edTesting #edUI>:not(#edBackBtn):not(#edToast){display:none}#edBackBtn{disp
 <p><b>Rueda</b> o <b>+ / −</b>: zoom · <b>WASD</b>: mover la vista</p>
 <p><b>Flechas</b>: mover la pieza un paso de rejilla (<b>Mayús</b> ×10)</p>
 <p><b>Alt</b> mientras arrastras: sin rejilla ni imán</p>
-<p><b>Ctrl+D</b> duplicar · <b>Supr</b> borrar · <b>Ctrl+clic</b> duplica y arrastra</p>
+<p><b>Ctrl+D</b> duplicar · <b>Ctrl+C / X / V</b> copiar, cortar y pegar · <b>Supr</b> borrar · <b>Ctrl+clic</b> duplica y arrastra</p>
 <p><b>Ctrl+Z / Ctrl+Y</b> deshacer / rehacer</p>
 <p><b>G</b> rejilla 1 / 10 / 35 · <b>M</b> imán · <b>R</b> ruta IA · <b>L</b> nombres</p>
 <p><b>F</b> centrar la pieza · <b>Esc</b> deseleccionar</p>

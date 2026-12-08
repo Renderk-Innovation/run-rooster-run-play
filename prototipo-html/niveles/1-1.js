@@ -25,15 +25,15 @@
     {"x":699,"y":-77,"w":363,"h":77,"t":"wood","art":"ponederos4"},
     {"x":790,"y":-161,"w":272,"h":84,"t":"wood","art":"ponederos3"},
     {"x":881,"y":-245,"w":181,"h":84,"t":"wood","art":"ponederos2"},
-    {"x":1202,"y":-457,"w":259,"h":16,"t":"wood","art":"repisa"},
-    {"x":1283,"y":-671,"w":1394,"h":24,"t":"beam","art":"viga"},
+    {"x":1202,"y":-427,"w":259,"h":16,"t":"wood","art":"repisa"},
+    {"x":1349,"y":-700,"w":1394,"h":24,"t":"beam","art":"viga"},
     {"x":1461,"y":-566,"w":147,"h":12,"t":"wood","art":"percha"},
     {"x":1880,"y":-538,"w":119,"h":12,"t":"wood","art":"percha"},
     {"x":1999,"y":-230,"w":62,"h":230,"t":"hay","art":"paca_col"},
     {"x":2195,"y":-49,"w":168,"h":49,"t":"crate","art":"comedero"},
     {"x":2391,"y":-70,"w":70,"h":70,"t":"crate","art":"caja"},
     {"x":2391,"y":-140,"w":70,"h":70,"t":"crate","art":"caja"},
-    {"x":2775,"y":-105,"w":77,"h":105,"t":"crate","art":"bebedero"},
+    {"x":2873,"y":-100,"w":77,"h":105,"t":"crate","art":"bebedero"},
     {"x":2992,"y":-426,"w":440,"h":22,"t":"beam","art":"viga"},
     {"x":3125,"y":-126,"w":133,"h":126,"t":"hay","art":"paca_col"}
   ],
@@ -44,7 +44,7 @@
   ],
   "bales":[],
   "ladders":[
-    {"x":1237,"y":-735,"w":42,"h":278}
+    {"x":1300,"y":-700,"w":40,"h":273}
   ],
   "gates":[
     {"x":432,"y":-279,"w":18,"h":279,"levers":[]}
@@ -74,7 +74,7 @@
   "spawnC":{"x":60,"y":0},
   "calf":null,
   "fauna":[
-    {"kind":"fara","x":1560,"y":-671,"sleep":true,"top":true}
+    {"kind":"fara","x":1560,"y":-691,"sleep":true,"top":true}
   ],
   "rain":false,
   "sub":"1.1",
@@ -85,8 +85,7 @@
   ],
   "cps":[
     {"x":118,"y":0,"w":90},
-    {"x":1415,"y":-457,"w":80},
-    {"x":2915,"y":0,"w":60}
+    {"x":1703,"y":-482,"w":80}
   ],
   "goal":{"x":3535,"y":0,"door":true},
   "route":[
@@ -123,14 +122,14 @@
     {"x":3290,"y":0},
     {"x":3535,"y":0}
   ],
-  "g11":{"cage":{"x":63,"y":-279,"w":377,"h":279},"win":{"x":2461,"y":-608,"w":112,"h":126},"pit":{"x":1524,"w":475},"loose":[{"x":1036,"y":-245,"w":58,"h":14}],"pull":{"x":1096,"w":104,"y0":-238,"y1":-454,"top":-672,"bar":[1060,1236,-700]},"cw":{"top":-640,"bar":[2560,2800,-668],"A":{"x":2580,"w":70,"y0":-14,"y1":-503},"B":{"x":2691,"w":84,"y0":-110,"y1":-21}},"lever":{"x":2594,"y":-538},"sack":{"px":1831,"py":-671,"len":300,"amp":0.55,"period":3.2},"lamp":{"x":2517,"y":-524,"len":640,"half":0.15,"sweep":0.436,"period":6},"covers":[{"x":2195,"y":-49,"w":168,"h":49},{"x":2391,"y":-140,"w":70,"h":140}],"hook":{"x":3300,"w":76,"h":60,"y0":-280,"y1":-74},"cat":{"x0":3005,"x1":3420,"y":-426,"cy":-426},"rake":{"x":3420,"w":50},"perches":[{"x":1461,"y":-566,"w":147,"top":-671},{"x":1880,"y":-538,"w":119,"top":-900}],"items":[{"kind":"huevo","x":671,"y":-40},{"kind":"pluma","x":1817,"y":-712},{"kind":"pluma","x":2062,"y":-712},{"kind":"pluma","x":2419,"y":-712}],"lamps":[[370,-770,"t"],[1100,-770,"t"],[1838,-790,"t"],[3280,-770,"t"],[690,-420,"p"],[2140,-300,"p"],[2960,-300,"p"]],"amb":[["gallina_pico",150,0,46],["pollito_a",215,0,24],["pollito_a",262,0,22]],"deco":[["balde",2858,-40,30],["charco",2852,-10,98]],"nest5":{"x":3125,"w":133,"y":-126}},
+  "g11":{"cage":{"x":60,"y":-279,"w":377,"h":279},"win":{"x":2461,"y":-608,"w":112,"h":126},"pit":{"x":1524,"w":475},"loose":[{"x":1062,"y":-245,"w":58,"h":14}],"pull":{"x":1126,"w":104,"y0":-278,"y1":-494,"top":-712,"bar":[1090,1266,-740]},"cw":{"top":-640,"bar":[2560,2800,-668],"A":{"x":2580,"w":70,"y0":-14,"y1":-503},"B":{"x":2690,"w":84,"y0":-210,"y1":-121}},"lever":{"x":2594,"y":-538},"sack":{"px":1831,"py":-671,"len":300,"amp":0.55,"period":3.2},"lamp":{"x":2517,"y":-524,"len":640,"half":0.15,"sweep":0.436,"period":6},"covers":[{"x":2195,"y":-49,"w":168,"h":49},{"x":2391,"y":-140,"w":70,"h":140}],"hook":{"x":3300,"w":76,"h":60,"y0":-280,"y1":-74},"cat":{"x0":3005,"x1":3420,"y":-426,"cy":-426},"rake":{"x":3420,"w":50},"perches":[{"x":1461,"y":-566,"w":147,"top":-671},{"x":1880,"y":-538,"w":119,"top":-900}],"items":[{"kind":"huevo","x":671,"y":-40},{"kind":"pluma","x":1816,"y":-732},{"kind":"pluma","x":2062,"y":-732},{"kind":"pluma","x":2419,"y":-732}],"lamps":[[366,-900,"t"],[1100,-900,"t"],[1838,-910,"t"],[3280,-770,"t"],[690,-420,"p"],[2140,-300,"p"],[2960,-300,"p"]],"amb":[["gallina_pico",170,0,46],["pollito_a",215,0,24],["pollito_a",262,0,22]],"deco":[["balde",3150,-146,30],["charco",2852,-10,98],["monticulo",1524,90,220],["monticulo",1744,90,250],["monticulo",1506,120,238],["monticulo",1738,140,256]],"nest5":{"x":3125,"w":133,"y":-126}},
   "signs":[
     {"x":250,"y":-400,"t":["¡Escapen de la jaula!","Sparky hackea el pestillo eléctrico (o ganzúa, granada…)","Sin habilidad: súbanse a la caja y golpeen la caja eléctrica a la vez"]},
     {"x":880,"y":-380,"t":["Ponederos: el tablón flojo tiembla y cae","Polea: los de encima se anclan (S) y jalan (W) para subir"]},
     {"x":1330,"y":-820,"t":["Viga alta: 3 plumas doradas","No despierten a Fara…"]},
     {"x":1760,"y":-140,"t":["¡Cuidado con el saco!","Si caen al pajar vuelven al nido"]},
     {"x":2290,"y":-330,"t":["La linterna de Don Ramiro se apaga un momento en cada barrido:","crucen entonces o escóndanse tras el comedero, las cajas o el barril"]},
-    {"x":2640,"y":-700,"t":["Contrapeso: el grupo en B sube a Nugget en A","Palanca arriba = contraventana cerrada 8 s"]},
+    {"x":2660,"y":-760,"t":["Contrapeso: el grupo en B sube a Nugget en A","Palanca arriba = contraventana cerrada 8 s"]},
     {"x":3200,"y":-560,"t":["Zarpas salta sobre el ave más alta","La paca móvil pide 2 aves (o Rocko)"]},
     {"x":3480,"y":-300,"t":["Lleguen a la pila de heno: se abre la trampilla","¡y Doña Clemencia acelera!"]}
   ]

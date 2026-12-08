@@ -8,8 +8,8 @@ const save=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}}
 
 /* ---------- controles ---------- */
 const KEY_ACTIONS=[['l','Izquierda'],['r','Derecha'],['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['hit','Golpear'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente']];
-const SYS_ACTIONS=[['pause','Pausa'],['nest','Volver al nido'],['voice','Chat de voz: silenciar o activar micrófono'],['ready','Empezar / estoy listo (en la selección)']];
-const PAD_ACTIONS=[['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['hit','Golpear'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente'],['nest','Volver al nido'],['pause','Pausa']];
+const SYS_ACTIONS=[['pause','Pausa'],['voice','Chat de voz: silenciar o activar micrófono'],['ready','Empezar / estoy listo (en la selección)']];
+const PAD_ACTIONS=[['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['hit','Golpear'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente'],['pause','Pausa']];
 const DEF={
  video:{res:'auto',aspect:'libre',full:false,shake:true,light:'high'},
  audio:{master:.8,music:.7,sfx:.8,heart:.9,voice:.9},
