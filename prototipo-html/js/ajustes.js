@@ -56,10 +56,20 @@ async function createProfile(alias,pin,fav,country){alias=cleanAlias(alias);cons
  profiles.push(p);activeId=p.id;persist();return p;}
 async function selectProfile(id,pin){const p=profiles.find(q=>q.id===id);if(!p)throw new Error('Perfil no encontrado.');
  if(p.pin&&(await hashPin(pin||''))!==p.pin)throw new Error('PIN incorrecto.');activeId=id;persist();return p;}
+/* cuenta de Google o Facebook (RRAuth): la misma cuenta vuelve siempre al mismo perfil, sin PIN (ya la protege el proveedor).
+   Solo se guarda el proveedor y su id de usuario; el alias se propone a partir del nombre y se puede cambiar. */
+const cleanAuth=a=>a&&/^(google|facebook)$/.test(a.provider)&&typeof a.uid==='string'&&/^[\w-]{6,128}$/.test(a.uid)?{provider:a.provider,uid:a.uid}:null;
+function aliasFrom(name){let base=cleanAlias(String(name||'').normalize('NFC').replace(/[^\p{L}\p{N} _.\-]/gu,'')).slice(0,16).trim();
+ if(base.length<3)base='Gallina';
+ let a=base,n=2;while(aliasError(a)){const suf=String(n++);a=base.slice(0,16-suf.length).trim()+suf;if(n>999)break;}return a;}
+function socialProfile(info,country){const au=cleanAuth(info);if(!au)throw new Error('Cuenta no válida.');
+ let p=profiles.find(q=>q.auth&&q.auth.provider===au.provider&&q.auth.uid===au.uid);const isNew=!p;
+ if(!p){p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),alias:aliasFrom(info.name),fav:2,country:cleanCountry(country),code:newFriendCode(),pin:null,auth:au,created:Date.now()};profiles.push(p);}
+ activeId=p.id;persist();return{profile:p,isNew};}
 function removeProfile(id){profiles=profiles.filter(p=>p.id!==id);if(activeId===id)activeId=null;persist();}
 function updateProfile(id,ch){const p=profiles.find(q=>q.id===id);if(!p)return;if(ch.alias!==undefined){const a=cleanAlias(ch.alias);if(a.toLowerCase()!==p.alias.toLowerCase()){const e=aliasError(a);if(e)throw new Error(e);}p.alias=a;}if(ch.fav!==undefined)p.fav=ch.fav|0;if(ch.country!==undefined)p.country=cleanCountry(ch.country);persist();}
 const active=()=>profiles.find(p=>p.id===activeId)||null;
 
 window.RRConfig={settings,saveSettings,resetSection,KEY_ACTIONS,SYS_ACTIONS,PAD_ACTIONS,keyLabel,padLabel,hasKey,
- profiles:()=>profiles.slice(),active,createProfile,selectProfile,removeProfile,updateProfile,aliasError,cleanAlias,cleanCountry,friendCode};
+ profiles:()=>profiles.slice(),active,createProfile,selectProfile,socialProfile,removeProfile,updateProfile,aliasError,cleanAlias,cleanCountry,friendCode};
 })();

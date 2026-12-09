@@ -3,6 +3,9 @@
    público de PeerJS que usan las salas; los datos van directo entre los dos equipos (WebRTC).
    - Se busca a alguien por su nombre de usuario completo (alias#CÓDIGO): sin servidor no hay índice de alias.
    - Si el otro está desconectado, la solicitud o el mensaje quedan en cola y se entregan cuando ambos estén en línea.
+   - Identidad: cada cuenta tiene un par de claves ECDSA P-256 (guardado en este navegador). Al conectar, cada lado
+     firma un reto aleatorio del otro. La primera vez se guarda la clave pública del amigo y desde entonces solo se
+     acepta esa clave: quien ocupe el código de otro en el servidor de PeerJS no puede hacerse pasar por él.
    - Limitación conocida (igual que en las salas): dos amigos conectados pueden ver la IP del otro. */
 'use strict';
 (function(){
@@ -14,7 +17,7 @@ function lib(){if(window.Peer)return Promise.resolve();
  if(!libP)libP=(window.RRNet?RRNet.warm():Promise.resolve()).then(()=>{if(!window.Peer){libP=null;throw new Error('net');}});
  return libP;}
 
-const st={me:null,peer:null,status:'off',err:'',conns:new Map(),dialing:new Map(),data:null,timer:0,handlers:{}};
+const st={keys:null,me:null,peer:null,status:'off',err:'',conns:new Map(),dialing:new Map(),data:null,timer:0,handlers:{}};
 const emit=(t,...a)=>{const f=st.handlers[t];if(f)try{f(...a);}catch(e){console.error(e);}};
 const cleanName=n=>String(n==null?'':n).replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,16)||'Jugador';
 const cleanCty=c=>typeof c==='string'&&/^[a-z]{2}$/.test(c)?c:null;
@@ -30,15 +33,49 @@ function load(){let d=null;try{d=JSON.parse(localStorage.getItem(key())||'null')
 function save(){if(!st.me||!st.data)return;try{localStorage.setItem(key(),JSON.stringify(st.data));}catch(e){}emit('change');}
 const D=()=>st.data||(st.data=blank());
 
+/* ---- identidad: claves por cuenta y prueba de que el otro es quien dice ---- */
+const ALG={name:'ECDSA',namedCurve:'P-256'},SIG={name:'ECDSA',hash:'SHA-256'};
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const cleanPub=k=>k&&typeof k==='object'&&k.kty==='EC'&&k.crv==='P-256'&&typeof k.x==='string'&&typeof k.y==='string'&&k.x.length<64&&k.y.length<64?{kty:'EC',crv:'P-256',x:k.x,y:k.y}:null;
+const samePub=(a,b)=>!!a&&!!b&&a.x===b.x&&a.y===b.y;
+async function myKeys(id){const k='rrr.amigos.clave.'+id;let j=null;try{j=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
+ try{if(j&&j.priv&&j.pub)return{pub:cleanPub(j.pub),priv:await crypto.subtle.importKey('jwk',j.priv,ALG,false,['sign'])};}catch(e){}
+ const pair=await crypto.subtle.generateKey(ALG,true,['sign','verify']);
+ const pub=cleanPub(await crypto.subtle.exportKey('jwk',pair.publicKey)),priv=await crypto.subtle.exportKey('jwk',pair.privateKey);
+ try{localStorage.setItem(k,JSON.stringify({pub,priv}));}catch(e){}return{pub,priv:pair.privateKey};}
+const nonce=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return b64(a);};
+const challenge=(n,signer,verifier)=>new TextEncoder().encode('rrr-amigo-v2|'+n+'|'+signer+'|'+verifier);
+// clave guardada de ese código (amigo, solicitud recibida o enviada)
+function knownPub(code){const d=D();for(const k of['friends','inc','out'])if(d[k][code]&&d[k][code].pub)return d[k][code].pub;return null;}
+function rememberPub(code,pub){const d=D();let ch=false;for(const k of['friends','inc','out'])if(d[k][code]&&!d[k][code].pub){d[k][code].pub=pub;ch=true;}if(ch)save();}
+const spoofSeen=new Map();
+function reject(conn,code,name){try{conn.close();}catch(e){}if(st.conns.get(code)===conn)st.conns.delete(code);st.dialing.delete(code);
+ console.warn('[amigos] clave distinta para',code,'— conexión rechazada');const now=Date.now();if(now-(spoofSeen.get(code)||0)>120000){spoofSeen.set(code,now);emit('notify',{kind:'spoof',code,name:name||code});}emit('change');}
+async function onHello(conn,code,m){const pub=cleanPub(m.pub);if(!pub||typeof m.nonce!=='string'||m.nonce.length>40)throw new Error('hola sin clave');
+ const known=knownPub(code);if(known&&!samePub(known,pub)){const d=D(),e=d.friends[code]||d.inc[code]||d.out[code];reject(conn,code,e&&e.name);throw new Error('clave');}
+ conn.peerPub=pub;conn.peerKey=await crypto.subtle.importKey('jwk',pub,ALG,false,['verify']);
+ const sig=await crypto.subtle.sign(SIG,st.keys.priv,challenge(m.nonce,st.me.code,code));if(conn.open)try{conn.send({t:'proof',sig:b64(sig)});}catch(e){}}
+async function onProof(conn,code,m){if(!conn.helloP||typeof m.sig!=='string'||m.sig.length>200)return;await conn.helloP;
+ const ok=await crypto.subtle.verify(SIG,conn.peerKey,unb64(m.sig),challenge(conn.myNonce,code,st.me.code));
+ if(!ok){reject(conn,code);return;}
+ conn.verified=true;rememberPub(code,conn.peerPub);
+ const old=st.conns.get(code);if(old&&old!==conn&&old.open)try{old.close();}catch(e){}
+ st.conns.set(code,conn);st.dialing.delete(code);flush(code);emit('change');}
+
 /* ---- conexiones ---- */
-const isOnline=code=>{const c=st.conns.get(code);return!!(c&&c.open);};
+const isOnline=code=>{const c=st.conns.get(code);return!!(c&&c.open&&c.verified);};
 function setStatus(s,err){st.status=s;st.err=err||'';emit('change');}
-function hello(){return{t:'hi',v:1,name:st.me.name,cty:st.me.cty||null,fav:st.me.fav|0};}
+function hello(conn){conn.myNonce=nonce();return{t:'hi',v:2,name:st.me.name,cty:st.me.cty||null,fav:st.me.fav|0,pub:st.keys.pub,nonce:conn.myNonce};}
 function setup(conn,code){let bucket=RATE,last=Date.now();
- conn.on('open',()=>{const old=st.conns.get(code);if(old&&old!==conn&&old.open)try{old.close();}catch(e){}st.conns.set(code,conn);st.dialing.delete(code);try{conn.send(hello());}catch(e){}flush(code);emit('change');});
+ conn.on('open',()=>{try{conn.send(hello(conn));}catch(e){}}); // la conexión cuenta como en línea al verificar la firma (onProof)
  conn.seen=Date.now();
  conn.on('data',m=>{const now=Date.now();conn.seen=now;bucket=Math.min(RATE,bucket+(now-last)/10000*RATE);last=now;if(bucket<1)return;bucket--;
-  if(!m||typeof m!=='object'||typeof m.t!=='string')return;try{handle(code,m);}catch(e){console.warn('[amigos]',e);}});
+  if(!m||typeof m!=='object'||typeof m.t!=='string')return;
+  if(m.t==='hi'){if(conn.helloP)return;conn.lastHi=m;conn.helloP=onHello(conn,code,m);conn.helloP.catch(e=>{if(e.message!=='clave'){console.warn('[amigos]',e);try{conn.close();}catch(_){}}});return;}
+  if(m.t==='proof'){if(conn.verified)return;onProof(conn,code,m).then(()=>{const hi=conn.lastHi;conn.lastHi=null;if(conn.verified&&hi)handle(code,hi,conn);}).catch(e=>console.warn('[amigos]',e));return;}
+  if(!conn.verified)return; // nada se acepta antes de comprobar quién es
+  try{handle(code,m,conn);}catch(e){console.warn('[amigos]',e);}});
  const gone=()=>{if(st.conns.get(code)===conn)st.conns.delete(code);st.dialing.delete(code);emit('change');};
  conn.on('close',gone);conn.on('error',gone);}
 function dial(code){if(!st.peer||st.peer.destroyed||st.status!=='online'||!CODE_RE.test(code)||code===st.me.code)return;
@@ -48,23 +85,23 @@ function dial(code){if(!st.peer||st.peer.destroyed||st.status!=='online'||!CODE_
  setTimeout(()=>{if(st.dialing.get(code)===conn&&!conn.open){st.dialing.delete(code);try{conn.close();}catch(e){}}},9000);}
 function targets(){const d=D();return new Set([...Object.keys(d.friends),...Object.keys(d.out),...Object.keys(d.inc),...d.queue.map(q=>q.to)]);}
 function sweep(){const now=Date.now();
- for(const[code,c]of st.conns){if(!c.open)continue;if(now-(c.seen||now)>60000){try{c.close();}catch(e){}st.conns.delete(code);emit('change');continue;}try{c.send({t:'ping'});}catch(e){}}
+ for(const[code,c]of st.conns){if(!c.open||!c.verified)continue;if(now-(c.seen||now)>60000){try{c.close();}catch(e){}st.conns.delete(code);emit('change');continue;}try{c.send({t:'ping'});}catch(e){}}
  for(const c of targets())dial(c);}
 /* al cerrar el juego se avisa a los amigos para que te vean desconectado al momento */
-addEventListener('pagehide',()=>{for(const c of st.conns.values())if(c.open)try{c.send({t:'bye'});}catch(e){}});
-function send(code,m){const c=st.conns.get(code);if(c&&c.open){try{c.send(m);return true;}catch(e){}}D().queue.push({to:code,m});dial(code);return false;}
+addEventListener('pagehide',()=>{for(const c of st.conns.values())if(c.open&&c.verified)try{c.send({t:'bye'});}catch(e){}});
+function send(code,m){const c=st.conns.get(code);if(c&&c.open&&c.verified){try{c.send(m);return true;}catch(e){}}D().queue.push({to:code,m});dial(code);return false;}
 function flush(code){const d=D(),keep=[];let sent=false;for(const q of d.queue){if(q.to!==code){keep.push(q);continue;}
-  const c=st.conns.get(code);if(c&&c.open){try{c.send(q.m);sent=true;if(q.m.t==='msg'){const list=d.msgs[code]||[];const it=list.find(x=>x.id===q.m.id);if(it)it.st='sent';}continue;}catch(e){}}keep.push(q);}
+  const c=st.conns.get(code);if(c&&c.open&&c.verified){try{c.send(q.m);sent=true;if(q.m.t==='msg'){const list=d.msgs[code]||[];const it=list.find(x=>x.id===q.m.id);if(it)it.st='sent';}continue;}catch(e){}}keep.push(q);}
  d.queue=keep;if(sent)save();}
 function info(code,m){return{name:cleanName(m.name),cty:cleanCty(m.cty),fav:cleanFav(m.fav)};}
-function handle(code,m){const d=D();
+function handle(code,m,conn){const d=D();
  switch(m.t){
   case'ping':break;
   case'bye':{const c=st.conns.get(code);if(c)try{c.close();}catch(e){}st.conns.delete(code);emit('change');break;}
   case'hi':{const i=info(code,m);for(const k of['friends','inc','out'])if(d[k][code])Object.assign(d[k][code],i);save();break;}
   case'req':{if(d.friends[code]){send(code,{t:'acc'});break;}
    const i=d.inc[code]||{};if(d.out[code]){d.friends[code]=Object.assign({since:Date.now()},d.out[code]);delete d.out[code];send(code,{t:'acc'});save();emit('notify',{kind:'acc',name:d.friends[code].name});break;}
-   d.inc[code]=Object.assign(i,{ts:Date.now()},m.name?info(code,m):{});save();emit('notify',{kind:'req',name:d.inc[code].name||code});break;}
+   d.inc[code]=Object.assign(i,{ts:Date.now()},m.name?info(code,m):{});if(conn&&conn.peerPub&&!d.inc[code].pub)d.inc[code].pub=conn.peerPub;save();emit('notify',{kind:'req',name:d.inc[code].name||code});break;}
   case'acc':if(d.out[code]){d.friends[code]=Object.assign({since:Date.now()},d.out[code]);delete d.out[code];save();emit('notify',{kind:'acc',name:d.friends[code].name});}break;
   case'dec':if(d.out[code]){const n=d.out[code].name;delete d.out[code];save();emit('notify',{kind:'dec',name:n});}break;
   case'cancel':if(d.inc[code]){delete d.inc[code];save();}break;
@@ -76,6 +113,7 @@ function handle(code,m){const d=D();
 
 /* ---- API ---- */
 async function start(me){stop();if(!me||!CODE_RE.test(me.code||''))return;st.me=me;st.data=load();emit('change');setStatus('connecting');
+ try{const k=await myKeys(me.id);if(st.me!==me)return;st.keys=k;}catch(e){setStatus('error','Este navegador no permite la criptografía necesaria para los amigos (usa https).');return;}
  try{await lib();}catch(e){setStatus('error','Sin internet: no se pudo cargar la red de amigos.');return;}
  if(st.me!==me)return;
  const p=new window.Peer(PREFIX+me.code,{debug:0});st.peer=p;
@@ -88,7 +126,7 @@ async function start(me){stop();if(!me||!CODE_RE.test(me.code||''))return;st.me=
   if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed')setStatus('error','Problema de red con el servidor de amigos. Reintentando…');});
  addEventListener('online',sweep);}
 function stop(){clearInterval(st.timer);for(const c of st.conns.values())try{c.close();}catch(e){}st.conns.clear();st.dialing.clear();
- if(st.peer)try{st.peer.destroy();}catch(e){}st.peer=null;st.me=null;st.data=null;setStatus('off');}
+ if(st.peer)try{st.peer.destroy();}catch(e){}st.peer=null;st.me=null;st.keys=null;st.data=null;setStatus('off');}
 function parseHandle(txt){const s=String(txt||'').trim(),m=/^(.*?)#?\s*([A-Za-z0-9]{6})$/.exec(s.replace(/\s+/g,' '));if(!m)return null;
  const code=normCode(m[2]);if(!CODE_RE.test(code))return null;return{name:cleanName(m[1].replace(/#\s*$/,'')||code),code};}
 function request(txt){if(!st.me)return{ok:false,msg:'Crea o elige una cuenta para tener amigos.'};const h=parseHandle(txt);
