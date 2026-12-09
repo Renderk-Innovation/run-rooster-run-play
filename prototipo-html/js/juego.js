@@ -51,7 +51,7 @@ DEFS.push(
  {name:'Clara',role:'Gallina clásica',wing:'#e9dfcc',col:'#fbf6ec',look:{sp:'hen',body:'#fbf6ec',wing:'#e9dfcc',comb:'#e0302a',tail:'#e9dfcc',acc:['bandana']}},
  {name:'Nube',role:'Gallina sedosa',wing:'#f4f4f4',col:'#fbfbfb',fullAnim:true,frames:(()=>{const S=.177,mk=(a,i,w,h)=>({src:`sprites/nube/nube_${a}_${i}.png`,w:+(w*S).toFixed(1),h:+(h*S).toFixed(1),cx:.5,clean:true}),seq=(a,w,h)=>[1,2,3,4,5,6,7,8].map(i=>mk(a,i,w,h));const idle=seq('idle',270,374),run=seq('run',299,327),air=seq('air',309,324);return{idle:idle[0],idleAnim:idle,run:run,air:air[3],airAnim:air};})()},
  {name:'Sombra',role:'Gallina táctica',wing:'#2f3550',col:'#22263a',fullAnim:true,frames:seqAnims('sombra',{"idle":{"n":6,"w":51.1,"h":59.8,"cx":0.495},"gesto":{"n":6,"w":46.8,"h":57.4,"cx":0.468},"run":{"n":8,"w":45.7,"h":49.5,"cx":0.486},"glider":{"n":6,"w":57.6,"h":52.8,"cx":0.522},"fall":{"n":6,"w":59.1,"h":58.8,"cx":0.465},"climb":{"n":6,"w":39.1,"h":59.8,"cx":0.517},"climb_down":{"n":6,"w":38.3,"h":61.2,"cx":0.486},"hang":{"n":6,"w":48.4,"h":52.8,"cx":0.41},"reel":{"n":6,"w":57.9,"h":46.9,"cx":0.461},"hold":{"n":8,"w":53.1,"h":51.6,"cx":0.49},"grab":{"n":6,"w":48.9,"h":43.6,"cx":0.44},"push":{"n":6,"w":53.6,"h":42.6,"cx":0.477},"hit":{"n":6,"w":57.1,"h":54.3,"cx":0.457},"pushed":{"n":6,"w":57.4,"h":55.2,"cx":0.489},"scared":{"n":6,"w":50.0,"h":51.6,"cx":0.502},"explodes":{"n":6,"w":61.0,"h":58.8,"cx":0.482},"ability":{"n":6,"w":44.1,"h":55.0,"cx":0.532},"ability2":{"n":6,"w":60.5,"h":51.1,"cx":0.499}})},
- {name:'Chispa',role:'Pollita acróbata',wing:'#ffe56e',col:'#ffd83d',look:{sp:'chick',body:'#ffd83d',wing:'#ffe56e',acc:['freckles','tuft']}},
+ {name:'Chispa',role:'Pollita acróbata',wing:'#ffe56e',col:'#ffd83d',fullAnim:true,frames:seqAnims('chispa',{"idle":{"n":6,"w":46.3,"h":50.0,"cx":0.498},"run":{"n":6,"w":44.5,"h":49.0,"cx":0.543},"jump":{"n":6,"w":47.2,"h":55.9,"cx":0.495},"glider":{"n":6,"w":49.2,"h":41.7,"cx":0.511},"fall":{"n":6,"w":45.5,"h":48.6,"cx":0.47},"explodes":{"n":6,"w":48.6,"h":49.4,"cx":0.492},"hold":{"n":6,"w":37.6,"h":42.5,"cx":0.446},"reel":{"n":6,"w":37.8,"h":44.5,"cx":0.464},"hang":{"n":6,"w":42.7,"h":45.5,"cx":0.473},"climb":{"n":6,"w":33.9,"h":48.0,"cx":0.507},"climb_down":{"n":6,"w":37.4,"h":47.0,"cx":0.497},"push":{"n":6,"w":47.8,"h":43.9,"cx":0.527},"grab":{"n":6,"w":47.8,"h":45.3,"cx":0.464},"hit":{"n":6,"w":50.2,"h":45.9,"cx":0.506},"pushed":{"n":6,"w":48.0,"h":45.1,"cx":0.502},"scared":{"n":6,"w":48.2,"h":47.4,"cx":0.498},"ability":{"n":6,"w":46.5,"h":45.3,"cx":0.518},"ability2":{"n":6,"w":51.2,"h":43.3,"cx":0.443}})},
  {name:'Bunker',role:'Gallo rudo',wing:'#6e2c14',col:'#8a3a1c',look:{sp:'rooster',body:'#8a3a1c',wing:'#6e2c14',comb:'#d42a1e',tail:'#4a1e0e',acc:['vest','brow'],sc:1.1}},
  {name:'Bandido',role:'Gallo malandrín',wing:'#c96a18',col:'#e8892a',look:{sp:'rooster',body:'#e8892a',wing:'#c96a18',comb:'#d42a1e',tail:'#a8481a',acc:['cap','chain']}},
  {name:'Kira',role:'Gallina punk',wing:'#3a3d46',col:'#4b4f5a',look:{sp:'hen',body:'#4b4f5a',wing:'#3a3d46',comb:'#e0338f',tail:'#30333b',acc:['mohawk','collar','brow']}},
@@ -63,7 +63,7 @@ DEFS.push(
  {name:'Compa Rey',role:'Faisán vallenatero',wing:'#c7891e',col:'#b0241c',look:{sp:'pheasant',body:'#b0241c',head:'#e8a82a',wing:'#c7891e',tail:'#9a6a24',acc:['vueltiao']}},
  {name:'Diva Esmeralda',role:'Pavo real',wing:'#0f7f8c',col:'#12a39a',look:{sp:'peacock',body:'#12a39a',head:'#1580c4',wing:'#0f7f8c',acc:['lashes']}},
  {name:'Perla',role:'Sedosa kunoichi',wing:'#f4f4f4',col:'#fbfbfb',look:{sp:'silkie',body:'#fbfbfb',face:'#4c5466',acc:['robe','kunais']}},
- {name:'Minho',role:'Gallo idol',wing:'#ece6da',col:'#fbf8f2',look:{sp:'rooster',body:'#fbf8f2',wing:'#ece6da',comb:'#e0302a',tail:'#ece6da',acc:['shirt','hair','chain']}},
+ {name:'Minho',role:'Gallo idol',wing:'#ece6da',col:'#fbf8f2',fullAnim:true,frames:seqAnims('minho',{"idle":{"n":6,"w":52.8,"h":64.0,"cx":0.486},"run":{"n":6,"w":48.3,"h":58.7,"cx":0.534},"jump":{"n":5,"w":55.3,"h":65.7,"cx":0.507},"glider":{"n":6,"w":61.5,"h":53.1,"cx":0.492},"fall":{"n":6,"w":57.1,"h":55.6,"cx":0.485},"explodes":{"n":6,"w":61.7,"h":62.0,"cx":0.487},"hold":{"n":6,"w":50.0,"h":62.0,"cx":0.488},"reel":{"n":6,"w":47.5,"h":62.0,"cx":0.449},"hang":{"n":6,"w":46.7,"h":62.0,"cx":0.482},"climb":{"n":6,"w":34.8,"h":62.0,"cx":0.499},"climb_down":{"n":6,"w":55.9,"h":57.7,"cx":0.5},"push":{"n":6,"w":62.0,"h":47.2,"cx":0.505},"grab":{"n":6,"w":62.0,"h":49.8,"cx":0.478},"hit":{"n":6,"w":71.3,"h":50.2,"cx":0.483},"pushed":{"n":6,"w":74.4,"h":50.3,"cx":0.508},"scared":{"n":6,"w":56.4,"h":58.4,"cx":0.492},"ability":{"n":6,"w":62.2,"h":62.2,"cx":0.464},"ability2":{"n":6,"w":62.2,"h":62.2,"cx":0.453}})},
  {name:'Tifón',role:'Sedoso peleador',wing:'#3c3f48',col:'#4a4e58',look:{sp:'silkie',body:'#4a4e58',face:'#2a2d34',acc:['brow','bandana']}}, // v8: ave 23
 );
 /* habilidades activas (F / Shift der. / Y). cd = recarga en s; ch = cargas que se recargan en cada nido */
@@ -91,6 +91,42 @@ const AB={
  kunai:{n:'Kunai',d:'clava un escalón en la pared, activa palancas o aturde',ch:3},
  coreo:{n:'Coreografía',d:'toda la bandada salta a la vez y más alto',cd:6},
 };
+/* Las dos habilidades de cada ave según el Documento Maestro v10 (Hab. 1 = movilidad/cuerda, Hab. 2 = utilidad/nivel).
+   act = cuál de las dos es la habilidad activa (F) del prototipo; pas = cuál cubre su pasiva; la que no esté en
+   ninguna de las dos se muestra como «próximamente» (aún no está programada). */
+const DOC_AB={
+ Nugget:{h:[['Salto Péndulo','peso pluma: sus aliados lo lanzan con la cuerda al doble de altura'],['Refugio en Cascarón','entra en ductos estrechos y se esconde del cono de luz']],act:1,pas:2},
+ Rocko:{h:[['Tirón Explosivo','jala la cuerda con potencia para subir rápido a los compañeros colgados'],['Golpe de Espolón','rompe cajas frágiles y barricadas y aturde a los perseguidores cercanos']],act:2,pas:1},
+ Cluck:{h:[['Cacareo Energizante','recarga al instante la estamina de aleteo de todos los aliados en la cuerda'],['Impulso de Líder','equilibra el balanceo del grupo y da un micro-impulso al saltar juntos']],act:1},
+ Pico:{h:[['Agarre Campesino','tracción total: no resbala en barro, charcos de leche ni rampas'],['Sombrero Paracaídas','despliega su sombrero en el aire para planear y amortiguar la caída']],pas:1},
+ Cumbre:{h:[['Mosquetón Fijo','se clava en madera o roca como ancla inamovible para balancear al grupo'],['Cuerda Elástica Extra','suelta carrete extra (+25 % de cuerda) para rescates y repisas lejanas']],act:1},
+ Sparky:{h:[['Turbo Estático','propulsión eléctrica en el aire al agotar el aleteo'],['Pulso PEM','descarga que desactiva cercas eléctricas, pestillos y linternas']],act:2,pas:1},
+ Clara:{h:[['Paso Ágil','más velocidad y recarga rápida'],['Salto de Relevo','impulsa hacia arriba al aliado que pise su espalda']],pas:1},
+ Nube:{h:[['Planeo de Algodón','caída ultralenta, ideal con viento'],['Colchón de Plumas','amortigua las caídas altas del grupo sin daño']],act:1},
+ Sombra:{h:[['Mochila Propulsora','impulso vertical extra al saltar'],['Huevos Podridos','lanza huevos que paralizan a los enemigos unos segundos']]},
+ Chispa:{h:[['Doble Brincos','salto acrobático extra en el aire y acceso por huecos'],['Tirón Rápido','recoge maíz y objetos a distancia con la cuerda']],act:1},
+ Bunker:{h:[['Ancla de Hierro','resiste tirones, viento y embestidas'],['Embestida Pesada','empuja solo barriles y pacas de 2 aves']],act:1,pas:2},
+ Bandido:{h:[['Carrera Furtiva','sprint lateral veloz'],['Ganzúa Rápida','abre portones y jaulas sin activar palancas lejanas']],act:2,pas:1},
+ Kira:{h:[['Salto de Pared','rebota entre muros verticales'],['Grito Rebelde','onda sonora que rompe tablas flojas y espanta a los animales']],pas:1},
+ Tango:{h:[['Aleteo Ascendente','impulso extra en el primer aleteo'],['Danza de Plumas','corriente de aire que eleva a los aliados cercanos']],pas:1},
+ Miel:{h:[['Lazo Amortiguador','suaviza los tirones bruscos de la cuerda'],['Cura Dulce','regenera la sangre de los aliados']],act:2,pas:1},
+ Yema:{h:[['Escudo de Cáscara','absorbe 1 impacto sin daño'],['Rodar Veloz','se encoge en su huevo para cruzar tramos bajos']],act:2,pas:1},
+ 'Tifón':{h:[['Guardia Firme','inmune al retroceso por golpes y rastrillos'],['Gancho Ascendente','lanza a un compañero en diagonal']],pas:1},
+ Perla:{h:[['Kunais de Anclaje','3 kunais para clavar la cuerda en los muros'],['Encanto Kunoichi','despista a los perseguidores unos segundos']],act:1,pas:2},
+ 'Capitán Cuack':{h:[['Planeo de Aviador','planeo horizontal largo'],['Granadas de Utilería','2 granadas que destruyen cajas y aturden enemigos']],act:2,pas:1},
+ 'Maestro Pluma':{h:[['Péndulo Zen','estabiliza las oscilaciones extremas'],['Visión de Sabio','revela rutas ocultas, nidos y el arco de salto']],act:2,pas:1},
+ 'Compa Rey':{h:[['Ritmo Vallenato','reduce el gasto de estamina del grupo'],['Parranda Distractora','hace bailar un momento a Pisco o a la Cabra']],pas:1},
+ 'Diva Esmeralda':{h:[['Abanico Planeador','descenso preciso en el aire'],['Pose Deslumbrante','paraliza de asombro al granjero unos segundos']],act:2,pas:1},
+ Minho:{h:[['Coreografía Sincronizada','potencia los saltos simultáneos del grupo'],['Equilibrio Perfecto','estabiliza plataformas móviles y tablones']],act:1,pas:2},
+};
+// nombre de la habilidad activa: el del documento si la activa es una de sus dos habilidades
+const abName=D=>{const o=DOC_AB[D.name];return o&&o.act?o.h[o.act-1][0]:AB[D.ab].n;};
+// texto de las fichas: las dos habilidades del documento y lo que hace cada una en el prototipo
+function abilityHtml(D){const A=AB[D.ab],o=DOC_AB[D.name],act=`${A.d}${A.ch?' ('+A.ch+' por nido)':''}`;
+ if(!o)return`<p><i>Habilidad · ${esc(A.n)}:</i> ${act}.</p><p><i>Pasiva:</i> ${esc(D.pas)}.</p>`;
+ return o.h.map(([n,d],i)=>{const k=i+1,tag=o.act===k?'<b class="abk">F</b>':o.pas===k?'<b class="abk pas">pasiva</b>':'<b class="abk soon">próximamente</b>';
+   return`<p><i>Hab. ${k} · ${esc(n)}</i> ${tag} ${esc(d)}.${o.act===k?` <small>En el juego: ${act}.</small>`:o.pas===k?` <small>En el juego: ${esc(D.pas)}.</small>`:''}</p>`;}).join('')+
+  (o.act?'':`<p><i>Habilidad (F) · ${esc(A.n)}:</i> ${act}.</p>`)+(o.pas?'':`<p><i>Pasiva:</i> ${esc(D.pas)}.</p>`);}
 /* pasivas y roles. push = fuerza al empujar/jalar; tags = retos de nivel que cubre */
 const KIT={
  Nugget:{gen:'M',pas:'Ligero: cabe por gateras y pesa la mitad colgado',ab:'lanzar',small:1,tags:['abrir','alto']},
@@ -136,6 +172,12 @@ const CHASERS={
   desc:'Trepa vigas y muros, pasa por gateras y salta hacia el ave que va más arriba.',counter:'Sincronizar saltos, distraerlo o cambiar de altura.'},
  perro:{name:'Firulais',title:'El Perro Guardián',short:'Firulais',img:'firulais',w:66,h:52,spd:255,leap:420,hop:700,reach:20,up:26,dog:1,ears:1,catchTxt:'¡Mordisco a la cola!',shout:'¡GUAU GUAU GUAU!',
   desc:'Oye todo: caídas fuertes, cajas, tablas rotas y la cuerda tirante lo acercan. Muerde solo abajo.',counter:'Avanzar coordinados y sin ruido; quedarse en alto.'},
+ felino:{name:'Shyru',title:'El Gato Cazador',short:'Shyru',img:'shyru',w:52,h:38,spd:250,leap:720,hop:1000,reach:14,up:16,cat:1,high:1,catchTxt:'¡Zarpazo!',shout:'¡FSSSH!',
+  desc:'Acecha en silencio sobre pacas y vigas; salta con precisión a la que va más arriba y da un zarpazo rápido.',counter:'Cambiar de altura, huevos podridos o distraerlo.'},
+ perra:{name:'París',title:'La Perrita Guardiana',short:'París',img:'paris',w:64,h:54,spd:265,leap:460,hop:720,reach:22,up:30,dog:1,ears:1,catchTxt:'¡Mordisco!',shout:'¡GUAU GUAU!',
+  desc:'Rastrea por olfato aunque te escondas y lanza embestidas rápidas. Muerde solo abajo.',counter:'Usar rutas altas (perchas y cables) donde no trepa.'},
+ rastreador:{name:'Ranger',title:'El Perro Rastreador',short:'Ranger',img:'ranger',w:66,h:54,spd:250,leap:560,hop:760,reach:22,up:30,dog:1,ears:1,catchTxt:'¡Te atrapó Ranger!',shout:'¡AUUUU!',
+  desc:'Perseguidor incansable de gran resistencia y salto largo: sigue tu rastro y bloquea las rutas bajas. Muerde solo abajo.',counter:'Péndulos en altura, huevos podridos o la pose de Diva Esmeralda.'},
 };
 for(const k in CHASERS)CHASERS[k].portrait='img/retratos/'+CHASERS[k].img+'.jpg';
 for(const k in CHASERS){const K=CHASERS[k];setTimeout(()=>cutPortrait(K.portrait,r=>{K.spr=r;K.flip=PORTRAIT_FLIP[K.img]||1;}),0);}
@@ -302,7 +344,15 @@ function makeLevel(name,build){const L={name,plats:[],mud:[],boxes:[],bales:[],l
 function levelFromData(sub,name){const d=(window.RR_NIVELES||{})[sub];
  if(!d){console.warn('Falta niveles/'+sub.replace('.','-')+'.js');return makeLevel(name,L=>{L.sub=sub;L.plats.push({x:-300,y:0,w:4000,h:500,t:'ground'});L.cps=[{x:118,y:0,w:90}];L.goal={x:1200,y:0};});}
  const L0=makeLevel(d.name||name,()=>{}),L=JSON.parse(JSON.stringify(d)); // mismo orden de claves que el archivo
- for(const k in L0)if(!(k in L))L[k]=L0[k];L.fromData=true;return L;}
+ for(const k in L0)if(!(k in L))L[k]=L0[k];L.fromData=true;if(L.g11)g11Defaults(L.g11);return L;}
+/* escenografía del 1.1 que antes estaba fija en el código: si el archivo no la trae, se rellena con los valores de siempre
+   (así el editor la puede mover y el juego se ve igual mientras nadie la toque) */
+function g11Defaults(G){
+ if(!G.fondo)G.fondo=[{img:'pared',y:-1080,h:1120,par:.6},{img:'estructura',y:-1010,h:500,par:.3}];
+ if(G.oscuro===undefined)G.oscuro=.4;
+ if(!G.webs)G.webs=[[0,-900,90,0],[1240,-760,70,1],[3480,-880,90,1]];
+ if(G.hook&&G.hook.top===undefined)G.hook.top=-392;
+ if(G.elevTop===undefined)G.elevTop=-634;}
 const LEVELS=[
  levelFromData('1.1','El Gallinero'), // datos en niveles/1-1.js (se edita con index.html#editor)
  makeLevel('Pilas de Heno',(L,P,B)=>{
@@ -381,6 +431,7 @@ const LEVELS=[
   L.movers=[{x:2040,y:-760,w:110,h:22,ax:190,ay:0,period:4.5},{x:3720,y:-380,w:110,h:22,ax:270,ay:0,period:4.4}]; // plataformas que van y vienen
   P(2620,-560,40,560,'wall'); // tabique: por el suelo no se llega al final
   P(2700,-620,200,30,'beam');P(2980,-500,200,30,'beam');P(3260,-380,440,30,'beam');
+  L.fauna.push({kind:'sisea',x:2800,y:-620,x0:2715,x1:2885}); // Sisea enroscada en la viga: sisea y lanza una mordida rápida
   // zona nueva: segunda plataforma móvil hasta una viga más alta (escalera si alguien cae)
   P(4130,-480,370,30,'beam');L.ladders.push({x:4086,y:-510,w:44,h:510});
   L.cps=[{x:140,y:0,w:200},{x:1160,y:-640,w:160},{x:2470,y:-740,w:180},{x:3420,y:-380,w:160}];
@@ -513,7 +564,7 @@ const DEVICES=[['kb1','Teclado (WASD)'],['kb2','Teclado (flechas)'],['gp0','Mand
 /* dificultad de la partida (Opciones de cada partida, local u online): ajusta cada subnivel.
    chase: velocidad del perseguidor · gap: distancia inicial · dmg: sangre que se pierde · y en el 1.1: segundos que la
    linterna se apaga en cada barrido, tiempo de luz antes de que Don Ramiro los vea, temblor del tablón flojo, pausas de
-   Zarpas y de la paca del gancho, y fuerza del saco. */
+   Shyru y de la paca del gancho, y fuerza del saco. */
 const DIFF={
  facil:{name:'Fácil',chase:.8,gap:1.3,dmg:.6,lampOff:3,litKill:.9,loose:2.4,cat:1.5,hook:1.5,sack:.75,note:'Perseguidor más lento y lejos, se pierde menos sangre y la linterna se apaga 3 s.'},
  medio:{name:'Medio',chase:1,gap:1,dmg:1,lampOff:2,litKill:.5,loose:1.5,cat:1,hook:1,sack:1,note:'Como está diseñado el subnivel. La linterna se apaga 2 s en cada barrido.'},
@@ -1065,7 +1116,7 @@ function updateWorld(dt){
 /* ---------- 1.1 El Gallinero (Guía de producción paso a paso): mecánicas y arte propios del subnivel ----------
    Todo se activa con L.g11 (el resto de niveles no cambia). El arte sale del pack procesado con
    tools/escenarios/preparar_escenario.py -> escenarios/1.1 Gallinero/juego/escena.js (window.ESC_1_1).
-   Zonas: A la jaula · B ponederos y polea · C perchas y hueco del pajar · D comederos y linterna · E la viga de Zarpas. */
+   Zonas: A la jaula · B ponederos y polea · C perchas y hueco del pajar · D comederos y linterna · E la viga de Shyru. */
 const ESC11=window.ESC_1_1||{img:{},anim:{}},IMG11={},ANI11={};
 // el arte del 1.1 (~1 MB) se pide al cargar ese subnivel, no al abrir el juego
 let g11Got=false;
@@ -1159,21 +1210,21 @@ function g11Update(dt){const S=g11;if(!S)return;if(dying)S.grace=2.5;else if(S.g
     // un compañero de la CPU no hace perder a todo el grupo: se lanza a la sombra más cercana
     if(!players.some(p=>p.sel===c.i)&&shade11(c)){pop(c.x,c.y-60,'¡Uf! A la sombra','#9cff8a');}
     else{pop(c.x,c.y-70,'¡Don Ramiro los vio!','#ff6b4a');kill(c);}}}else c.lit11=0;}
- // Zarpas, la gata de la viga: patrulla, se agacha (aviso) y salta a donde está el ave más alta; luego vuelve a subir
+ // Shyru, el gato cazador de la viga: patrulla, se agacha (aviso) y salta a donde está el ave más alta; luego vuelve a subir
  {const z=S.cat;z.t+=dt;
   if(z.st==='walk'){z.lie=(z.t%7)>4.2;if(!z.lie)z.x+=z.face*55*dt;if(z.x<z.x0){z.x=z.x0;z.face=1;}else if(z.x>z.x1){z.x=z.x1;z.face=-1;}z.cd-=dt;
    if(z.cd<=0){let tg=null;for(const c of chickens)if(!c.dead&&!c.caught&&c.x>z.x0-260&&c.x<z.x1+200&&c.y>z.y&&(!tg||c.y<tg.y))tg=c;
-    if(tg){z.st='crouch';z.t=0;z.tx=tg.x;z.ty=tg.y+R;z.face=Math.sign(tg.x-z.x)||z.face;pop(z.x,z.y-50,'¡Fsss! (Zarpas)','#ffcf3f');}else z.cd=1;}}
+    if(tg){z.st='crouch';z.t=0;z.tx=tg.x;z.ty=tg.y+R;z.face=Math.sign(tg.x-z.x)||z.face;pop(z.x,z.y-50,'¡Fsss! (Shyru)','#ffcf3f');}else z.cd=1;}}
   else if(z.st==='crouch'){if(z.t>.8){z.st='pounce';z.t=0;z.sx=z.x;z.sy=z.y;}}
   else if(z.st==='pounce'){const k=Math.min(1,z.t/.6);z.x=z.sx+(z.tx-z.sx)*k;z.y=z.sy+(z.ty-z.sy)*k-Math.sin(k*Math.PI)*120;
    for(const c of chickens){if(c.dead||c.caught||Math.hypot(c.x-z.x,c.y-(z.y-16))>R+26)continue;
-    if(pin(c)||c.guard>0){z.st='back';z.t=0;z.sx=z.x;z.sy=z.y;pop(z.x,z.y-40,'¡Zarpas rebotó!','#9cff8a');break;}
+    if(pin(c)||c.guard>0){z.st='back';z.t=0;z.sx=z.x;z.sy=z.y;pop(z.x,z.y-40,'¡Shyru rebotó!','#9cff8a');break;}
     c.dizzyT=1.2;c.vx=z.face*460;c.vy=-380;c.grounded=false;c.climb=false;c.grab=null;hurt(6,c.x,c.y-50,'¡Zarpazo!');rumble(c,180,.6);}
    if(k>=1&&z.st==='pounce'){z.st='rest';z.t=0;puff(z.x,z.y,8,'#c9a97a');}}
   else if(z.st==='rest'){if(z.t>1){z.st='back';z.t=0;z.sx=z.x;z.sy=z.y;}}
   else if(z.st==='back'){const k=Math.min(1,z.t/1.3),bx=clamp(z.sx,z.x0,z.x1);z.x=z.sx+(bx-z.sx)*k;z.y=z.sy+(z.cy-z.sy)*k-Math.sin(k*Math.PI)*60;
    if(k>=1){z.st='walk';z.t=0;z.y=z.cy;z.cd=(4+Math.random()*2)*DK().cat;}}}
- // rastrillo: si alguien lo pisa, el ruido despierta a Zarpas y a Fara (y Doña Clemencia lo oye)
+ // rastrillo: si alguien lo pisa, el ruido despierta a Shyru y a Fara (y Doña Clemencia lo oye)
  {const r=S.rake;r.t+=dt;if(r.t>1.5)for(const c of chickens)if(!c.dead&&c.grounded&&c.x>r.x&&c.x<r.x+r.w&&Math.abs(c.y+R)<6){r.t=0;noise(160,'¡CLONC! El rastrillo');shake=Math.max(shake,6);
    if(S.cat.st==='walk')S.cat.cd=0;for(const f of fauna)if(f.state==='sleep'){f.state='idle';f.t=0;pop(f.x,f.y-30,'¡Fara despertó!','#ffcf3f');}break;}}
  // nido 5: la granjera acelera y se abre la trampilla de salida
@@ -1227,18 +1278,29 @@ function g11Hide(c,tx,b,fwd){const S=g11,lp=S.lamp;if(S.shut>0||S.grace>0||Math.
  if(!safe11(tx,gy(tx)))for(let r=20;r<=300;r+=20)for(const sd of[-1,1]){const x=tx+sd*r,y=gy(x);if(!solidAt(x,y-4)&&safe11(x,y))return x;}
  return tx;}
 /* ---------- dibujo del 1.1 ---------- */
+// capas: '' / 'medio' = donde siempre · 'fondo' = detrás de todo (justo sobre la pared) · 'frente' = delante de las aves
+const capaDe=c=>c==='fondo'||c==='frente'?c:'';
+// decoración: [clave, x, y, ancho, espejo, capa, opacidad, brillo] (brillo 1 = se suma como luz)
+function g11Deco(capa,t){for(const d of L.g11.deco||[]){if(capaDe(d[5])!==capa)continue;const a=d[6]??1;if(a<=0)continue;
+ ctx.save();ctx.globalAlpha=a;if(d[7])ctx.globalCompositeOperation='lighter';
+ if(!art11(d[0],d[1],d[2],d[3],d[3]*ar11(d[0]),d[4]))anim11(d[0],t*8+d[1]*.1,d[1],d[2],d[3],d[3]*ar11(d[0]));ctx.restore();}}
+// animales de ambiente: [clave, x centro, y base, ancho, capa]
+function g11Amb(capa,t){for(const [k,x,y,w,c] of L.g11.amb||[]){if(capaDe(c)!==capa)continue;const h=w*ar11(k);anim11(k,t*(k==='gallina_pico'?6:8)+x*.1,x-w/2,y-h,w,h);}}
+function g11Layer(capa,t){g11Amb(capa,t);g11Deco(capa,t);}
 function g11Back(x0,x1,y0,y1,t){
  // fondos del pack: pared (paralaje 0,4) y estructura trasera (0,7), atenuadas para que el juego destaque
- ctx.save();
- if(ok(IMG11.pared)){const px=cam.x*.6,h=1120,w=h/ar11('pared');for(let x=-420+Math.floor((x0-px+420)/w)*w;x<x1-px+w;x+=w)ctx.drawImage(IMG11.pared,x+px,-1080,w,h);}
- if(ok(IMG11.estructura)){const px=cam.x*.3,h=500,w=h/ar11('estructura');for(let x=-300+Math.floor((x0-px+300)/w)*w;x<x1-px+w;x+=w)ctx.drawImage(IMG11.estructura,x+px,-1010,w,h);}
- ctx.fillStyle='rgba(16,9,4,.4)';ctx.fillRect(x0-50,-1100,x1-x0+100,1100);ctx.restore();
- // telarañas (animadas) en los rincones altos
- for(const [x,y,w,f] of [[0,-900,90,0],[1240,-760,70,1],[3480,-880,90,1]]){ctx.save();if(f){ctx.translate(x+w,0);ctx.scale(-1,1);ctx.translate(-x,0);}anim11('telarana_a',t*6+x,x,y,w,w*ar11('telarana_a'));ctx.restore();}
- // faroles de techo y lámparas de pared (tiras animadas)
- for(const [x,y,k] of L.g11.lamps)if(x>x0-120&&x<x1+120){
-  if(k==='t'){ctx.strokeStyle='#2a1a10';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,-1000);ctx.lineTo(x,y);ctx.stroke();const w=64;anim11('lampara_techo',t*6+x,x-w/2,y,w,w*ar11('lampara_techo'))||anim11('farol',t*5+x,x-26,y,52,52*ar11('farol'));}
-  else{const w=40;anim11('lampara_pared',t*4+x,x-w/2,y,w,w*ar11('lampara_pared'));}}
+ // capas de fondo (L.g11.fondo, editables): imagen repetida en horizontal con paralaje par (0 = pegada al mundo)
+ const G=L.g11;ctx.save();
+ for(const f of G.fondo||[]){const im=IMG11[f.img];if(!ok(im)||f.oculto)continue;const par=f.par||0,px=cam.x*par,h=f.h,w=h/ar11(f.img),ox=f.x||0;
+  ctx.globalAlpha=f.alfa??1;for(let x=ox+Math.floor((x0-px-ox)/w)*w;x<x1-px+w;x+=w)ctx.drawImage(im,x+px,f.y,w,h);}
+ ctx.globalAlpha=1;if(G.oscuro>0){ctx.fillStyle='rgba(16,9,4,'+G.oscuro+')';ctx.fillRect(x0-50,-1100,x1-x0+100,1100);}ctx.restore();
+ g11Layer('fondo',t);
+ // telarañas (animadas) en los rincones altos: [x, y, ancho, espejo]
+ for(const [x,y,w,f] of G.webs||[]){ctx.save();if(f){ctx.translate(x+w,0);ctx.scale(-1,1);ctx.translate(-x,0);}anim11('telarana_a',t*6+x,x,y,w,w*ar11('telarana_a'));ctx.restore();}
+ // faroles de techo y lámparas de pared (tiras animadas): [x, y, 't'|'p', radio de luz, ancho]
+ for(const o of G.lamps){const [x,y,k]=o;if(x<x0-120||x>x1+120)continue;
+  if(k==='t'){ctx.strokeStyle='#2a1a10';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,-1000);ctx.lineTo(x,y);ctx.stroke();const w=o[4]||64;anim11('lampara_techo',t*6+x,x-w/2,y,w,w*ar11('lampara_techo'))||anim11('farol',t*5+x,x-26,y,52,52*ar11('farol'));}
+  else{const w=o[4]||40;anim11('lampara_pared',t*4+x,x-w/2,y,w,w*ar11('lampara_pared'));}}
  // jaula (zona A): malla detrás de las aves, marco y la puerta derecha que gira hacia afuera sobre su bisagra al
  // desactivar el pestillo (se ve de canto mientras gira y queda abierta)
  const J=L.g11.cage,Sg=g11,Dr=Sg&&Sg.door;
@@ -1251,7 +1313,7 @@ function g11Back(x0,x1,y0,y1,t){
   if(on&&f.hitT>0){ctx.globalAlpha=f.hitT/.45*.5;ell(f.x+f.w/2,f.y+h/2,30,30,0,'#fff3a0',0);ctx.globalAlpha=1;}
   if(on&&inGame())hudText(f.hitT>0?'¡Otro golpe, ya!':'¡2 a la vez!',f.x+f.w/2,f.y-14,13,f.hitT>0?'#ffe08a':'#ffcf3f','center');}}
  // gallinas y pollitos de ambiente (animados)
- for(const [k,x,y,w] of L.g11.amb||[]){const h=w*ar11(k);anim11(k,t*(k==='gallina_pico'?6:8)+x*.1,x-w/2,y-h,w,h);}
+ g11Amb('',t);
  // ventana de Don Ramiro con lluvia y nubes (bucle) y contraventana
  const V=L.g11.win;anim11('ventana_lluvia',t*8,V.x,V.y,V.w,V.h)||art11('ventana',V.x,V.y,V.w,V.h);
  if(g11&&g11.shut>0)anim11('contraventana',Math.min(5,(8-g11.shut)*10),V.x-8,V.y-6,V.w+16,V.h+12);
@@ -1265,7 +1327,7 @@ function g11Back(x0,x1,y0,y1,t){
  // hueco del pajar: montón de heno abajo (caer aquí devuelve al nido 2)
  const Q=L.g11.pit;ctx.fillStyle='#120a05';ctx.fillRect(Q.x,0,Q.w,700);tile11('monticulo',Q.x,40,Q.w,110);
  // decoración
- for(const d of L.g11.deco)art11(d[0],d[1],d[2],d[3],d[3]*ar11(d[0]),d[4]);
+ g11Deco('',t);
  // poleas: travesaños de madera de donde cuelgan, rueda con la tira «polea_giro» (gira según lo que corre la cuerda)
  // y cuerdas que bajan desde la rueda hasta cada plataforma: nada queda flotando
  if(g11){const p=g11.pull,C=g11.cw,G=L.g11,W=44,Hh=W*ar11('polea');
@@ -1278,9 +1340,9 @@ function g11Back(x0,x1,y0,y1,t){
   {const cx=p.x+p.w/2;rope(p.x+10,p.y,cx-W*.4,yEnd(p.top));rope(p.x+p.w-10,p.y,cx+W*.4,yEnd(p.top));wheel(cx,p.top,p.spin);}
   for(const o of[C.A,C.B]){const cx=o.x+o.w/2;rope(cx-W*.4,o.y,cx-W*.4,yEnd(C.top));rope(cx+W*.4,o.y,cx+W*.4,yEnd(C.top));wheel(cx,C.top,o===C.A?C.spin:-C.spin);}
   // elevador sobre el hueco: cuelga de la viga alta con su propia polea
-  for(const m of movers){const cx=m.x+m.w/2,wy=-634;rope(m.x+10,m.y,cx-W*.4,yEnd(wy));rope(m.x+m.w-10,m.y,cx+W*.4,yEnd(wy));wheel(cx,wy,m.y*.045);}
-  // paca del gancho: cuelga de la viga de Zarpas
-  {const h=g11.hook,cx=h.x+h.w/2;rope(cx,h.y-36,cx,yEnd(-392)-4);wheel(cx,-392,h.y*.05);}}
+  for(const m of movers){const cx=m.x+m.w/2,wy=m.top??G.elevTop??-634;rope(m.x+10,m.y,cx-W*.4,yEnd(wy));rope(m.x+m.w-10,m.y,cx+W*.4,yEnd(wy));wheel(cx,wy,m.y*.045);}
+  // paca del gancho: cuelga de la viga de Shyru
+  {const h=g11.hook,cx=h.x+h.w/2,ty=h.top??-392;rope(cx,h.y-36,cx,yEnd(ty)-4);wheel(cx,ty,h.y*.05);}}
 }
 // plataformas con arte del pack (p.art); 'none' = colisión invisible (la dibuja otra pieza)
 function g11Plat(p){const{x,y,w,h,art}=p;
@@ -1314,12 +1376,19 @@ function g11Front(t){if(!g11)return;const S=g11;
  for(const o of S.items){if(o.got||(o.kind==='huevo'&&!(S.egg&&S.egg.broken)))continue;const b=Math.sin(t*3+o.x)*3;
   ctx.globalAlpha=.7;anim11('polvo',t*8,o.x-30,o.y-34+b,60,60);ctx.globalAlpha=1;
   if(o.kind==='huevo')art11('huevo_dorado',o.x-14,o.y-18+b,28,36);else art11('pluma_dorada',o.x-15,o.y-15+b,30,29);}
- // Zarpas
+ // Shyru (gato de la viga): con sus animaciones si ya bajaron; si no, el gato negro del pack del escenario
  {const z=S.cat,sq=z.st==='crouch'?.75:1,w=72,h=42*sq;ctx.save();ctx.translate(z.x,z.y);if(z.st==='pounce')ctx.rotate(z.face*.35);
-  const idle=(z.st==='walk'&&z.lie)||z.st==='rest';let drawn=false;
-  if(idle){const iw=86,ih=iw*ar11('gato_idle');if(z.face<0)ctx.scale(-1,1);drawn=anim11('gato_idle',t*6,-iw/2,-ih+4,iw,ih);if(z.face<0)ctx.scale(-1,1);}
+  const idle=(z.st==='walk'&&z.lie)||z.st==='rest',SA=CHASERS.felino&&chaserAnim(CHASERS.felino);let drawn=false;
+  if(SA){const A=SA.a,ok=k=>animOk(A,k);let a=A.run,f=0;
+   if(z.st==='crouch'&&ok('windup')){a=A.windup;f=Math.min(a.n-1,Math.floor(z.t/.8*a.n));} // se sienta, «¡!» y se agazapa
+   else if(z.st==='pounce')f=2;
+   else if(z.st==='back')f=Math.floor(z.t*12)%a.n;
+   else if(idle&&ok('idle')){a=A.idle;f=animF(a,t);}
+   else if(z.st==='walk'&&ok('walk')){a=A.walk;f=Math.floor(t*8)%a.n;}
+   const u=40/SA.ref,W=a.fw*u,H=a.fh*u;ctx.save();ctx.scale(z.face||1,1);ctx.drawImage(a.img,f*a.fw,0,a.fw,a.fh,-a.cx*W,-a.fy*H,W,H);ctx.restore();drawn=true;}
+  if(!drawn&&idle){const iw=86,ih=iw*ar11('gato_idle');if(z.face<0)ctx.scale(-1,1);drawn=anim11('gato_idle',t*6,-iw/2,-ih+4,iw,ih);if(z.face<0)ctx.scale(-1,1);}
   if(!drawn&&!art11('gato',-w/2,-h,w,h,z.face<0))ell(0,-16,30,14,0,'#1a1a1a',2);ctx.restore();
-  if(z.st==='crouch'){hudText('!',z.x,z.y-56,22,'#ffcf3f','center');}}
+  if(z.st==='crouch'&&!SA){hudText('!',z.x,z.y-56,22,'#ffcf3f','center');}}
  // Fara durmiendo
  for(const f of fauna)if(f.state==='sleep')hudText('z z',f.x+30,f.y-(f.top?52:10)+Math.sin(t*2)*4,15,'#cfe3ff','center');
  // linterna: aviso sobre el ave iluminada
@@ -1332,7 +1401,7 @@ function g11Nest(cp,k,t){const on=k<=cpIndex;art11('nido',cp.x-38,cp.y-30,76,44)
  if(on&&k===cpIndex){ctx.save();ctx.globalAlpha=.5;anim11('plumas',t*6,cp.x-40,cp.y-110,80,80);ctx.restore();}}
 // luz: la linterna por la ventana abre un cono en la oscuridad; los faroles, un círculo cálido
 const lampDark11=()=>{const lp=g11.lamp;return g11.shut>0||lampOff11(lp.t)||(lampWarn11(lp.t)&&Math.random()<.5);};
-function g11Light(g,hole,sx,sy,k,q){if(!g11)return;for(const [x,y,t] of L.g11.lamps)hole(x,y+30,t==='t'?230:150,.75);
+function g11Light(g,hole,sx,sy,k,q){if(!g11)return;for(const [x,y,t,r] of L.g11.lamps)if(r!==0)hole(x,y+30,r||(t==='t'?230:150),.75);
  const lp=g11.lamp;if(lampDark11())return;const X=sx(lp.x),Y=sy(lp.y),len=lp.len*k,gr=g.createRadialGradient(X,Y,4,X,Y,len);
  gr.addColorStop(0,'rgba(0,0,0,.95)');gr.addColorStop(1,'rgba(0,0,0,.15)');g.fillStyle=gr;g.beginPath();g.moveTo(X,Y);g.arc(X,Y,len,lp.a-lp.half,lp.a+lp.half);g.closePath();g.fill();}
 function g11Glow(){if(!g11||lampDark11())return;const lp=g11.lamp;ctx.save();ctx.globalCompositeOperation='lighter';
@@ -1415,7 +1484,7 @@ function flyLeap(){const t=Math.min(P.t,P.lT);P.x=P.lsx+P.lvx*t;P.y=P.lsy+P.lvy*
  if(P.t>=P.lT){P.x=P.leapTo.x;P.y=P.leapTo.y;P.vx=P.vy=0;P.grounded=true;P.blocked=false;P.state='chase';P.cd=.5;P.leapCd=1.1;P.stuck=0;P.underT=0;P.lastX=P.x;P.leapTo=null;puff(P.x,P.y,10,'#c9a97a');shake=Math.max(shake,4);}}
 /* El perseguidor sigue un rastro invisible (P.sp, en px de avance). Solo aparece en pantalla cuando el rastro
    queda a menos de APPEAR del ave más rezagada, y desaparece si la bandada le saca más de VANISH. */
-const TRAIL={granjero:150,esposa:165,trabajador:130,gato:185,perro:172},START_GAP=2600,APPEAR=720,VANISH=1500,PASO=70;
+const TRAIL={granjero:150,esposa:165,trabajador:130,gato:185,perro:172,felino:188,perra:170,rastreador:176},START_GAP=2600,APPEAR=720,VANISH=1500,PASO=70;
 function lagProg(){let m=null;for(const c of chickens)if(!c.dead&&!c.caught){const p=prog(c);if(m===null||p<m)m=p;}return m;}
 function laggard(){let tg=null;for(const c of chickens)if(!c.dead&&!c.caught&&(!tg||prog(c)<prog(tg)))tg=c;return tg;}
 const pProg=()=>L.pan==='x'?P.x:-(P.y-R);
@@ -1502,10 +1571,11 @@ const FAUNA={
  pisco:{name:'Pisco',w:54,h:60,spd:62,see:170,warn:.55,charge:400,chargeT:.65,knock:470,warnTxt:'¡Glu-glu-glu!',hitTxt:'¡Embestida de Pisco!'},
  cabra:{name:'Cabra',w:64,h:58,spd:48,see:190,warn:.6,charge:440,chargeT:.6,knock:540,warnTxt:'¡Beeee!',hitTxt:'¡Cornada!'},
  fara:{name:'Fara',w:40,h:64,hang:1,reach:96,hold:2.4,cool:5},
+ sisea:{name:'Sisea',w:56,h:48,spd:34,see:210,warn:.5,charge:640,chargeT:.3,knock:430,warnTxt:'¡Ssssss!',hitTxt:'¡Mordida de Sisea!'},
 };
 const faunaTop=f=>FAUNA[f.kind].hang?f.y:f.y-FAUNA[f.kind].h;
 // retratos de los animales (Barrito ya tiene su sprite ilustrado)
-const ANIMAL_SPR={};for(const n of['pisco','cabra','fara','margarita','lulu'])setTimeout(()=>cutPortrait('img/retratos/'+n+'.jpg',r=>{ANIMAL_SPR[n]=r;}),0);
+const ANIMAL_SPR={};for(const n of['pisco','cabra','fara','margarita','lulu','sisea'])setTimeout(()=>cutPortrait('img/retratos/'+n+'.jpg',r=>{ANIMAL_SPR[n]=r;}),0);
 function stunFauna(f,dur,txt){f.state='stun';f.t=0;f.dur=dur;f.tg=-1;pop(f.x,faunaTop(f)-24,(txt||'¡Distraído!')+' ('+FAUNA[f.kind].name+')','#9cff8a');}
 function stunFaunaNear(x,y,r,dur,txt){let n=0;for(const f of fauna)if(f.state!=='stun'&&Math.hypot(f.x-x,faunaTop(f)+FAUNA[f.kind].h/2-y)<r){stunFauna(f,dur,txt);n++;}return n;}
 function updateFauna(dt){for(const f of fauna){const F=FAUNA[f.kind];f.t+=dt;
@@ -1966,20 +2036,33 @@ function drawChaser(t){if(!P||!P.phys)return;const p=P,K=p.K;
  if(p.state==='stun'&&!(anim&&anim.a.stunned))for(let i=0;i<3;i++){const a=t*4+i*2.1;poly(STAR.map(([x,y])=>[x+p.x+Math.cos(a)*26,y+top+8+Math.sin(a)*7]),'#fff3a0',1.5);}
  if(p.state!=='carry')hudText(K.name,p.x,top-(p.state==='windup'?40:14),13,'#ffd0c4','center');}
 /* perseguidores con animación (tools/sprites/preparar_perseguidores.py → sprites/perseguidores/, manifiesto en
-   window.RR_PERSEGUIDORES): run, jump, catch y stunned en tiras de n cuadros. Se bajan la primera vez que ese
-   perseguidor sale en pantalla; mientras tanto (o si no tiene) se dibuja con su retrato como antes. */
+   window.RR_PERSEGUIDORES): tiras de n cuadros por acción. Unos traen run, jump, catch y stunned (Don Ramiro, Doña
+   Clemencia, Toby); los paquetes nuevos traen idle, walk, run, windup e intro (Shyru). Se usa lo que haya y lo que
+   falte cae en la acción más parecida. Se bajan la primera vez que ese perseguidor sale en pantalla; mientras tanto
+   (o si no tiene) se dibuja con su retrato como antes. */
 function chaserAnim(K){const M=window.RR_PERSEGUIDORES&&RR_PERSEGUIDORES[K.img];if(!M)return null;
  if(!K.anim){K.anim={ref:M.ref,a:{}};for(const k in M.anims){const m=M.anims[k];K.anim.a[k]=Object.assign({img:loadImg(m.src)},m);}}
  const A=K.anim.a;return A.run&&A.run.img.complete&&A.run.img.naturalWidth?K.anim:null;}
-function drawChaserAnim(p,t,anim){const A=anim.a,ok=k=>A[k]&&A[k].img.complete&&A[k].img.naturalWidth?A[k]:null,
+const animOk=(A,k)=>A[k]&&A[k].img.complete&&A[k].img.naturalWidth?A[k]:null;
+/* cuadro de una acción: en bucle según el tiempo, o de una sola pasada (se queda en el último) */
+const animF=(a,t,once)=>{const f=Math.floor(t*(a.fps||8));return once?Math.min(a.n-1,f):f%a.n;};
+function drawChaserAnim(p,t,anim){const A=anim.a,ok=k=>animOk(A,k),K=p.K,
   moving=Math.abs(p.vx)>20&&p.grounded,last=a=>a.n-1;let a=A.run,f=0,bob=0;
+ const carga=K.cat?.24:K.dog?.3:.4; // lo que dura la carga del zarpazo / mordisco / agarre (ver updateChaser)
  if(p.state==='stun'&&ok('stunned')){a=A.stunned;f=Math.floor(t*10)%a.n;}
+ else if(p.state==='stun'&&ok('idle')){a=A.idle;f=animF(a,t);}
+ else if(p.state==='intro'&&ok('intro')){a=A.intro;f=animF(a,p.t,true);}
  else if(p.state==='windup'&&ok('catch')){a=A.catch;f=Math.min(last(a),Math.floor(p.t/.4*a.n*.8));} // el golpe llega al final de la carga
+ else if(p.state==='windup'&&ok('windup')){a=A.windup;f=Math.min(last(a),Math.floor(p.t/carga*a.n));}
  else if(p.state==='carry'&&ok('catch')){a=A.catch;f=last(a);if(moving)bob=Math.abs(Math.sin(p.walk*1.1))*4;}
  else if(p.state==='crouch'&&ok('jump')){a=A.jump;f=Math.min(1,Math.floor(p.t/.45*2));}
+ else if(p.state==='crouch'&&ok('windup')){a=A.windup;f=last(a);} // agazapado antes de saltar
  else if(p.state==='leap'&&ok('jump')){a=A.jump;const k=clamp(p.t/(p.lT||.6),0,.999);f=Math.min(last(a)-1,2+Math.floor(k*(a.n-3)));}
  else if(!p.grounded&&ok('jump')){a=A.jump;f=a.n>>1;}
+ else if(!p.grounded){a=A.run;f=2;} // sin tira de salto: el cuadro más estirado de la carrera
+ else if(moving&&Math.abs(p.vx)<150&&ok('walk')){a=A.walk;f=Math.floor(p.walk)%a.n;}
  else if(moving)f=Math.floor(p.walk)%a.n;
+ else if(ok('idle')){a=A.idle;f=animF(a,t);}
  const u=p.h*1.08/anim.ref,W=a.fw*u,H=a.fh*u;
  ctx.scale(p.face||1,1);ctx.translate(0,-bob);ctx.drawImage(a.img,f*a.fw,0,a.fw,a.fh,-a.cx*W,-a.fy*H,W,H);}
 // perseguidor con su retrato ilustrado: rebote al caminar, inclinación al agarrar, tambaleo aturdido
@@ -2156,7 +2239,7 @@ function drawHUD(){
   const A=AB[c.def.ab],dv=ctrlP?ctrlP.dev:'kb1',pd=usesPad(dv),key=pd||TOUCH_UI||dv==='remote'||dv==='none'||dv.startsWith('net:')?'':keyFor(dv,'ab'),ready=A.ch?c.charges>0:c.abCd<=0;
   const info=A.ch?'×'+c.charges:ready?'listo':c.abCd.toFixed(1)+' s';
   let tx=x+8;if(pd)tx+=RRPad.draw(ctx,tx,y0+76,RRConfig.settings.pad.map.ab[0]??3,RRPad.style(padIdxOf(dv)),15)+4;
-  ctx.font='800 11.5px Nunito,system-ui,sans-serif';ctx.fillStyle=ready?'#1f6a2a':'#8a6a4a';ctx.textAlign='left';ctx.fillText((key?key+' ':'')+A.n+' · '+info,tx,y0+76,cw-14-(tx-x-8));
+  ctx.font='800 11.5px Nunito,system-ui,sans-serif';ctx.fillStyle=ready?'#1f6a2a':'#8a6a4a';ctx.textAlign='left';ctx.fillText((key?key+' ':'')+abName(c.def)+' · '+info,tx,y0+76,cw-14-(tx-x-8));
   if(!A.ch&&!ready){rr(x+8,y0+81,bw,3,1.5);ctx.fillStyle='#d9c9a6';ctx.fill();rr(x+8,y0+81,bw*(1-clamp(c.abCd/A.cd,0,1)),3,1.5);ctx.fillStyle='#f2b705';ctx.fill();}
   if(c.shield>0)hudText('🥚',x+cw-14,y0+16,12,'#fff','center');
  });
@@ -2172,7 +2255,9 @@ function draw(t){
  const x0=cam.x-W/2/z-50,x1=cam.x+W/2/z+50,y0=cam.y-H/2/z-50,y1=cam.y+H/2/z+50;
  if(L.g11)g11Back(x0,x1,y0,y1,t);
  if(inGame()||state==='edit')for(const s of L.signs)if(s.y>y0-80&&s.y<y1+80)drawSign(s);
- for(const p of L.plats)if(p.x<x1+80&&p.x+p.w>x0-80&&p.y<y1&&p.y+p.h>y0)drawPlat(p);
+ const platVis=p=>p.x<x1+80&&p.x+p.w>x0-80&&p.y<y1&&p.y+p.h>y0;
+ for(const p of L.plats)if(p.capa==='fondo'&&platVis(p))drawPlat(p); // capas: fondo → normal → (frente, tras las aves)
+ for(const p of L.plats)if(!p.capa&&platVis(p))drawPlat(p);
  for(const m of movers)drawPlat({x:m.x,y:m.y,w:m.w,h:m.h,t:'mover',ref:m,art:m.art});
  for(const f of fragile)if(!f.broken)drawFragile(f,t);
  for(const g of gates)drawGate(g,t);
@@ -2189,6 +2274,8 @@ function draw(t){
  for(const s of segs)drawRope(s);
  if(inGame())for(const c of chickens)if(!c.dead)drawShadow(c);
  for(const c of chickens)if(!c.dead)drawChicken(c);
+ for(const p of L.plats)if(p.capa==='frente'&&platVis(p))drawPlat(p); // primer plano: tapa a las aves (postes, vigas delanteras…)
+ if(L.g11)g11Layer('frente',t);
  if(inGame())for(const c of chickens)drawEmote(c,t);
  for(const c of chickens)if(c.caught&&!c.dead){const bx=c.x-30,by=c.y-58;rr(bx,by,60,9,4);ctx.fillStyle='#3a1410';ctx.fill();rr(bx,by,60*clamp(c.esc,0,1),9,4);ctx.fillStyle='#9cff8a';ctx.fill();rr(bx,by,60,9,4);ctx.lineWidth=2;ctx.strokeStyle=OUT;ctx.stroke();hudText('¡Machaca SALTAR!',c.x,by-12,13,'#ffe08a','center');}
  for(const p of projs)drawProj(p);
@@ -2420,7 +2507,7 @@ const STAT=[['Velocidad',d=>d.spd,.9,1.25],['Salto',d=>d.jmp,.95,1.12],['Aleteo'
 const pips=(v,a,b)=>{const n=1+Math.round(clamp((v-a)/(b-a),0,1)*4);return'<span class="pips" aria-label="'+n+' de 5">'+[0,1,2,3,4].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')+'</span>';};
 function birdInfoHtml(D,where){const A=AB[D.ab],k=DEFS.indexOf(D),lk=!owns(k);return`<img src="${D.portrait}" alt=""><h3>${esc(D.name)}</h3><div class="who">${esc(D.role)} · ${D.gen==='F'?'hembra':'macho'}</div>
  <div class="stats">${STAT.map(([l,f,a,b])=>`<span>${l}</span>${pips(f(D),a,b)}`).join('')}</div>
- <p><i>Habilidad · ${A.n}:</i> ${A.d}${A.ch?' ('+A.ch+' por nido)':''}.</p><p><i>Pasiva:</i> ${esc(D.pas)}.</p>
+ ${abilityHtml(D)}
  <div class="tagl">${D.tags.map(t=>`<span>${ROLE[t]}</span>`).join('')}</div>`+
  (lk?`<div class="locknote"><b>🔒 Bloqueada</b>Consigue a ${esc(D.name)} en la Tienda por ${copFmt(BIRD_PRICE)}.${where==='room'?'':`<button type="button" data-shop="${k}">🛒 Ver en la tienda</button>`}</div>`:'');}
 const pcount=$('pcount'),slotsEl=$('slots'),noteEl=$('lobbyNote');
@@ -2535,13 +2622,13 @@ function openShop(k,from){shopReturn=from||'title';if(SHOP_BIRDS.includes(k))sho
 function renderShop(){const own=SHOP_BIRDS.filter(owns).length;
  $('shopOwned').innerHTML=`Tienes <b>${own}/${SHOP_BIRDS.length}</b> aves de la tienda`;
  $('shopGrid').innerHTML=SHOP_BIRDS.map((k,j)=>{const D=DEFS[k],o=owns(k),A=AB[D.ab];
-  return`<button type="button" class="scard${o?' own':''}${k===shopSel?' sel':''}" data-k="${k}" style="--i:${j};--c1:${D.wing};--c2:${D.col}" aria-label="${esc(D.name+', '+D.role+', '+(o?'ya es tuya':copFmt(BIRD_PRICE)))}">${o?'':'<b class="tagnew">Nueva</b>'}<span class="art"><img src="${D.portrait}" alt="" loading="lazy"></span><span class="txt"><small>${esc(D.role)}</small>${esc(D.name)}</span><span class="ab">✨ ${esc(A.n)}</span><span class="price">${o?'✓ Tuya':copFmt(BIRD_PRICE)}</span></button>`;}).join('');
+  return`<button type="button" class="scard${o?' own':''}${k===shopSel?' sel':''}" data-k="${k}" style="--i:${j};--c1:${D.wing};--c2:${D.col}" aria-label="${esc(D.name+', '+D.role+', '+(o?'ya es tuya':copFmt(BIRD_PRICE)))}">${o?'':'<b class="tagnew">Nueva</b>'}<span class="art"><img src="${D.portrait}" alt="" loading="lazy"></span><span class="txt"><small>${esc(D.role)}</small>${esc(D.name)}</span><span class="ab">✨ ${esc(abName(D))}</span><span class="price">${o?'✓ Tuya':copFmt(BIRD_PRICE)}</span></button>`;}).join('');
  renderShopFeat(shopSel);}
 function renderShopFeat(k){const D=DEFS[k],A=AB[D.ab],o=owns(k);
  $('shopFeat').innerHTML=`<div class="showstage"><span class="ribbon">${o?'✓ En tu bandada':'¡Disponible!'}</span><canvas data-bird="${k}" data-key="shop" aria-hidden="true"></canvas></div>
   <h3>${esc(D.name)}</h3><div class="who">${esc(D.role)} · ${D.gen==='F'?'hembra':'macho'}</div>
   <div class="stats">${STAT.map(([l,f,a,b])=>`<span>${l}</span>${pips(f(D),a,b)}`).join('')}</div>
-  <p><i>Habilidad · ${A.n}:</i> ${A.d}${A.ch?' ('+A.ch+' por nido)':''}.</p><p><i>Pasiva:</i> ${esc(D.pas)}.</p>
+  ${abilityHtml(D)}
   <button type="button" class="buybtn" id="buyBtn" data-k="${k}"${o?' disabled':''}>${o?'✓ Ya es tuya':`🛒 Comprar <small>${copFmt(BIRD_PRICE)}</small>`}</button>`;}
 function celebrate(txt){const box=document.createElement('div');box.className='confetti';const cols=['#ffcf3f','#d23a1f','#3fae49','#2f7bff','#ff8a00','#fff6e2'];
  for(let i=0;i<80;i++){const p=document.createElement('i');p.style.cssText=`--x:${Math.random()*100}vw;--c:${cols[i%cols.length]};--d:${1.4+Math.random()*1.4}s;--w:${Math.random()*.4}s;--dx:${(Math.random()-.5)*30}vw;--r:${(Math.random()-.5)*1440}deg`;box.append(p);}
@@ -2580,7 +2667,7 @@ requestAnimationFrame(idleLoop);
 const chUnlocked=new Set((()=>{try{const v=JSON.parse(localStorage.getItem('rrr.chUnlocked')||'[]');return Array.isArray(v)?v.filter(k=>CHASERS[k]):[];}catch(e){return[];}})());
 function unlockChaser(k){if(!CHASERS[k]||chUnlocked.has(k))return;chUnlocked.add(k);try{localStorage.setItem('rrr.chUnlocked',JSON.stringify([...chUnlocked]));}catch(e){}
  pop(cam.x,cam.y-140,'¡Perseguidor desbloqueado: '+CHASERS[k].name+'!','#ffcf3f');}
-const CH_PICK=[['nivel','Del nivel','📜','El perseguidor que trae cada subnivel.'],['granjero'],['esposa'],['trabajador'],['gato'],['perro'],['sorpresa','Sorpresa','❓','Uno al azar cada vez que empieza el nivel.'],['ninguno','Ninguno','🚫','Sin perseguidor: para practicar el recorrido.']];
+const CH_PICK=[['nivel','Del nivel','📜','El perseguidor que trae cada subnivel.'],['granjero'],['esposa'],['trabajador'],['gato'],['perro'],['felino'],['perra'],['rastreador'],['sorpresa','Sorpresa','❓','Uno al azar cada vez que empieza el nivel.'],['ninguno','Ninguno','🚫','Sin perseguidor: para practicar el recorrido.']];
 const chEff=(LV,key)=>LV.chaser; // el perseguidor no se elige: siempre el del nivel
 // botón de empezar: el glifo del mando (Y, △ o X según la marca) si hay mando conectado y en uso; si no, la tecla
 function runGlyph(){return RRPad.count>0&&RRPad.device==='pad'?RRPad.html(3):TOUCH_UI?'':`<span class="gl key">${esc(RRConfig.keyLabel((RRConfig.settings.keys.sys.ready||['KeyR'])[0]))}</span>`;}
@@ -3232,7 +3319,7 @@ requestAnimationFrame(frame);
    Solo existe con #editor en la URL. El editor modifica el nivel en vivo (L) y vuelve a armar las piezas dinámicas. */
 if(EDITOR)window.RREditorAPI={
  get L(){return L;},LEVELS,get levelIdx(){return levelIdx;},cam,cv,get ctx(){return ctx;},get W(){return W;},get H(){return H;},
- get state(){return state;},get testing(){return !!(ED&&ED.testing);},ESC11,FAUNA,TEX,ok,hudText,screenToWorld,lobby,
+ get state(){return state;},get testing(){return !!(ED&&ED.testing);},ESC11,FAUNA,CHASERS,TEX,ok,hudText,screenToWorld,lobby,g11Defaults,
  register(e){ED=e;},
  // entra al modo edición con el subnivel idx (sin aves, sin perseguidor y sin simulación)
  enter(idx){if(idx!==undefined){levelIdx=idx;L=LEVELS[idx];}if(L.g11)g11Assets();refreshLevel();

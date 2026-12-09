@@ -160,6 +160,10 @@ html.pad .kbonly{display:none}html.pad .padonly{display:inline}
 .binfo .tagl span{font:800 11.5px Nunito,sans-serif;background:#c9f2b0;border:2px solid #1b1b1b;border-radius:999px;padding:0 7px}
 .binfo p{font-size:13px;line-height:1.4;margin:0;font-weight:700}
 .binfo p i{font-style:normal;color:#9a3a12;font-weight:800}
+/* fichas: etiqueta de cada habilidad del documento (F = activa · pasiva · próximamente) */
+.abk{display:inline-block;font:800 10.5px/1.5 Nunito,system-ui,sans-serif;padding:0 6px;border-radius:6px;background:#2f6a2a;color:#fff;vertical-align:1px}
+.abk.pas{background:#2f5a8a}.abk.soon{background:#8a7a66}
+.binfo p small,#shopFeat p small{display:block;font-size:11.5px;font-weight:700;opacity:.75}
 .lobbyTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,380px);gap:12px;align-items:start}
 @media (max-width:900px){.lobbyTop{grid-template-columns:1fr}}
 /* probador de mando en Opciones */
@@ -395,6 +399,12 @@ html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
 .menu.mv button::before{content:"";position:absolute;inset:0;background:var(--tb) center/100% 100% no-repeat;filter:drop-shadow(0 6px 0 rgba(27,27,27,.9));z-index:0;transition:background-image .05s}
 .menu.mv button::after{content:"";position:absolute;inset:-9px -12px;background:url(../img/menu_assets/efectos/brillo_1.png) center/100% 100% no-repeat;opacity:0;transition:opacity .15s;z-index:0;pointer-events:none}
 .menu.mv button>*{position:relative;z-index:1}
+/* tabla de cada opción (normal y seleccionada): se declaran aquí y no en index.html porque una url() relativa en una
+   variable se resuelve contra la hoja que la usa (css/), y desde index.html apuntaba a css/img/… y no se veía */
+#mLocal{--tb:url(../img/menu_assets/tablas/normal_1.png);--ts:url(../img/menu_assets/tablas/seleccionada_1.png)}
+#mOnline{--tb:url(../img/menu_assets/tablas/normal_2.png);--ts:url(../img/menu_assets/tablas/seleccionada_2.png)}
+#mShop{--tb:url(../img/menu_assets/tablas/normal_3.png);--ts:url(../img/menu_assets/tablas/seleccionada_3.png)}
+#mOptions{--tb:url(../img/menu_assets/tablas/normal_4.png);--ts:url(../img/menu_assets/tablas/seleccionada_4.png)}
 .menu.mv button:focus-visible,.menu.mv button:hover,html.navmode .menu.mv button.nf{background:none;color:transparent;outline:none}
 .menu.mv button:focus-visible::before,.menu.mv button:hover::before,html.navmode .menu.mv button.nf::before{background-image:var(--ts)}
 .menu.mv button:focus-visible::after,.menu.mv button:hover::after,html.navmode .menu.mv button.nf::after{opacity:1}
