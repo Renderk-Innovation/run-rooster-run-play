@@ -1958,13 +1958,30 @@ function drawChaser(t){if(!P||!P.phys)return;const p=P,K=p.K;
  if(K.lamp&&p.state!=='carry'){const cone=lampCone();ctx.save();const g=ctx.createRadialGradient(cone.ox,cone.oy,6,cone.ox,cone.oy,cone.len);g.addColorStop(0,p.lit?'rgba(255,240,150,.5)':'rgba(255,240,170,.32)');g.addColorStop(1,'rgba(255,240,170,0)');
   ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(cone.ox,cone.oy);ctx.arc(cone.ox,cone.oy,cone.len,cone.a-cone.half,cone.a+cone.half);ctx.closePath();ctx.fill();ctx.restore();}
  if(K.hook&&p.hookFx>0&&p.hookTo){const[hx,hy]=handPos(p);strokeLine([[hx,hy],[p.hookTo.x,p.hookTo.y]],'#8a5a2e',4);}
- ctx.save();ctx.translate(p.x,p.y);ell(0,-1,p.w*.6,6,0,'rgba(20,12,6,.35)',0);
- if(p.state==='crouch')ctx.scale(1.12,.8);else if(p.state==='leap'){ctx.translate(0,-p.h/2);ctx.rotate(Math.sin(t*9)*.22*(p.face||1));ctx.translate(0,p.h/2);}
- if(sprOk(K.spr))drawChaserSpr(p,t);else if(K.cat)drawCat(p,t);else if(K.dog)drawDog(p,t);else drawHuman(p,t);ctx.restore();
+ ctx.save();ctx.translate(p.x,p.y);ell(0,-1,p.w*.6,6,0,'rgba(20,12,6,.35)',0);const anim=chaserAnim(K);
+ if(!anim){if(p.state==='crouch')ctx.scale(1.12,.8);else if(p.state==='leap'){ctx.translate(0,-p.h/2);ctx.rotate(Math.sin(t*9)*.22*(p.face||1));ctx.translate(0,p.h/2);}}
+ if(anim)drawChaserAnim(p,t,anim);else if(sprOk(K.spr))drawChaserSpr(p,t);else if(K.cat)drawCat(p,t);else if(K.dog)drawDog(p,t);else drawHuman(p,t);ctx.restore();
  const top=p.y-p.h-(K.cat||K.dog?10:22);
  if(p.state==='windup')hudText('¡!',p.x,top-16-Math.sin(t*24)*3,26,'#ff5a3c','center');
- if(p.state==='stun')for(let i=0;i<3;i++){const a=t*4+i*2.1;poly(STAR.map(([x,y])=>[x+p.x+Math.cos(a)*26,y+top+8+Math.sin(a)*7]),'#fff3a0',1.5);}
+ if(p.state==='stun'&&!(anim&&anim.a.stunned))for(let i=0;i<3;i++){const a=t*4+i*2.1;poly(STAR.map(([x,y])=>[x+p.x+Math.cos(a)*26,y+top+8+Math.sin(a)*7]),'#fff3a0',1.5);}
  if(p.state!=='carry')hudText(K.name,p.x,top-(p.state==='windup'?40:14),13,'#ffd0c4','center');}
+/* perseguidores con animación (tools/sprites/preparar_perseguidores.py → sprites/perseguidores/, manifiesto en
+   window.RR_PERSEGUIDORES): run, jump, catch y stunned en tiras de n cuadros. Se bajan la primera vez que ese
+   perseguidor sale en pantalla; mientras tanto (o si no tiene) se dibuja con su retrato como antes. */
+function chaserAnim(K){const M=window.RR_PERSEGUIDORES&&RR_PERSEGUIDORES[K.img];if(!M)return null;
+ if(!K.anim){K.anim={ref:M.ref,a:{}};for(const k in M.anims){const m=M.anims[k];K.anim.a[k]=Object.assign({img:loadImg(m.src)},m);}}
+ const A=K.anim.a;return A.run&&A.run.img.complete&&A.run.img.naturalWidth?K.anim:null;}
+function drawChaserAnim(p,t,anim){const A=anim.a,ok=k=>A[k]&&A[k].img.complete&&A[k].img.naturalWidth?A[k]:null,
+  moving=Math.abs(p.vx)>20&&p.grounded,last=a=>a.n-1;let a=A.run,f=0,bob=0;
+ if(p.state==='stun'&&ok('stunned')){a=A.stunned;f=Math.floor(t*10)%a.n;}
+ else if(p.state==='windup'&&ok('catch')){a=A.catch;f=Math.min(last(a),Math.floor(p.t/.4*a.n*.8));} // el golpe llega al final de la carga
+ else if(p.state==='carry'&&ok('catch')){a=A.catch;f=last(a);if(moving)bob=Math.abs(Math.sin(p.walk*1.1))*4;}
+ else if(p.state==='crouch'&&ok('jump')){a=A.jump;f=Math.min(1,Math.floor(p.t/.45*2));}
+ else if(p.state==='leap'&&ok('jump')){a=A.jump;const k=clamp(p.t/(p.lT||.6),0,.999);f=Math.min(last(a)-1,2+Math.floor(k*(a.n-3)));}
+ else if(!p.grounded&&ok('jump')){a=A.jump;f=a.n>>1;}
+ else if(moving)f=Math.floor(p.walk)%a.n;
+ const u=p.h*1.08/anim.ref,W=a.fw*u,H=a.fh*u;
+ ctx.scale(p.face||1,1);ctx.translate(0,-bob);ctx.drawImage(a.img,f*a.fw,0,a.fw,a.fh,-a.cx*W,-a.fy*H,W,H);}
 // perseguidor con su retrato ilustrado: rebote al caminar, inclinación al agarrar, tambaleo aturdido
 function drawChaserSpr(p,t){const K=p.K,s=K.spr,H=K.cat?58:K.dog?80:p.h*1.08,moving=Math.abs(p.vx)>20&&p.grounded;
  ctx.scale((p.face||1)*(K.flip||1),1);let rot=0,sx=1,sy=1,bob=0,a=0,b=0,la=0,lb=0;
