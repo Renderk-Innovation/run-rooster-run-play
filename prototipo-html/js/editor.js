@@ -20,7 +20,7 @@ const r0=n=>Math.round(n);
 // cada tipo sabe dónde vive en el nivel, cómo se ve su rectángulo y cómo se mueve
 const rectGet=o=>({x:o.x,y:o.y,w:o.w,h:o.h}),rectSet=(o,r)=>{o.x=r.x;o.y=r.y;o.w=r.w;o.h=r.h;};
 const pt=(w,h,oy)=>({get:o=>({x:o.x-w/2,y:o.y-(oy??h/2),w,h}),set:(o,r)=>{o.x=r0(r.x+w/2);o.y=r0(r.y+(oy??h/2));},fixed:true});
-const g11=L=>L.g11;
+const g11=L=>L.g11,g12=L=>L.g12||{};
 const KINDS=[
  {id:'plats',name:'Plataforma',color:'#ffd24a',list:L=>L.plats,get:rectGet,set:rectSet},
  {id:'ladders',name:'Escalera',color:'#7fe0ff',list:L=>L.ladders,get:rectGet,set:rectSet},
@@ -42,27 +42,60 @@ const KINDS=[
  {id:'wet',name:'Zona mojada',color:'#5aa8ff',list:L=>L.wet||[],get:o=>({x:o.x,y:-16,w:o.x1-o.x,h:16}),set:(o,r)=>{o.x=r0(r.x);o.x1=r0(r.x+r.w);},fixH:true},
  {id:'bales',name:'Paca colgante',color:'#e2c46a',list:L=>L.bales,get:o=>({x:o.px-100,y:o.py+o.len-33,w:200,h:66}),set:(o,r)=>{o.px=r0(r.x+100);o.py=r0(r.y+33-o.len);},fixed:true},
  // piezas propias del 1.1 (L.g11)
- {id:'cage',name:'Jaula',color:'#ffd24a',g11:1,one:true,list:L=>[g11(L).cage],get:rectGet,set:rectSet},
- {id:'win',name:'Ventana (linterna)',color:'#7fe0ff',g11:1,one:true,list:L=>[g11(L).win],get:rectGet,set:rectSet},
- {id:'pit',name:'Hueco del pajar',color:'#ff6a5a',g11:1,one:true,list:L=>[g11(L).pit],get:o=>({x:o.x,y:0,w:o.w,h:40}),set:(o,r)=>{o.x=r0(r.x);o.w=r0(r.w);},fixH:true},
+ {id:'cage',put:(L,o)=>{L.g11.cage=o;},name:'Jaula',color:'#ffd24a',g11:1,one:true,list:L=>g11(L).cage?[g11(L).cage]:[],get:rectGet,set:rectSet},
+ // la linterna se mueve junto con su ventana
+ {id:'wins',name:'Ventana (linterna)',color:'#7fe0ff',g11:1,list:L=>g11(L).wins||[],get:rectGet,
+  set(o,r){const dx=r0(r.x)-o.x,dy=r0(r.y)-o.y;rectSet(o,r);if(o.lamp){o.lamp.x+=dx;o.lamp.y+=dy;}}},
+ {id:'pits',name:'Hueco con heno',color:'#ff6a5a',g11:1,list:L=>g11(L).pits||[],get:o=>({x:o.x,y:0,w:o.w,h:40}),set:(o,r)=>{o.x=r0(r.x);o.w=r0(r.w);},fixH:true},
  {id:'loose',name:'Tablón flojo',color:'#ff9a3a',g11:1,list:L=>g11(L).loose,get:rectGet,set:rectSet},
  {id:'covers',name:'Escondite (linterna)',color:'#8aff9a',g11:1,list:L=>g11(L).covers,get:rectGet,set:rectSet},
- {id:'pull',name:'Polea de tracción',color:'#b98cff',g11:1,one:true,list:L=>[g11(L).pull],get:o=>({x:o.x,y:o.y0,w:o.w,h:18}),
+ {id:'pulls',name:'Plataforma a tirones',color:'#b98cff',g11:1,list:L=>g11(L).pulls||[],get:o=>({x:o.x,y:o.y0,w:o.w,h:18}),
   set(o,r){const dx=r0(r.x)-o.x,dy=r0(r.y)-o.y0;o.x+=dx;o.y0+=dy;o.y1+=dy;o.top+=dy;o.w=r0(r.w);if(o.bar){o.bar[0]+=dx;o.bar[1]+=dx;o.bar[2]+=dy;}},fixH:true},
- {id:'cwA',name:'Contrapeso A',color:'#b98cff',g11:1,one:true,list:L=>[g11(L).cw.A],get:o=>({x:o.x,y:o.y0,w:o.w,h:18}),
+ {id:'cwA',name:'Contrapeso A',color:'#b98cff',g11:1,one:true,list:L=>g11(L).cw?[g11(L).cw.A]:[],get:o=>({x:o.x,y:o.y0,w:o.w,h:18}),
   set(o,r){const dy=r0(r.y)-o.y0;o.x=r0(r.x);o.w=r0(r.w);o.y0+=dy;o.y1+=dy;},fixH:true},
- {id:'cwB',name:'Contrapeso B',color:'#b98cff',g11:1,one:true,list:L=>[g11(L).cw.B],get:o=>({x:o.x,y:o.y0,w:o.w,h:18}),
+ {id:'cwB',name:'Contrapeso B',color:'#b98cff',g11:1,one:true,list:L=>g11(L).cw?[g11(L).cw.B]:[],get:o=>({x:o.x,y:o.y0,w:o.w,h:18}),
   set(o,r){const dy=r0(r.y)-o.y0;o.x=r0(r.x);o.w=r0(r.w);o.y0+=dy;o.y1+=dy;},fixH:true},
- {id:'hook',name:'Paca del gancho',color:'#e2c46a',g11:1,one:true,list:L=>[g11(L).hook],get:o=>({x:o.x,y:o.y0,w:o.w,h:o.h}),
+ {id:'hooks',name:'Gancho de heno',color:'#e2c46a',g11:1,list:L=>g11(L).hooks||[],get:o=>({x:o.x,y:o.y0,w:o.w,h:o.h}),
   set(o,r){const dy=r0(r.y)-o.y0;o.x=r0(r.x);o.w=r0(r.w);o.h=r0(r.h);o.y0+=dy;o.y1+=dy;}},
- {id:'cat',name:'Recorrido de Shyru',color:'#ff9ad0',g11:1,one:true,list:L=>[g11(L).cat],get:o=>({x:o.x0,y:o.y-34,w:o.x1-o.x0,h:34}),
+ {id:'seesaws',name:'Balancín',color:'#ffb347',g11:1,list:L=>g11(L).seesaws||[],get:o=>({x:o.x,y:o.y,w:o.w,h:12}),set:(o,r)=>{o.x=r0(r.x);o.y=r0(r.y);o.w=r0(r.w);},fixH:true},
+ {id:'hens',name:'Clueca (huevos rodando)',color:'#fff3c4',g11:1,list:L=>g11(L).hens||[],get:o=>({x:o.x-40,y:o.y-46,w:80,h:46}),
+  set(o,r){const dx=r0(r.x+40)-o.x;o.x+=dx;o.x1+=dx;o.y=r0(r.y+46);},fixed:true},
+ {id:'cat',put:(L,o)=>{L.g11.cat=o;},name:'Recorrido de Shyru',color:'#ff9ad0',g11:1,one:true,list:L=>g11(L).cat?[g11(L).cat]:[],get:o=>({x:o.x0,y:o.y-34,w:o.x1-o.x0,h:34}),
   set(o,r){const dy=r0(r.y+34)-o.y;o.x0=r0(r.x);o.x1=r0(r.x+r.w);o.y+=dy;o.cy+=dy;},fixH:true},
- {id:'rake',name:'Rastrillo',color:'#e6c79a',g11:1,one:true,list:L=>[g11(L).rake],get:o=>({x:o.x,y:-50,w:o.w,h:50}),set:(o,r)=>{o.x=r0(r.x);o.w=r0(r.w);},fixH:true},
- {id:'lever',name:'Palanca',color:'#ffb347',g11:1,one:true,list:L=>[g11(L).lever],...pt(40,40,30)},
- {id:'sack',name:'Saco péndulo',color:'#e6c79a',g11:1,one:true,list:L=>[g11(L).sack],get:o=>({x:o.px-32,y:o.py+o.len-64,w:64,h:64}),
+ {id:'rake',put:(L,o)=>{L.g11.rake=o;},name:'Rastrillo',color:'#e6c79a',g11:1,one:true,list:L=>g11(L).rake?[g11(L).rake]:[],get:o=>({x:o.x,y:-50,w:o.w,h:50}),set:(o,r)=>{o.x=r0(r.x);o.w=r0(r.w);},fixH:true},
+ {id:'lever',put:(L,o)=>{L.g11.lever=o;},name:'Palanca (contraventanas)',color:'#ffb347',g11:1,one:true,list:L=>g11(L).lever?[g11(L).lever]:[],...pt(40,40,30)},
+ {id:'exitLever',put:(L,o)=>{L.g11.exitLever=o;},name:'Palanca de salida',color:'#ffd24a',g11:1,one:true,list:L=>g11(L).exitLever?[g11(L).exitLever]:[],...pt(40,40,30)},
+ {id:'sacks',name:'Saco péndulo',color:'#e6c79a',g11:1,list:L=>g11(L).sacks||[],get:o=>({x:o.px-32,y:o.py+o.len-64,w:64,h:64}),
   set:(o,r)=>{o.px=r0(r.x+32);o.py=r0(r.y+64-o.len);},fixed:true},
- {id:'lamp',name:'Linterna de Don Ramiro',color:'#ffe08a',g11:1,one:true,list:L=>[g11(L).lamp],...pt(30,30)},
- {id:'nest5',name:'Pila del nido 5',color:'#9cff8a',g11:1,one:true,list:L=>[g11(L).nest5],get:o=>({x:o.x,y:o.y-20,w:o.w,h:20}),set:(o,r)=>{o.x=r0(r.x);o.w=r0(r.w);o.y=r0(r.y+20);},fixH:true},
+ {id:'lamp',name:'Linterna de Don Ramiro',color:'#ffe08a',g11:1,list:L=>(g11(L).wins||[]).map(w=>w.lamp).filter(Boolean),...pt(30,30)},
+ // piezas propias del 1.2 (L.g12): montañas de heno, tobogán, horquillas, cuerdas, cepos, cubeta, gotera, rollos, contrapeso, lámpara y Don Ramiro
+ {id:'montes',arr:'montes',name:'Montaña de heno',color:'#e2c46a',g12:1,list:L=>g12(L).montes||[],get:o=>({x:o.x,y:(o.y||0)-o.h,w:o.w,h:o.h}),set:(o,r)=>{o.x=r0(r.x);o.w=r0(r.w);o.h=r0((o.y||0)-r.y);}},
+ {id:'slides',arr:'slides',name:'Tramo de tobogán',color:'#ffb347',g12:1,list:L=>g12(L).slides||[],get:o=>({x:Math.min(o.x0,o.x1),y:Math.min(o.y0,o.y1),w:Math.abs(o.x1-o.x0),h:Math.abs(o.y1-o.y0)}),
+  set(o,r){const dx=r0(r.x)-Math.min(o.x0,o.x1),dy=r0(r.y)-Math.min(o.y0,o.y1);o.x0+=dx;o.x1+=dx;o.y0+=dy;o.y1+=dy;},fixed:true},
+ {id:'forks',arr:'forks',name:'Horquilla escondida',color:'#cfd6dc',g12:1,list:L=>g12(L).forks||[],get:o=>({x:o.x-20,y:-60,w:40,h:40}),set:(o,r)=>{o.x=r0(r.x+20);},fixH:true},
+ {id:'cuerdas',arr:'cuerdas',name:'Cuerda colgante',color:'#a07a40',g12:1,list:L=>g12(L).cuerdas||[],get:o=>({x:o.x-14,y:o.y,w:28,h:o.len}),set:(o,r)=>{o.x=r0(r.x+14);o.y=r0(r.y);o.len=r0(r.h);}},
+ {id:'cepos',arr:'cepos',name:'Cepo',color:'#ff6a5a',g12:1,list:L=>g12(L).cepos||[],get:o=>({x:o.x-25,y:-30,w:50,h:30}),set:(o,r)=>{o.x=r0(r.x+25);},fixH:true},
+ {id:'cubeta',put:(L,o)=>{L.g12.cubeta=o;},name:'Cubeta en polea',color:'#b98cff',g12:1,one:true,list:L=>g12(L).cubeta?[g12(L).cubeta]:[],get:o=>({x:o.x,y:o.y1,w:o.w,h:o.y0-o.y1}),
+  set(o,r){o.x=r0(r.x);o.w=r0(r.w);const d=r0(r.y)-o.y1;o.y1+=d;o.y0=r0(r.y+r.h);o.top+=d;}},
+ {id:'foso',put:(L,o)=>{L.g12.foso=o;},name:'Foso de la paca',color:'#5aa8ff',g12:1,one:true,list:L=>g12(L).foso?[g12(L).foso]:[],get:o=>({x:o.x,y:0,w:o.w,h:o.y}),set:(o,r)=>{o.x=r0(r.x);o.w=r0(r.w);},fixH:true},
+ {id:'gotera',put:(L,o)=>{L.g12.gotera=o;},name:'Gotera y charco',color:'#9fd8ff',g12:1,one:true,list:L=>g12(L).gotera?[g12(L).gotera]:[],get:o=>({x:o.x0,y:o.y,w:o.x1-o.x0,h:-o.y}),
+  set(o,r){const dx=r0(r.x)-o.x0;o.x0+=dx;o.x1=r0(r.x+r.w);o.x+=dx;o.y=r0(r.y);},fixH:true},
+ {id:'marcas',arr:'marcas',name:'Marca de destino',color:'#8cc8ff',g12:1,list:L=>g12(L).marcas||[],get:rectGet,set:rectSet},
+ {id:'cwt12',name:'Contrapeso con traba (plataforma)',color:'#b98cff',g12:1,one:true,list:L=>g12(L).cwt?[g12(L).cwt.A]:[],get:o=>({x:o.x,y:o.y0,w:o.w,h:18}),
+  set(o,r){const dy=r0(r.y)-o.y0;o.x=r0(r.x);o.w=r0(r.w);o.y0+=dy;o.y1+=dy;},fixH:true},
+ {id:'cwt12b',name:'Contrapeso con traba (paca)',color:'#b98cff',g12:1,one:true,list:L=>g12(L).cwt?[g12(L).cwt.B]:[],get:o=>({x:o.x,y:o.y0,w:o.w,h:60}),
+  set(o,r){const dy=r0(r.y)-o.y0;o.x=r0(r.x);o.w=r0(r.w);o.y0+=dy;o.y1+=dy;},fixH:true},
+ {id:'lampara12',put:(L,o)=>{L.g12.lampara=o;},name:'Lámpara colgante',color:'#ffe08a',g12:1,one:true,list:L=>g12(L).lampara?[g12(L).lampara]:[],...pt(30,30)},
+ {id:'ramiro',put:(L,o)=>{L.g12.ramiro=o;},name:'Recorrido de Don Ramiro',color:'#ff9a7a',g12:1,one:true,list:L=>g12(L).ramiro?[g12(L).ramiro]:[],get:o=>({x:o.x0,y:-180,w:o.x1-o.x0,h:180}),
+  set:(o,r)=>{o.x0=r0(r.x);o.x1=r0(r.x+r.w);},fixH:true},
+ {id:'sacos12',arr:'sacos',name:'Saco colgante (plataforma)',color:'#e6c79a',g12:1,list:L=>g12(L).sacos||[],get:o=>({x:o.px-32,y:o.py+o.len-40,w:64,h:40}),
+  set:(o,r)=>{o.px=r0(r.x+32);o.py=r0(r.y+40-o.len);},fixed:true},
+ {id:'rollos12',name:'Rollos del pajar (rampa)',color:'#e2c46a',g12:1,one:true,put:(L,o)=>{L.g12.rollos=o;},list:L=>g12(L).rollos?[g12(L).rollos]:[],
+  get:o=>{const[a,b,c,d]=o.ramp;return{x:Math.min(a,c),y:Math.min(b,d),w:Math.abs(c-a)||10,h:Math.abs(d-b)||10};},
+  set(o,r){const[a,b,c,d]=o.ramp,dx=r0(r.x)-Math.min(a,c),dy=r0(r.y)-Math.min(b,d);o.ramp=[a+dx,b+dy,c+dx,d+dy];},fixed:true},
+ {id:'hoja12',name:'Hoja del portón',color:'#c08a4a',g12:1,one:true,list:L=>g12(L).hoja?[g12(L).hoja]:[],get:o=>({x:o.x-o.h*.42,y:o.y,w:o.h*.42,h:o.h}),
+  set(o,r){o.x=r0(r.x+r.w);o.y=r0(r.y);o.h=r0(r.h);},keepAr:true,extra:{cerca:520,ancho:0}},
+ {id:'nest5',name:'Pila del nido 5',color:'#9cff8a',g11:1,one:true,list:L=>g11(L).nest5?[g11(L).nest5]:[],get:o=>({x:o.x,y:o.y-20,w:o.w,h:20}),set:(o,r)=>{o.x=r0(r.x);o.w=r0(r.w);o.y=r0(r.y+20);},fixH:true},
  {id:'perches',name:'Cuerdas de percha',color:'#7fe0ff',g11:1,list:L=>g11(L).perches||[],get:o=>({x:o.x,y:o.y,w:o.w,h:12}),
   set(o,r){const dy=r0(r.y)-o.y;o.x=r0(r.x);o.w=r0(r.w);o.y+=dy;if(o.top>-890)o.top+=dy;},fixH:true},
  {id:'items',name:'Objeto dorado',color:'#ffd24a',g11:1,list:L=>g11(L).items,...pt(32,36)},
@@ -79,16 +112,21 @@ const KINDS=[
  // escenografía que antes estaba fija en el código
  {id:'webs',name:'Telaraña',color:'#d8d8ff',g11:1,list:L=>g11(L).webs||(g11(L).webs=[]),
   get:o=>({x:o[0],y:o[1],w:o[2],h:o[2]*ar('telarana_a')}),set:(o,r)=>{o[0]=r0(r.x);o[1]=r0(r.y);o[2]=r0(r.w);},keepAr:true,tuple:['x','y','ancho','espejo (1 = sí)'],tdef:[0,0,80,0]},
- {id:'bars',name:'Travesaño de polea',color:'#c08a4a',g11:1,one:true,list:L=>[g11(L).pull.bar,g11(L).cw.bar].filter(Boolean),
+ {id:'bars',name:'Travesaño de polea',color:'#c08a4a',g11:1,one:true,list:L=>(g11(L).pulls||[]).map(p=>p.bar).concat([g11(L).cw&&g11(L).cw.bar]).filter(Boolean),
   get:b=>({x:b[0],y:b[2]-13,w:b[1]-b[0],h:26}),set:(b,r)=>{b[0]=r0(r.x);b[1]=r0(r.x+r.w);b[2]=r0(r.y+13);},fixH:true,tuple:['x inicio','x fin','y (centro)']},
  // capas de fondo repetidas con paralaje (pared, estructura de vigas con soportes…): se eligen en el panel Capas
  {id:'fondo',name:'Capa de fondo',color:'#9ad0ff',g11:1,bg:true,list:L=>g11(L).fondo||(g11(L).fondo=[]),
-  get:o=>({x:A.L.x0,y:o.y,w:A.L.x1-A.L.x0,h:o.h}),set:(o,r)=>{o.y=r0(r.y);o.h=r0(r.h);},fixW:true,extra:{x:0,alfa:1,oculto:false}},
+  get:o=>({x:A.L.x0+(o.x||0),y:o.y,w:A.L.x1-A.L.x0,h:o.h}),set:(o,r)=>{o.x=r0(r.x-A.L.x0);o.y=r0(r.y);o.h=r0(r.h);},fixW:true,extra:{x:0,alfa:1,oculto:false}},
 ];
-// todas las plataformas pueden ir en otra capa
-KINDS[0].extra={capa:''};
+// cualquier pieza puede ir en otra capa (fondo · normal · sobre · frente · tope). No llevan capa propia las que se
+// dibujan junto con otra (lado B de los contrapesos, linterna de la ventana, travesaños), la ruta ni las capas de fondo
+const SIN_CAPA=new Set(['route','cwB','cwt12b','lamp','bars','nest5','covers','fondo']);
+for(const K of KINDS){if(SIN_CAPA.has(K.id)||K.capaIdx!==undefined)continue;
+ if(K.tuple){if(K.id==='webs'){K.tuple=[...K.tuple,'capa'];K.tdef=[...K.tdef,''];K.topts={...(K.topts||{}),4:'capa'};K.capaIdx=4;}
+  else if(K.id==='lamps'){K.tuple=[...K.tuple,'capa'];K.tdef=[...K.tdef,''];K.topts={...(K.topts||{}),5:'capa'};K.capaIdx=5;}continue;}
+ K.extra={...(K.extra||{}),capa:''};}
 const KIND=Object.fromEntries(KINDS.map(k=>[k.id,k]));
-const kindsFor=L=>KINDS.filter(k=>!k.g11||L.g11);
+const kindsFor=L=>KINDS.filter(k=>(!k.g11||L.g11)&&(!k.g12||L.g12||L.g11));
 
 /* ---------- estado ---------- */
 const ED={testing:false};
@@ -112,7 +150,9 @@ const snap=()=>JSON.stringify(data(L()));
 function apply(s){const Lv=L();for(const k of Object.keys(Lv))if(!SKIP.has(k))delete Lv[k];Object.assign(Lv,JSON.parse(s));if(Lv.g11&&A.g11Defaults)A.g11Defaults(Lv.g11);A.refresh();}
 const draftKey=()=>'rrr-editor-'+(L().sub||A.levelIdx);
 function commit(){const s=snap();if(s===cur)return;undo.push(cur);if(undo.length>200)undo.shift();redo.length=0;cur=s;A.refresh();saveDraft();renderProps();renderLayers();}
-function saveDraft(){try{if(cur===base[L().sub])localStorage.removeItem(draftKey());else localStorage.setItem(draftKey(),cur);}catch(e){}markDirty();}
+// el borrador guarda también la huella del archivo del que salió: si el archivo cambia (otra versión del nivel), no se aplica sin preguntar
+const huella=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return String(h);};
+function saveDraft(){try{if(cur===base[L().sub]){localStorage.removeItem(draftKey());localStorage.removeItem(draftKey()+'-base');}else{localStorage.setItem(draftKey(),cur);localStorage.setItem(draftKey()+'-base',huella(base[L().sub]));}}catch(e){}markDirty();}
 function markDirty(){const d=cur!==base[L().sub];$('edDirty').textContent=d?'● cambios sin guardar en archivo (borrador guardado en el navegador)':'✓ igual al archivo';$('edDirty').className=d?'dirty':'';}
 function doUndo(){if(!undo.length)return toast('No hay nada que deshacer');redo.push(cur);cur=undo.pop();apply(cur);fixSel();saveDraft();renderProps();renderLayers();}
 function doRedo(){if(!redo.length)return toast('No hay nada que rehacer');undo.push(cur);cur=redo.pop();apply(cur);fixSel();saveDraft();renderProps();renderLayers();}
@@ -132,7 +172,11 @@ function openLevel(i){if(ED.testing)back();A.enter(i);const sub=L().sub;
  if(!(sub in base))base[sub]=snap();
  cur=snap();undo=[];redo=[];sel=null;multi=[];placing=null;
  let d=null;try{d=localStorage.getItem(draftKey());}catch(e){}
- if(d&&d!==cur){try{apply(d);cur=d;toast('Se recuperó tu borrador sin guardar de '+sub+'. «Descartar borrador» vuelve al archivo.',5000);}catch(e){}}
+ if(d&&d!==cur){let hb=null;try{hb=localStorage.getItem(draftKey()+'-base');}catch(e){}
+  const viejo=hb!==huella(base[sub]);
+  if(viejo&&!confirm('Hay un borrador sin guardar de '+sub+' hecho sobre una versión ANTERIOR del archivo (puede traer piezas que ya no existen).\n\nAceptar: recuperarlo igual · Cancelar: abrir el archivo actual (el borrador viejo se guarda aparte por si acaso)')){
+   try{localStorage.setItem(draftKey()+'-viejo',d);localStorage.removeItem(draftKey());localStorage.removeItem(draftKey()+'-base');}catch(e){}toast('Se abrió el archivo actual de '+sub+'.',4000);}
+  else{try{apply(d);cur=d;toast('Se recuperó tu borrador sin guardar de '+sub+'. «Descartar borrador» vuelve al archivo.',5000);}catch(e){}}}
  const Lv=L(),c=Lv.cps[0]||{x:300,y:0};A.cam.x=c.x+400;A.cam.y=-300;A.cam.z=.7;
  $('edLevel').value=i;renderPalette();renderProps();renderLayers();markDirty();}
 
@@ -161,12 +205,15 @@ function magnetize(r,skipIt){if(!magnet||held.Alt)return r;const t=9/A.cam.z;let
 /* ---------- ratón ---------- */
 const cv=A.cv;
 function world(e){const[x,y]=A.screenToWorld(e);mouse.x=x;mouse.y=y;const b=cv.getBoundingClientRect();mouse.sx=e.clientX-b.left;mouse.sy=e.clientY-b.top;return[x,y];}
+// doble clic en un espacio vacío: elige la capa de fondo que está bajo el cursor (la de más adelante: estructura antes que pared)
+cv.addEventListener('dblclick',e=>{if(A.state!=='edit'||placing||lock.fondo)return;const[x,y]=world(e);if(hitAt(x,y))return;
+ const F=KIND.fondo,arr=F.list(L());for(let i=arr.length-1;i>=0;i--){const r=F.get(arr[i]);if(!arr[i].oculto&&y>=r.y&&y<=r.y+r.h){sel={k:'fondo',i};multi=[];renderProps();renderLayers();toast('Capa de fondo: '+arr[i].img+' · arrástrala o estírala con las asas');return;}}});
 cv.addEventListener('pointerdown',e=>{if(A.state!=='edit')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(err){}const[x,y]=world(e);
  if(e.button===1||e.button===2||held.Space){drag={mode:'pan',sx:e.clientX,sy:e.clientY,cx:A.cam.x,cy:A.cam.y};return;}
  if(placing){place(x,y,e.shiftKey);return;}
  const h=!multi.length&&handleAt(x,y);if(h){const o=selObj();drag={mode:'size',h,r0:KIND[sel.k].get(o),x0:x,y0:y};return;}
  let it=hitAt(x,y);
- // una capa de fondo seleccionada (desde el panel Capas) se arrastra aunque no se pueda elegir con clic
+ // una capa de fondo seleccionada (desde el panel Capas o con doble clic) se arrastra aunque no se pueda elegir con clic
  if(!it&&sel&&KIND[sel.k].bg){const r=KIND[sel.k].get(selObj());if(y>=r.y&&y<=r.y+r.h)it={k:sel.k,i:sel.i};}
  if(e.shiftKey){ // Mayús: suma/quita de la selección, o caja de selección si es en vacío
   if(it){if(!multi.length&&sel)multi=[sel];const j=multi.findIndex(s=>same(s,it));if(j>=0)multi.splice(j,1);else multi.push({k:it.k,i:it.i});
@@ -272,12 +319,13 @@ function order(d){if(!sel||multi.length)return toast('Ordena las piezas de una e
  const [o]=arr.splice(sel.i,1);arr.splice(j,0,o);sel={k:sel.k,i:j};commit();renderLayers();
  toast(Math.abs(d)>1?(d>0?'Al frente de su capa':'Al fondo de su capa'):(d>0?'Un puesto más adelante (encima)':'Un puesto más atrás (debajo)'));}
 // capa de dibujo: '' normal · 'fondo' detrás · 'frente' delante de las aves
-const CAPAS=[['','normal (con las piezas)'],['fondo','fondo (detrás de todo)'],['frente','frente (tapa a las aves)']];
+// de atrás hacia adelante: fondo → normal → sobre (encima de plataformas y mecanismos) → frente (tapa a las aves) → tope (encima de todo, sin oscuridad)
+const CAPAS=[['fondo','fondo (detrás de todo)'],['','normal (con las piezas)'],['sobre','sobre las plataformas (detrás de las aves)'],['frente','frente (tapa a las aves)'],['tope','encima de todo (sin oscuridad)']];
 const capaOf=(K,o)=>K.capaIdx!==undefined?(o[K.capaIdx]||''):K.extra&&'capa' in K.extra?(o.capa||''):null;
 function setCapa(K,o,v){if(K.capaIdx!==undefined){while(o.length<K.capaIdx)o.push(K.tdef[o.length]);o[K.capaIdx]=v;while(o.length&&(o[o.length-1]===''||o[o.length-1]===null)&&o.length>4)o.pop();}
  else if(v)o.capa=v;else delete o.capa;}
 function capaAll(v){let n=0;for(const s of selList()){const K=KIND[s.k],o=K.list(L())[s.i];if(o&&capaOf(K,o)!==null){setCapa(K,o,v);n++;}}
- if(!n)return toast('Estas piezas no tienen capa (solo plataformas, decoración y animales de ambiente)');commit();renderLayers();toast(n+' pieza(s) en capa «'+(v||'normal')+'»');}
+ if(!n)return toast('Estas piezas no tienen capa propia (se dibujan junto con otra pieza)');commit();renderLayers();toast(n+' pieza(s) en capa «'+(v||'normal')+'»');}
 // alinear y repartir varias piezas
 function align(m){const L0=selList().map(s=>{const K=KIND[s.k],o=K.list(L())[s.i];return{K,o,r:K.get(o)};});if(L0.length<2)return;
  const mnx=Math.min(...L0.map(q=>q.r.x)),mxx=Math.max(...L0.map(q=>q.r.x+q.r.w)),mny=Math.min(...L0.map(q=>q.r.y)),mxy=Math.max(...L0.map(q=>q.r.y+q.r.h));
@@ -285,7 +333,13 @@ function align(m){const L0=selList().map(s=>{const K=KIND[s.k],o=K.list(L())[s.i
    gap=((m==='dx'?mxx-mnx:mxy-mny)-tot)/(s.length-1);let p=m==='dx'?mnx:mny;for(const q of s){q.K.set(q.o,{...q.r,[ax]:r0(p)});p+=q.r[dim]+gap;}}
  else for(const q of L0){const r={...q.r};if(m==='l')r.x=mnx;if(m==='r')r.x=mxx-r.w;if(m==='cx')r.x=r0((mnx+mxx)/2-r.w/2);if(m==='t')r.y=mny;if(m==='b')r.y=mxy-r.h;if(m==='cy')r.y=r0((mny+mxy)/2-r.h/2);q.K.set(q.o,r);}
  commit();}
-function place(x,y,keep){const T=placing,Lv=L(),K=KIND[T.k];const o=JSON.parse(JSON.stringify(T.make()));const arr=K.list(Lv);
+function place(x,y,keep){const T=placing,Lv=L(),K=KIND[T.k];const o=JSON.parse(JSON.stringify(T.make()));
+ // una mecánica del 1.2 en otro subnivel: se le arma su contenedor (solo mecánicas, sin la escena del 1.2)
+ if(K.g12&&!Lv.g12)Lv.g12={soloMec:true};if(K.g11&&!Lv.g11)return toast('Este subnivel todavía usa el sistema antiguo (sin arte propio): no admite esta pieza');
+ if(K.arr){const G=K.g12?Lv.g12:Lv.g11;if(!G[K.arr])G[K.arr]=[];}
+ if(K.one){if(K.list(Lv).length)return toast('Ya hay «'+K.name+'» en este subnivel: es única, muévela');if(!K.put)return toast(K.name+' no se puede agregar desde la paleta');
+  const r=K.get(o);let q={...r,x:snapV(x-r.w/2),y:snapV(y-r.h/2)};q=magnetize(q);K.set(o,q);K.put(Lv,o);sel={k:T.k,i:0};placing=null;renderPalette();commit();return;}
+ const arr=K.list(Lv);
  if(T.k==='route'){// el punto nuevo se mete entre los dos puntos más cercanos del recorrido
   o.x=snapV(x);o.y=snapV(y);let bi=arr.length,bd=1e18;for(let i=0;i<arr.length-1;i++){const a=arr[i],b=arr[i+1],d=Math.hypot(a.x-x,a.y-y)+Math.hypot(b.x-x,b.y-y)-Math.hypot(a.x-b.x,a.y-b.y);if(d<bd){bd=d;bi=i+1;}}
   arr.splice(bi,0,o);sel={k:'route',i:bi};}
@@ -330,8 +384,10 @@ ED.drawWorld=(t,x0,x1,y0,y1)=>{const c=A.ctx,z=A.cam.z,Lv=L(),px=1/z;c.save();
  // recorridos de piezas móviles
  c.strokeStyle='rgba(185,140,255,.8)';c.lineWidth=2*px;c.setLineDash([6*px,6*px]);
  for(const m of Lv.movers){c.strokeRect(m.x+(m.ax||0),m.y+(m.ay||0),m.w,m.h);c.beginPath();c.moveTo(m.x+m.w/2,m.y+m.h/2);c.lineTo(m.x+m.w/2+(m.ax||0),m.y+m.h/2+(m.ay||0));c.stroke();}
- if(Lv.g11){const G=Lv.g11;for(const o of[G.pull,G.cw.A,G.cw.B])c.strokeRect(o.x,o.y1,o.w,18);c.strokeRect(G.hook.x,G.hook.y1,G.hook.w,G.hook.h);
-  const s=G.sack;c.beginPath();c.arc(s.px,s.py,s.len,Math.PI/2-s.amp,Math.PI/2+s.amp);c.stroke();}
+ if(Lv.g11){const G=Lv.g11;for(const o of(G.pulls||[]).concat(G.cw?[G.cw.A,G.cw.B]:[]))c.strokeRect(o.x,o.y1,o.w,18);for(const h of G.hooks||[])c.strokeRect(h.x,h.y1,h.w,h.h);
+  for(const s of G.sacks||[]){c.beginPath();c.arc(s.px,s.py,s.len,Math.PI/2-s.amp,Math.PI/2+s.amp);c.stroke();}
+  // huevos de la clueca: rodan hasta x1
+  for(const h of G.hens||[]){c.beginPath();c.moveTo(h.x,h.y-8);c.lineTo(h.x1,h.y-8);c.stroke();}}
  c.setLineDash([]);
  // recorrido de la IA
  if(showRoute&&Lv.route){c.strokeStyle='rgba(90,209,255,.85)';c.lineWidth=3*px;c.beginPath();Lv.route.forEach((q,i)=>i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y));c.stroke();}
@@ -340,7 +396,7 @@ ED.drawWorld=(t,x0,x1,y0,y1)=>{const c=A.ctx,z=A.cam.z,Lv=L(),px=1/z;c.save();
  for(const it of items()){let r=it.r;const K=KIND[it.k];if(K.bg)r={...r,x:Math.max(r.x,x0),w:Math.min(r.x+r.w,x1)-Math.max(r.x,x0)};
   if(r.x>x1||r.x+r.w<x0||r.y>y1||r.y+r.h<y0)continue;const isS=isSel(it),isH=hv&&hv.k===it.k&&hv.i===it.i,cp=capaOf(K,it.o);
   c.globalAlpha=isS?1:isH?.95:lock[it.k]?.2:.45;c.strokeStyle=K.color;c.lineWidth=(isS?2.5:isH?2:1.2)*px;
-  if(cp==='frente'||cp==='fondo')c.setLineDash(cp==='frente'?[2*px,3*px]:[9*px,4*px]);c.strokeRect(r.x,r.y,r.w,r.h);c.setLineDash([]);
+  if(cp)c.setLineDash(cp==='frente'||cp==='tope'?[2*px,3*px]:cp==='sobre'?[5*px,3*px]:[9*px,4*px]);c.strokeRect(r.x,r.y,r.w,r.h);c.setLineDash([]);
   if(isS&&multi.length){c.fillStyle='#fff';c.fillRect(r.x-3*px,r.y-3*px,6*px,6*px);}
   // radio de luz de las lámparas seleccionadas o bajo el ratón
   if(it.k==='lamps'&&(isS||isH)&&it.o[3]!==0){const rad=it.o[3]||(it.o[2]==='t'?230:150);c.save();c.globalAlpha=.5;c.strokeStyle='#ffe08a';c.setLineDash([5*px,5*px]);c.beginPath();c.arc(it.o[0],it.o[1]+30,rad,0,7);c.stroke();
@@ -364,7 +420,7 @@ ED.drawWorld=(t,x0,x1,y0,y1)=>{const c=A.ctx,z=A.cam.z,Lv=L(),px=1/z;c.save();
  c.restore();};
 function label(it){const o=it.o,K=KIND[it.k];if(it.k==='plats')return(o.art&&o.art!=='none'?o.art:o.t)+(o.art==='none'?' (invisible)':'');
  if(it.k==='fondo')return'fondo · '+o.img+' (paralaje '+(o.par||0)+')';if(it.k==='lamps')return o[2]==='t'?'farol de techo':'lámpara de pared';
- if(it.k==='bars')return'travesaño '+(it.i?'contrapesos':'polea');
+ if(it.k==='bars')return'travesaño '+(it.i>=(L().g11.pulls||[]).length?'contrapesos':'polea');
  if(it.k==='amb'||it.k==='deco')return o[0];if(it.k==='items'||it.k==='fauna')return o.kind;if(it.k==='cps')return'nido '+(it.i+1);if(it.k==='route')return'ruta '+(it.i+1);
  if(it.k==='boxes'||it.k==='fragile'||it.k==='movers')return(o.art||K.name);return K.name;}
 
@@ -376,14 +432,16 @@ function templates(){const Lv=L(),g=!!Lv.g11,T=[];
  plat('Viga',{x:0,y:0,w:320,h:24,t:'beam',art:g?'viga':undefined},'viga');
  if(g){plat('Repisa',{x:0,y:0,w:259,h:16,t:'wood',art:'repisa'},'repisa');plat('Percha',{x:0,y:0,w:147,h:12,t:'wood',art:'percha'},'percha');
   plat('Ponederos ×2',{x:0,y:0,w:181,h:84,t:'wood',art:'ponederos2'},'ponedero');plat('Ponederos ×3',{x:0,y:0,w:272,h:84,t:'wood',art:'ponederos3'},'ponedero');
-  plat('Ponederos ×4',{x:0,y:0,w:363,h:77,t:'wood',art:'ponederos4'},'ponedero');plat('Columna de pacas',{x:0,y:0,w:62,h:112,t:'hay',art:'paca_col'},'paca');}
+  plat('Ponederos ×4',{x:0,y:0,w:363,h:77,t:'wood',art:'ponederos4'},'ponedero');plat('Columna de pacas',{x:0,y:0,w:62,h:112,t:'hay',art:'paca_col'},'paca');
+  plat('Tablas (repisa larga)',{x:0,y:0,w:300,h:14,t:'wood',art:'tablas'},'plataforma_pequena');plat('Estante',{x:0,y:0,w:220,h:12,t:'wood',art:'estante'},'repisa');
+  plat('Heno blando (sin daño al caer)',{x:0,y:0,w:200,h:300,t:'hay',art:'none',soft:true},null);}
  else plat('Paca de heno',{x:0,y:0,w:160,h:80,t:'hay'},null);
  plat('Piso',{x:0,y:0,w:600,h:500,t:'ground',art:g?'piso':undefined},'piso');
  plat('Pared',{x:0,y:0,w:60,h:400,t:'wall'},null);
  plat('Bloque invisible',{x:0,y:0,w:100,h:20,t:'crate',art:g?'none':undefined},null);
  T.push(P('ladders','Escalera',()=>({x:0,y:0,w:42,h:238}),'escalera','Estructura'));
  T.push(P('movers','Plataforma móvil',()=>({x:0,y:0,w:119,h:18,ax:0,ay:200,period:8,art:g?'plataforma_polea':undefined}),'plataforma_polea','Estructura'));
- if(g){for(const[n,a,w,h]of[['Caja','caja',70,70],['Caja reforzada','caja_reforzada',70,70],['Caja agrietada','caja_agrietada',70,70],['Comedero','comedero',168,49],['Bebedero','bebedero',77,105],['Saco de grano','saco_grano',56,51],['Barril (fijo)','barril',56,63]])
+ if(g){for(const[n,a,w,h]of[['Caja','caja',70,70],['Caja reforzada','caja_reforzada',70,70],['Caja agrietada','caja_agrietada',70,70],['Caja variante','caja_variante',70,70],['Comedero','comedero',168,49],['Comedero largo','comedero',160,55],['Paca variante','paca_variante',130,64],['Bebedero','bebedero',77,105],['Saco de grano','saco_grano',56,51],['Sacos apilados','sacos',120,80],['Barril (fijo)','barril',56,63]])
    plat(n,{x:0,y:0,w,h,t:'crate',art:a},a);}
  else plat('Caja',{x:0,y:0,w:70,h:70,t:'crate'},null);
  T.push(P('boxes','Barril empujable',()=>({kind:'crate',x:0,y:0,w:56,h:63,art:g?'barril':undefined}),'barril','Mecanismos'));
@@ -392,7 +450,31 @@ function templates(){const Lv=L(),g=!!Lv.g11,T=[];
  T.push(P('fragile','Tablas podridas',()=>({x:0,y:0,w:24,h:150}),null,'Mecanismos'));
  if(g){T.push(P('loose','Tablón flojo',()=>({x:0,y:0,w:58,h:14}),'tablon','Mecanismos'));
   T.push(P('covers','Escondite de la linterna',()=>({x:0,y:0,w:70,h:70}),null,'Mecanismos'));
-  T.push(P('perches','Cuerdas de percha',()=>({x:0,y:0,w:147,top:-671}),'anclaje','Mecanismos'));}
+  T.push(P('perches','Cuerdas de percha',()=>({x:0,y:0,w:147,top:-671}),'anclaje','Mecanismos'));
+  T.push(P('seesaws','Balancín',()=>({x:0,y:0,w:230}),'tablon','Mecanismos'));
+  T.push(P('hens','Clueca (huevos rodando)',()=>({x:0,y:0,x1:-400,period:3,speed:170}),'gallina','Mecanismos'));
+  T.push(P('hooks','Gancho de heno',()=>({x:0,y:0,w:80,h:50,y0:0,y1:280,top:-420,wait:1}),'paca_gancho','Mecanismos'));
+  T.push(P('sacks','Saco péndulo',()=>({px:0,py:0,len:260,amp:.55,period:3.2}),'saco_grano','Mecanismos'));
+  T.push(P('pulls','Plataforma a tirones',()=>({x:0,w:110,y0:0,y1:-200,top:-420}),'plataforma_polea','Mecanismos'));
+  T.push(P('wins','Ventana con linterna',()=>({x:0,y:0,w:150,h:125,lamp:{x:75,y:120,len:640,half:.3,sweep:.18,period:6}}),'ventana','Mecanismos'));}
+ if(g){const M1='Mecánicas · 1.1 Gallinero',M2='Mecánicas · 1.2 Pilas de Heno';
+  T.push(P('lever','Palanca (contraventanas)',()=>({x:0,y:0}),'@palanca_a',M1));T.push(P('exitLever','Palanca de salida',()=>({x:0,y:0}),'@palanca_a',M1));
+  T.push(P('rake','Rastrillo',()=>({x:0,w:70}),'@rastrillo',M1));T.push(P('cat','Recorrido de Shyru',()=>({x0:0,x1:600,y:0,cy:0}),'gato',M1));
+  T.push(P('cage','Jaula',()=>({x:0,y:0,w:420,h:280}),'jaula_marco',M1));
+  for(const[n,a]of[['Montaña de heno 1','monte_1'],['Montaña de heno 2','monte_2'],['Montaña de heno 3','monte_3']])T.push(P('montes',n,()=>({x:0,w:420,h:260,art:a}),a,M2));
+  T.push(P('montes','Montaña de heno blando',()=>({x:0,w:300,h:200,art:'monte_2',blando:true}),'monte_2',M2));
+  T.push(P('slides','Tramo de tobogán',()=>({x0:0,y0:0,x1:200,y1:180}),'tobogan_tramo',M2));
+  T.push(P('forks','Horquilla escondida',()=>({x:0}),'horquilla_heno',M2));
+  T.push(P('cuerdas','Cuerda colgante',()=>({x:0,y:0,len:360}),'cuerda12',M2));
+  T.push(P('cepos','Cepo',()=>({x:0}),'cepo_abierto',M2));
+  T.push(P('marcas','Marca de destino',()=>({x:0,y:0,w:70,h:60}),null,M2));
+  T.push(P('sacos12','Saco colgante (plataforma)',()=>({px:0,py:0,len:420,amp:.21,period:3.4}),'saco_colgante',M2));
+  T.push(P('cubeta','Cubeta en polea',()=>({x:0,w:90,y0:0,y1:-350,top:-780,period:4}),'carro_riel',M2));
+  T.push(P('foso','Foso de la paca',()=>({x:0,w:90,y:60}),'foso_vacio',M2));
+  T.push(P('gotera','Gotera y charco',()=>({x:0,y:-700,x0:-60,x1:60}),'gota',M2));
+  T.push(P('lampara12','Lámpara colgante',()=>({x:0,y:0,len:70,amp:.5,period:3.2}),'lampara_balanceo',M2));
+  T.push(P('ramiro','Recorrido de Don Ramiro',()=>({x0:0,x1:1000}),null,M2));
+  T.push(P('rollos12','Rollos del pajar',()=>({ramp:[0,0,-100,130],period:5,r:26}),'rollo',M2));}
  T.push(P('cps','Nido de control',()=>({x:0,y:0,w:80}),'nido','Juego'));
  T.push(P('corn','Maíz',()=>({x:0,y:0}),null,'Juego'));
  if(g){T.push(P('items','Huevo dorado',()=>({kind:'huevo',x:0,y:0}),'huevo_dorado','Juego'));T.push(P('items','Pluma dorada',()=>({kind:'pluma',x:0,y:0}),'pluma_dorada','Juego'));}
@@ -405,10 +487,14 @@ function templates(){const Lv=L(),g=!!Lv.g11,T=[];
   T.push(P('deco','Brillo de luz',()=>['luz_radial',0,0,200,0,'',.6,1],'luz_radial','Luces'));T.push(P('deco','Cono de luz',()=>['luz_cono',0,0,220,0,'',.5,1],'luz_cono','Luces'));
   T.push(P('webs','Telaraña',()=>[0,0,80,0],'@telarana_a','Fondo'));
   T.push(P('deco','Viga con soportes',()=>['estructura',0,0,900,0,'fondo'],'estructura','Fondo'));
-  T.push(P('fondo','Capa de fondo (repetida)',()=>({img:'estructura',y:0,h:400,par:.3}),'estructura','Fondo'));
-  T.push(P('fondo','Pared de fondo (repetida)',()=>({img:'pared',y:0,h:900,par:.6}),'pared','Fondo'));
+  T.push(P('fondo','Estructura de vigas (repetida, hasta el piso)',()=>({img:'estructura',y:-905,h:910,par:0}),'estructura','Fondo'));
+  T.push(P('fondo','Pared de fondo (repetida)',()=>({img:'pared',y:-1080,h:1120,par:0}),'pared','Fondo'));
   const STRUCT=new Set(['pared','estructura','piso','luz_radial','luz_cono','jaula_marco','jaula_malla','jaula_puerta','ventana','contraventana']);
-  for(const k of Object.keys(ESC.img).filter(k=>!STRUCT.has(k))){const m=ESC.img[k];T.push(P('deco',k.replace(/_/g,' '),()=>[k,0,0,Math.round(clamp(m.w*.55,20,240))],k,'Decoración'));}}
+  // decoración de TODOS los escenarios, agrupada por escenario (se puede usar en cualquier subnivel)
+  const escOf=m=>{const x=/escenarios\/([^/]+)\//.exec(m.src||'');return x?x[1]:'otros';};
+  for(const k of Object.keys(ESC.img).filter(k=>!STRUCT.has(k))){const m=ESC.img[k];T.push(P('deco',k.replace(/_/g,' '),()=>[k,0,0,Math.round(clamp(m.w*.55,20,240))],k,'Decoración · '+escOf(m)));}
+  // decoración animada del pack (bebedero que gotea, polvo dorado, plumas flotantes)
+  for(const k of['bebedero_a','polvo','plumas','balde_poste','carro12','saco_balanceo','tabla_rota','goteo_viga','goteo_charco','horca','cepo2','rollo2','paca_moja','traba12'].filter(k=>ESC.anim[k])){const m=ESC.anim[k];T.push(P('deco',k.replace(/_a$/,'').replace(/_/g,' ')+' (animado)',()=>[k,0,0,Math.round(clamp(m.fw*.7,30,160))],'@'+k,'Decoración'));}}
  return T;}
 const thumbHtml=th=>{if(!th)return'<i class="sw"></i>';if(th[0]==='@'){const m=ESC.anim[th.slice(1)];if(!m)return'<i class="sw"></i>';
   return'<i class="th" style="background-image:url(\''+encodeURI(m.src)+'\');background-size:'+m.n*100+'% 100%"></i>';}
@@ -451,7 +537,7 @@ function renderProps(){const box=$('edProps');
    '<div class="acts"><button type="button" data-a="dup">Duplicar <kbd>Ctrl D</kbd></button><button type="button" data-a="del" class="danger">Borrar <kbd>Supr</kbd></button><button type="button" data-a="none">Deseleccionar <kbd>Esc</kbd></button></div>'+
    '<p class="hint">Arrastra cualquiera de ellas para moverlas juntas · flechas: mover el grupo · Mayús+clic: quitar o agregar una.</p>';return;}
  if(!sel){const Lv=L();const keys=['name','x0','x1','top','pan','chaser','gap','chase','music','scen','safeFalls','rain','need','notas'];
-  const G=Lv.g11,gk=G?[['oscuro','oscuridad del fondo (0–1)',G.oscuro??.4],['elevTop','altura de la polea del elevador',G.elevTop??-634]]:[];
+  const G=Lv.g11,gk=G?[['oscuro','oscuridad del fondo (0–1)',G.oscuro??.4],['elevTop','altura de la polea del elevador',G.elevTop??-634],['swap','segundos entre ventanas (Don Ramiro)',G.swap??3]]:[];
   box.innerHTML='<h3>Subnivel '+esc(Lv.sub)+'</h3><p class="hint">Nada seleccionado: estas son las propiedades del nivel. Haz clic en una pieza para editarla.</p><div class="fields">'+
    keys.map(k=>fieldHtml(['L',k],k,Lv[k]!==undefined?Lv[k]:({gap:2600,chase:1,rain:false,safeFalls:false,need:[]})[k]??'',k==='chaser'?'perseguidor':undefined)).join('')+
    gk.map(([k,l,v])=>fieldHtml(['G',k],k,v,l)).join('')+'</div>'+
@@ -468,7 +554,7 @@ function renderProps(){const box=$('edProps');
  h+='</div><div class="acts">'+(K.one?'':'<button type="button" data-a="dup">Duplicar <kbd>Ctrl D</kbd></button><button type="button" data-a="del" class="danger">Borrar <kbd>Supr</kbd></button>')+
   (K.one?'':'<button type="button" data-a="bottom" title="Al fondo de su capa (Inicio)">⤓ Al fondo</button><button type="button" data-a="back" title="Un puesto atrás (Re Pág)">Atrás</button><button type="button" data-a="front" title="Un puesto adelante (Av Pág)">Adelante</button><button type="button" data-a="top" title="Al frente de su capa (Fin)">⤒ Al frente</button>')+
   '<button type="button" data-a="focus">Centrar <kbd>F</kbd></button></div>';
- if(capaOf(K,o)!==null)h+='<p class="hint"><b>capa</b>: «fondo» se dibuja detrás de todo, «frente» tapa a las aves (postes o vigas delanteras). Atrás/Adelante ordena dentro de la misma capa.</p>';
+ if(capaOf(K,o)!==null)h+='<p class="hint"><b>capa</b>: «fondo» detrás de todo · «normal» con las piezas · «sobre» encima de plataformas y mecanismos · «frente» tapa a las aves (postes, vigas delanteras) · «tope» encima de todo, sin la oscuridad del nivel. Atrás/Adelante ordena dentro de la misma capa.</p>';
  if(K.id==='fondo')h+='<p class="hint">Imagen repetida a lo ancho del nivel. par = paralaje (0 = quieta con el mundo, 0,3 = lejana). x desplaza el patrón. Arrástrala en vertical o usa las flechas.</p>';
  if(K.id==='lamps')h+='<p class="hint">El círculo punteado es su luz en la oscuridad. Radio vacío = el de siempre; 0 = sin luz.</p>';
  if(K.id==='deco')h+='<p class="hint">brillo 1 suma la imagen como luz (para halos de lámparas). opacidad 0–1.</p>';
@@ -490,11 +576,11 @@ function onField(el){const p=el.dataset.p.split('.'),tgt=p[0]==='L'?L():p[0]==='
 let tab='piezas';
 function focusSel(){if(!sel)return;const o=selObj();if(!o)return;const r=KIND[sel.k].get(o);A.cam.x=KIND[sel.k].bg?A.cam.x:r.x+r.w/2;A.cam.y=r.y+r.h/2;}
 // de atrás hacia adelante, como los dibuja el juego
-const DRAW_ORDER=['fondo','webs','lamps','cage','amb','win','perches','lever','pit','deco','bars','signs','plats','movers','fragile','gates','cps','goal','ladders','corn','bales','boxes','fauna','loose','pull','cwA','cwB','sack','hook','rake','items','cat','covers','lamp','nest5','wet','route'];
+const DRAW_ORDER=['fondo','webs','lamps','cage','amb','win','perches','lever','exitLever','pit','deco','bars','signs','plats','movers','fragile','gates','cps','goal','ladders','corn','bales','boxes','fauna','loose','pull','cwA','cwB','sack','hook','rake','items','cat','covers','lamp','nest5','wet','route'];
 function renderLayers(){if(tab!=='capas')return;const box=$('edLayers'),Lv=L();
  const ks=kindsFor(Lv).sort((a,b)=>{const ia=DRAW_ORDER.indexOf(a.id),ib=DRAW_ORDER.indexOf(b.id);return(ia<0?99:ia)-(ib<0?99:ib);});
- const cnt={fondo:0,frente:0};for(const K of ks)if(K.capaIdx!==undefined||(K.extra&&'capa' in K.extra))K.list(Lv).forEach(o=>{const c=capaOf(K,o);if(c)cnt[c]++;});
- let h='<p class="hint">De atrás hacia adelante: <b>capas de fondo</b> → piezas en capa «fondo» ('+cnt.fondo+') → escenario → aves → capa «frente» ('+cnt.frente+').<br>👁 oculta los contornos y evita tocarlas · 🔒 se ven pero no se seleccionan en el lienzo · clic en una pieza la selecciona (Mayús: varias).</p>';
+ const cnt={fondo:0,sobre:0,frente:0,tope:0};for(const K of ks)if(K.capaIdx!==undefined||(K.extra&&'capa' in K.extra))K.list(Lv).forEach(o=>{const c=capaOf(K,o);if(c)cnt[c]++;});
+ let h='<p class="hint">De atrás hacia adelante: <b>capas de fondo</b> → piezas en capa «fondo» ('+cnt.fondo+') → escenario → capa «sobre» ('+cnt.sobre+') → aves → capa «frente» ('+cnt.frente+') → «tope» ('+cnt.tope+').<br><b>Doble clic</b> en un espacio vacío del lienzo elige la capa de fondo que está ahí (estructura o pared): se arrastra en vertical y en horizontal y se estira con las asas.<br>👁 oculta los contornos y evita tocarlas · 🔒 se ven pero no se seleccionan en el lienzo · clic en una pieza la selecciona (Mayús: varias).</p>';
  for(const K of ks){const arr=K.list(Lv);if(K.onlyRoute&&!arr.length)continue;
   h+='<div class="lrow'+(hid[K.id]?' off':'')+'"><button type="button" class="lname" data-lk="'+K.id+'" data-act="open"><i style="background:'+K.color+'"></i>'+(open[K.id]?'▾ ':'▸ ')+esc(K.name)+' <small>'+arr.length+'</small></button>'+
    '<button type="button" class="ic'+(hid[K.id]?' on':'')+'" data-lk="'+K.id+'" data-act="eye" title="Ocultar / mostrar">'+(hid[K.id]?'◌':'👁')+'</button>'+
