@@ -7,25 +7,27 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(LS+k));return v==
 const save=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}};
 
 /* ---------- controles ---------- */
-const KEY_ACTIONS=[['l','Izquierda'],['r','Derecha'],['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['hit','Golpear'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente']];
+const KEY_ACTIONS=[['l','Izquierda'],['r','Derecha'],['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['hit','Golpear'],['ab','Habilidad 1'],['ab2','Habilidad 2'],['prev','Ave anterior'],['next','Ave siguiente']];
 const SYS_ACTIONS=[['pause','Pausa'],['voice','Chat de voz: silenciar o activar micrófono'],['ready','Empezar / estoy listo (en la selección)']];
-const PAD_ACTIONS=[['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['hit','Golpear'],['ab','Habilidad'],['prev','Ave anterior'],['next','Ave siguiente'],['pause','Pausa']];
+const PAD_ACTIONS=[['jump','Saltar / aletear'],['down','Anclar / bajar'],['push','Empujar compañero'],['hit','Golpear'],['ab','Habilidad 1'],['ab2','Habilidad 2'],['prev','Ave anterior'],['next','Ave siguiente'],['pause','Pausa']];
 const DEF={
- video:{res:'auto',aspect:'libre',full:false,shake:true,light:'high'},
+ // fps: auto = 60 en computadora y 30 en celular (ahorro de batería: el teléfono no se calienta); light: en celular empieza en baja
+ video:{res:'auto',aspect:'libre',full:false,shake:true,light:window.RR_MOBILE?'low':'high',fps:'auto'},
  audio:{master:.8,music:.7,sfx:.8,heart:.9,voice:.9},
  voice:{ptt:false},
  // controles táctiles: mostrar (auto = en celular/tableta o al tocar la pantalla), transparencia, tamaño y posición de cada botón (JSON)
  hud:{touch:'auto',opacity:.8,size:1,layout:''},
- keys:{kb1:{l:['KeyA'],r:['KeyD'],jump:['KeyW','Space'],down:['KeyS'],push:['KeyX'],hit:['KeyC'],ab:['KeyF','ShiftLeft'],prev:['KeyQ'],next:['KeyE','Tab']},
-  kb2:{l:['ArrowLeft'],r:['ArrowRight'],jump:['ArrowUp'],down:['ArrowDown'],push:['ControlRight','Numpad0'],hit:['Numpad1','Period'],ab:['ShiftRight','Enter'],prev:['KeyK'],next:['KeyL']},
+ keys:{kb1:{l:['KeyA'],r:['KeyD'],jump:['KeyW','Space'],down:['KeyS'],push:['KeyX'],hit:['KeyC'],ab:['KeyF','ShiftLeft'],ab2:['KeyG'],prev:['KeyQ'],next:['KeyE','Tab']},
+  kb2:{l:['ArrowLeft'],r:['ArrowRight'],jump:['ArrowUp'],down:['ArrowDown'],push:['ControlRight','Numpad0'],hit:['Numpad1','Period'],ab:['ShiftRight','Enter'],ab2:['Comma','NumpadAdd'],prev:['KeyK'],next:['KeyL']},
   sys:{pause:['Escape','KeyH'],nest:['KeyR'],voice:['KeyV'],ready:['KeyR']}},
  mouse:{clickSelect:true,wheelSwitch:true,rightAbility:true},
- pad:{map:{jump:[0],down:[1],push:[6,7],hit:[2],ab:[3],prev:[4],next:[5],nest:[8],pause:[9]},dead:.35,vibra:true,style:'auto',nintendo:true,toasts:true}};
+ pad:{map:{jump:[0],down:[1],push:[6],hit:[2],ab:[3],ab2:[7],prev:[4],next:[5],nest:[8],pause:[9]},dead:.35,vibra:true,style:'auto',nintendo:true,toasts:true}};
 function merge(d,v){if(Array.isArray(d))return Array.isArray(v)&&v.every(x=>typeof x===typeof d[0]||d.length===0)?v.slice(0,3):d.slice();
  if(d&&typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],v&&typeof v==='object'?v[k]:undefined);return o;}
  return v===undefined||typeof v!==typeof d?d:v;}
 const settings=merge(DEF,load('settings',{}));
-{const M=settings.pad.map;if(M.hit&&M.down)M.down=M.down.filter(i=>!M.hit.includes(i));} // ajustes guardados antes: el botón de golpear no puede ser también el de anclar
+{const M=settings.pad.map;if(M.hit&&M.down)M.down=M.down.filter(i=>!M.hit.includes(i));
+ if(M.ab2&&M.push&&M.push.length>1)M.push=M.push.filter(i=>!M.ab2.includes(i));} // la habilidad 2 usa el gatillo derecho, que antes también empujaba // ajustes guardados antes: el botón de golpear no puede ser también el de anclar
 function saveSettings(){save('settings',settings);}
 function resetSection(sec){settings[sec]=merge(DEF[sec],undefined);saveSettings();}
 

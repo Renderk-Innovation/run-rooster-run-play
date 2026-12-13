@@ -126,7 +126,7 @@
     </header>
     <section class="hubpane" id="tabLobby" role="tabpanel" aria-labelledby="tabBtnLobby">
       <p class="sub" id="lobbySub"></p>
-      <div class="stagewrap"><div class="stagebg" id="stageBg"></div><div class="stage" id="slots"></div><p class="stagehint" id="lobbyNote"></p></div>
+      <div class="stagewrap"><div class="stagebg" id="stageBg"></div><div class="stage" id="slots"></div><button type="button" class="lobinv" id="lobbyInvite" title="Invita a un amigo: se crea una sala online y se une a tu equipo">＋ Invitar amigo</button><p class="stagehint" id="lobbyNote"></p></div>
     </section>
     <section class="hubpane hide" id="tabAves" role="tabpanel" aria-labelledby="tabBtnAves">
       <div class="avesgrid">
@@ -156,7 +156,7 @@
         </aside>
       </div>
     </section>
-    <footer class="runbar"><button type="button" class="alt back" id="lobbyBack">Volver</button><div class="hubsum" id="hubSum"></div><button type="button" class="runbtn" id="btnPlay"></button></footer>
+    <footer class="runbar"><button type="button" class="alt back" id="lobbyBack">Volver</button><button type="button" class="alt" id="btnTut" title="Tutorial interactivo: aprende a jugar en un mapa de práctica">Cómo jugar</button><div class="hubsum" id="hubSum"></div><button type="button" class="runbtn" id="btnPlay"></button></footer>
   </div>
   <!-- tienda -->
   <div class="screen hub shop hide" id="shop">
@@ -246,7 +246,7 @@
     </header>
     <section class="hubpane" data-pane="lobby">
       <p class="sub" id="roomSub"></p>
-      <div class="stagewrap"><div class="stagebg" id="roomBg"></div><ul class="stage" id="roomPlayers" aria-label="Jugadores de la sala"></ul><p class="stagehint" id="roomNote" role="status"></p></div>
+      <div class="stagewrap"><div class="stagebg" id="roomBg"></div><ul class="stage" id="roomPlayers" aria-label="Jugadores de la sala"></ul><div class="vquick" id="roomVoiceQuick" aria-label="Chat de voz"></div><p class="stagehint" id="roomNote" role="status"></p></div>
     </section>
     <section class="hubpane hide" data-pane="aves">
       <div class="avesgrid">
@@ -353,6 +353,8 @@
     <div id="pauseMain">
       <div class="pmenu">
         <button type="button" id="btnResume" autofocus><span class="pico" aria-hidden="true">▶</span>Continuar</button>
+        <button type="button" class="alt hide" id="btnTutStep"><span class="pico" aria-hidden="true">⏭</span>Saltar este paso</button>
+        <button type="button" class="alt hide" id="btnTutSkip"><span class="pico" aria-hidden="true">🐔</span>Saltar tutorial: jugar el nivel 1.1</button>
         <button type="button" class="alt" id="btnGuide"><span class="pico" aria-hidden="true">📖</span>Cómo se juega y controles</button>
         <button type="button" class="alt" id="btnPauseOpt"><span class="pico" aria-hidden="true">⚙</span>Opciones</button>
         <button type="button" class="alt" id="btnRoomP"><span class="pico" aria-hidden="true">👥</span>Volver a la sala</button>
@@ -393,7 +395,15 @@
 <script src="niveles/1-1.js"></script>
 <script src="escenarios/1.2 Pilas de Heno/juego/escena.js"></script>
 <script src="niveles/1-2.js"></script>
+<script src="escenarios/1.3 Almacén de Grano/juego/escena.js"></script>
+<script src="niveles/1-3.js"></script>
+<script src="escenarios/1.4 Las Vigas Altas/juego/escena.js"></script>
+<script src="niveles/1-4.js"></script>
+<script src="escenarios/1.5 Escape por el Tragaluz/juego/escena.js"></script>
+<script src="niveles/1-5.js"></script>
+<script src="niveles/tutorial.js"></script>
 <script src="sprites/perseguidores/perseguidores.js"></script>
+<script src="sprites/pig/pig.js"></script>
 
 <div class="ftoast" id="fToast" role="status" aria-live="polite"></div>
 <div id="rotate" role="alert"><div class="rotbox"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="44" rx="5"/><path d="M28 44h8"/><path d="M50 30a20 20 0 0 1-8 18M44 46l-2 3 4 1"/></svg><b>Gira tu dispositivo</b><span>Run! Rooster Run! se juega en horizontal</span></div></div>
@@ -402,6 +412,7 @@
  <div class="tpill" id="tPill" data-hud="move"><span data-side="l"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></svg></span><span data-side="r"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></svg></span></div>
  <div class="tswap" data-hud="swap"><button type="button" class="tb ts" data-act="prev" aria-label="Ave anterior"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" /></svg></button><em>Ave</em><button type="button" class="tb ts" data-act="next" aria-label="Ave siguiente"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" /></svg></button></div>
  <div class="tdiamond"><button type="button" class="tb tY" data-hud="ab" data-act="ab" aria-label="Habilidad"><svg viewBox="0 0 24 24"><path d="M12 3c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7zM19 16c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z" /></svg><i>Habilidad</i></button><button type="button" class="tb tX" data-hud="hit" data-act="hit" aria-label="Golpe"><svg viewBox="0 0 24 24"><path d="m12 2 2.2 5.6L20 6l-2.6 5.3L22 14l-5.7.9L17 21l-5-3.4L7 21l.7-6.1L2 14l4.6-2.7L4 6l5.8 1.6z" /></svg><i>Golpe</i></button><button type="button" class="tb tB" data-hud="down" data-act="down" aria-label="Anclar"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M8 11h8M4.5 14a7.5 7.5 0 0 0 15 0" /></svg><i>Anclar</i></button><button type="button" class="tb tA" data-hud="jump" data-act="jump" aria-label="Saltar"><svg viewBox="0 0 24 24"><path d="m5 13 7-7 7 7M5 19l7-7 7 7" /></svg><i>Saltar</i></button></div>
+ <button type="button" class="tb tY2" data-hud="ab2" data-act="ab2" aria-label="Habilidad 2"><svg viewBox="0 0 24 24"><path d="M12 3c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7z" /></svg><i>Hab. 2</i></button>
  <button type="button" class="tb tP" data-hud="push" data-act="push" aria-label="Empujar"><svg viewBox="0 0 24 24"><path d="M3 12h11M10 7l5 5-5 5M19 5v14" /></svg><i>Empujar</i></button>
  <button type="button" class="tb tPause" data-hud="pause" data-act="pause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></button>
 </div>

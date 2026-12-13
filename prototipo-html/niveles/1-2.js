@@ -23,6 +23,7 @@
     {"x":1240,"y":-60,"w":60,"h":60,"t":"crate","art":"caja_b"},
     {"x":1240,"y":-120,"w":60,"h":60,"t":"crate","art":"caja_c"},
     {"x":2120,"y":-470,"w":240,"h":14,"t":"wood","art":"estante12"},
+    {"x":3070,"y":-345,"w":150,"h":14,"t":"wood","art":"estante12"},
     {"x":3425,"y":-130,"w":70,"h":130,"t":"hay","art":"paca_col"},
     {"x":3565,"y":-130,"w":70,"h":130,"t":"hay","art":"paca_col"},
     {"x":3635,"y":-245,"w":70,"h":245,"t":"hay","art":"paca_col"},
@@ -31,10 +32,19 @@
     {"x":4570,"y":-60,"w":60,"h":60,"t":"crate","art":"caja_b"},
     {"x":4570,"y":-120,"w":60,"h":60,"t":"crate","art":"caja_c"},
     {"x":4860,"y":-335,"w":140,"h":14,"t":"wood","art":"tablas"},
-    {"x":5110,"y":-335,"w":220,"h":14,"t":"wood","art":"tablas"},
+    {"x":5110,"y":-335,"w":170,"h":14,"t":"wood","art":"tablas"},
     {"x":5880,"y":-505,"w":820,"h":16,"t":"beam","art":"viga_porton"},
     {"x":6110,"y":-125,"w":70,"h":125,"t":"hay","art":"paca_col"},
-    {"x":6960,"y":-205,"w":170,"h":14,"t":"wood","art":"estante12"}
+    {"x":6960,"y":-205,"w":170,"h":14,"t":"wood","art":"estante12"},
+    {"x":-170,"y":50,"w":1480,"h":130,"t":"wood","art":"plataforma_tierra13"},
+    {"x":2230,"y":50,"w":790,"h":130,"t":"wood","art":"plataforma_tierra13"},
+    {"x":1290,"y":50,"w":1480,"h":130,"t":"wood","art":"plataforma_tierra13"},
+    {"x":3110,"y":50,"w":1480,"h":130,"t":"wood","art":"plataforma_tierra13"},
+    {"x":4560,"y":50,"w":1480,"h":130,"t":"wood","art":"plataforma_tierra13"},
+    {"x":6030,"y":50,"w":1480,"h":130,"t":"wood","art":"plataforma_tierra13"},
+    {"x":3020,"y":120,"w":90,"h":60,"t":"wood","art":"plataforma_tierra13"},
+    {"x":550,"y":-430,"w":140,"h":20,"t":"wood","art":"estante13"},
+    {"x":4250,"y":-240,"w":170,"h":14,"t":"wood","art":"tablas"}
   ],
   "mud":[],
   "boxes":[
@@ -43,7 +53,7 @@
   ],
   "bales":[],
   "ladders":[
-    {"x":2255,"y":-470,"w":30,"h":376}
+    {"x":2320,"y":-470,"w":30,"h":470}
   ],
   "gates":[],
   "fragile":[
@@ -145,7 +155,7 @@
   ],
   "signs":[
     {"x":330,"y":-640,"t":["¡Tobogán de heno!","Mantengan SALTAR para frenar y salten la tabla rota"]},
-    {"x":1110,"y":-330,"t":["Horquilla de práctica: el heno tiembla,","esperen a que baje y crucen"]},
+    {"x":1065,"y":-559,"t":["Horquilla de práctica: el heno tiembla,","esperen a que baje y crucen"]},
     {"x":1650,"y":-470,"t":["Heno blando: no se queden quietos 2 s","Si alguien se hunde: anclarse + jalar"]},
     {"x":1960,"y":-700,"t":["Cuerdas colgantes: salten a la cuerda,","← → para columpiarse, SALTAR para soltarse"]},
     {"x":3080,"y":-300,"t":["Empujen la paca al foso (2 aves).","La gotera la moja: mojada pesa el doble"]},
@@ -154,6 +164,6 @@
     {"x":5180,"y":-560,"t":["¡Fara jala la cuerda! Todos anclados","en la plataforma + jalar para tumbarla"]},
     {"x":6260,"y":-600,"t":["Arriba de la viga Don Ramiro no los ve.","Abajo: linterna, lámpara y cayado"]}
   ],
-  "g11":{"fondo":[{"img":"pared","y":-747,"h":760,"par":0},{"img":"estructura","y":-772,"h":760,"par":0,"x":140},{"img":"pared","y":-1870,"h":1120,"par":0,"x":-1710}],"oscuro":0.3,"webs":[[0,-760,80,0],[7120,-760,80,1]],"lamps":[[720,-800,"t",240],[2160,-800,"t",240],[3600,-800,"t",240],[5040,-800,"t",240]],"loose":[{"x":5000,"y":-335,"w":55,"h":14,"delay":1,"art":"tabla_cruje"},{"x":5055,"y":-335,"w":55,"h":14,"delay":1,"art":"tabla_cruje"}],"pulls":[{"x":5340,"w":100,"y0":-335,"y1":-520,"top":-780,"bar":[5320,5460,-795]}],"seesaws":[],"hens":[],"sacks":[],"hooks":[],"wins":[],"covers":[{"x":6110,"y":-125,"w":70,"h":125}],"perches":[],"pits":[],"items":[{"kind":"huevo","x":7101,"y":-225},{"kind":"pluma","x":2390,"y":-505},{"kind":"pluma","x":3740,"y":-300},{"kind":"pluma","x":5600,"y":-505}],"deco":[["paja_monton",120,-46,150,0,""],["paja_monton",300,-50,130,1,""],["horquilla_heno",250,-150,60,0,"fondo",0.8],["cuerda_rollo",1100,-59,60,0,""],["paja_monton",1810,-40,110,0,""],["ancla_viga",1650,-625,100,0,""],["ancla_viga",2350,-625,100,0,""],["paja_monton",2860,-40,110,1,""],["rollo",3850,-446,56,0,""],["rollo",3905,-446,56,0,""],["paja_monton",4380,-40,100,0,""],["polvo_heno",4680,-160,120,0,"frente",0.35,1],["cuerda_rollo",5200,-375,50,0,""],["paja_monton",6260,-44,120,0,""],["pajas_borde",500,-26,560,0,"frente"],["pajas_borde",1450,-24,420,0,"frente"],["pajas_borde",1860,-26,480,0,"frente"],["pajas_borde",2400,-22,420,0,"frente"]],"amb":[],"elevTop":-634},
-  "g12":{"montes":[{"x":520,"w":480,"h":285,"art":"monte_1"},{"x":1480,"w":340,"h":180,"art":"monte_2","blando":1},{"x":1880,"w":420,"h":345,"art":"monte_1"},{"x":2420,"w":340,"h":100,"art":"monte_3","blando":"pozo"}],"slides":[{"x0":140,"y0":-760,"x1":300,"y1":-440},{"x0":385,"y0":-345,"x1":575,"y1":-120}],"cubeta":{"x":290,"w":90,"y0":-14,"y1":-365,"top":-800,"period":4},"saco":{"period":6},"forks":[{"x":1080,"practice":1},{"x":1985},{"x":2230}],"cuerdas":[{"x":1700,"y":-612,"len":390},{"x":2420,"y":-612,"len":432}],"foso":{"x":3020,"w":90,"y":60},"gotera":{"x":3280,"y":-780,"x0":3220,"x1":3340},"marcas":[{"x":3355,"y":-60,"w":70,"h":60}],"rollos":{"ramp":[3810,-392,3712,-262],"period":5,"r":26},"cepos":[{"x":4430}],"cwt":{"A":{"x":4638,"w":166,"y0":-12,"y1":-335},"B":{"x":4810,"w":46,"y0":-620,"y1":-130},"bar":[4610,4890,-712],"cuerda":{"x":4835,"y":-70},"fara":{"x":4760,"y":-724}},"lampara":{"x":6290,"y":-482,"len":70,"amp":0.5,"period":3.2},"ramiro":{"x0":5930,"x1":7010},"sacos":[{"px":6790,"py":-790,"len":450,"amp":0.21,"period":3.4},{"px":6900,"py":-790,"len":500,"amp":0.21,"period":2.7}],"zarpasStop":5900,"hoja":{"x":6568,"y":-432,"h":430}}
+  "g11":{"fondo":[{"img":"pared","y":-747,"h":760,"par":0},{"img":"estructura","y":-772,"h":760,"par":0,"x":140},{"img":"pared","y":-1860,"h":1120,"par":0,"x":-1710}],"oscuro":0.3,"webs":[[0,-760,80,0],[7120,-760,80,1]],"lamps":[[720,-800,"t",240],[2160,-800,"t",240],[3600,-800,"t",240],[5040,-800,"t",240]],"loose":[{"x":5000,"y":-335,"w":55,"h":14,"delay":1,"art":"tabla_cruje"},{"x":5055,"y":-335,"w":55,"h":14,"delay":1,"art":"tabla_cruje"}],"pulls":[{"x":5340,"w":100,"y0":-335,"y1":-520,"top":-780,"bar":[5320,5460,-795]}],"seesaws":[],"hens":[],"sacks":[],"hooks":[],"wins":[],"covers":[{"x":6110,"y":-125,"w":70,"h":125}],"perches":[],"pits":[],"items":[{"kind":"huevo","x":7101,"y":-225},{"kind":"pluma","x":2390,"y":-505},{"kind":"pluma","x":3740,"y":-300},{"kind":"pluma","x":5600,"y":-505}],"deco":[["paja_monton",120,-46,150,0,""],["paja_monton",300,-50,130,1,""],["horquilla_heno",250,-90,60,0,"fondo",0.8],["paja_monton",1810,-40,110,0,""],["ancla_viga",1650,-625,100,0,""],["ancla_viga",2870,-640,100,0,""],["paja_monton",2860,-40,110,1,""],["rollo",3850,-446,56,0,""],["rollo",3905,-446,56,0,""],["paja_monton",4380,-40,100,0,""],["polvo_heno",4680,-160,120,0,"frente",0.35,1],["paja_monton",6260,-44,120,0,""],["pajas_borde",500,-26,560,0,"frente"],["pajas_borde",520,64,250,0,"frente",1,0,40],["pajas_borde",1550,64,250,0,"frente",1,0,40],["pajas_borde",2760,60,250,0,"frente",1,0,40],["pajas_borde",830,24,250,0,"frente",1,0,40],["pajas_borde",-160,24,250,0,"frente",1,0,40],["pajas_borde",460,-36,590,0,"frente",1,0,40],["pajas_borde",1450,-24,420,0,"frente"],["pajas_borde",1860,-26,480,0,"frente"],["pajas_borde",2400,-22,420,0,"frente"],["cuerda_rollo",1100,60,60,0,"sobre"],["pajas_borde",3130,30,250,0,"sobre",1,0,40],["cuerda",2920,-600,6,0,"",1,0,60],["cuerda",2920,-540,6,0,"",1,0,60],["cuerda_rollo",4990,65,50,0,"sobre"]],"amb":[],"elevTop":-634},
+  "g12":{"montes":[{"x":520,"w":480,"h":285,"art":"monte_1"},{"x":1480,"w":340,"h":180,"art":"monte_2","blando":1},{"x":1880,"w":420,"h":345,"art":"monte_1"},{"x":2420,"w":340,"h":100,"art":"monte_3","blando":"pozo"}],"slides":[{"x0":140,"y0":-760,"x1":300,"y1":-440},{"x0":385,"y0":-345,"x1":575,"y1":-120}],"cubeta":{"x":290,"w":90,"y0":-14,"y1":-365,"top":-800,"period":4},"saco":{"period":6},"forks":[{"x":1080,"practice":1},{"x":1985},{"x":2230}],"cuerdas":[{"x":1700,"y":-612,"len":390},{"x":2560,"y":-610,"len":432}],"foso":{"x":3020,"w":90,"y":60},"gotera":{"x":3280,"y":-780,"x0":3220,"x1":3340},"marcas":[{"x":3355,"y":-60,"w":70,"h":60}],"rollos":{"ramp":[3810,-392,3712,-262],"period":5,"r":26},"cepos":[{"x":4430}],"cwt":{"A":{"x":4638,"w":166,"y0":-12,"y1":-335},"B":{"x":4810,"w":46,"y0":-620,"y1":-130},"bar":[4610,4890,-712],"cuerda":{"x":4835,"y":-70},"fara":{"x":4760,"y":-724}},"lampara":{"x":6290,"y":-482,"len":70,"amp":0.5,"period":3.2},"ramiro":{"x0":5930,"x1":7010},"sacos":[{"px":6790,"py":-790,"len":450,"amp":0.21,"period":3.4},{"px":6900,"py":-790,"len":500,"amp":0.21,"period":2.7}],"zarpasStop":5900,"hoja":{"x":6568,"y":-432,"h":430}}
 };

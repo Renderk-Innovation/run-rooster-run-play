@@ -349,6 +349,17 @@ html.navmode .hubtabs button.nf{background:#ffcf3f;color:#1b1b1b}
 .devpick select:disabled{opacity:.5}
 .ped.act .pedbase{opacity:1}
 .ped.act .pedname{color:#ffcf3f}
+/* lobby: el escenario reparte la altura que haya (no una altura calculada con la ventana): las etiquetas nunca
+   se cortan y todas las aves quedan con los pies en la misma línea, en cualquier tamaño de pantalla */
+#lobby .stage,#room .stage{flex:1 1 auto;min-height:0}
+#lobby .ped,#room .ped{min-height:0}
+#lobby .pedbird,#lobby .stage[data-n] .pedbird,#room .pedbird,#room .stage[data-n] .pedbird{flex:1 1 0;aspect-ratio:auto;max-height:none;min-height:110px}
+#lobby .pedbase,#room .pedbase{margin-top:-18px}
+/* cabecera del lobby en pantallas angostas: sin la etiqueta larga y, si no cabe, las pestañas en su propia fila */
+@media (max-width:1100px){#lobby .hubcount small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (max-width:860px){#lobby .hubtop{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}#lobby .hubtabs{grid-column:1/-1;grid-row:2;justify-content:center;flex-wrap:wrap}
+ #lobby .hubtabs button{min-height:40px}#lobby .hubcount .seg button{width:34px;min-height:34px;font-size:16px}}
+@media (max-height:520px){#lobby .stagewrap{min-height:220px}#lobby .pedbird,#lobby .stage[data-n] .pedbird{min-height:80px}#lobby .ped .pedname small{display:none}}
 .stagehint{position:relative;z-index:1;text-align:center;font:800 13px Nunito,sans-serif;color:#ffe9c2;text-shadow:0 1px 0 #1b1b1b;margin:0 0 10px;padding:0 12px}
 /* personajes */
 .avesgrid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:16px;align-items:start}
@@ -445,6 +456,7 @@ html.touchui.playing .touchpad{display:block}
 .tdiamond{position:absolute;right:max(26px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:calc(310px*var(--ts,1));height:calc(300px*var(--ts,1));pointer-events:none}
 .tdiamond .tA{right:calc(96px*var(--ts,1));bottom:0}.tdiamond .tB{right:0;bottom:calc(104px*var(--ts,1))}.tdiamond .tX{right:calc(200px*var(--ts,1));bottom:calc(104px*var(--ts,1))}.tdiamond .tY{right:calc(106px*var(--ts,1));bottom:calc(198px*var(--ts,1))}
 .tb.tP{right:calc(max(26px,env(safe-area-inset-right)) + 330px*var(--ts,1));bottom:max(26px,env(safe-area-inset-bottom))}
+.tb.tY2{--ac:214,140,255;width:calc(76px*var(--ts,1));height:calc(76px*var(--ts,1));right:calc(max(26px,env(safe-area-inset-right)) + 330px*var(--ts,1));bottom:calc(max(26px,env(safe-area-inset-bottom)) + 92px*var(--ts,1))}
 .tb.tPause{top:max(14px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right))}
 .tpill{position:absolute;left:max(26px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:calc(268px*var(--ts,1));height:calc(112px*var(--ts,1));display:flex;pointer-events:auto;touch-action:none;border-radius:60px;overflow:hidden;
  background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.22),rgba(28,14,4,.5) 70%);border:3px solid rgba(255,240,210,.75);box-shadow:0 5px 0 rgba(0,0,0,.4),inset 0 -6px 14px rgba(0,0,0,.35),0 0 0 2px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
@@ -768,3 +780,19 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
 @keyframes nfp{50%{box-shadow:0 0 0 9px #8ab8ff,0 0 36px 16px rgba(47,123,255,.95)}}
 @media (prefers-reduced-motion:reduce){html.navmode .nf{animation:none}}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
+/* invitar amigos directo al equipo y voz rápida en el lobby online */
+.pedfree{justify-content:center}
+.pedinv{flex:1;width:100%;max-width:200px;max-height:340px;margin:30px auto 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.35);color:#ffe9c2;border:3px dashed rgba(255,233,194,.45);border-radius:18px;box-shadow:none;font:400 18px "Lilita One",system-ui;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.pedinv b{font:400 46px/1 "Lilita One",system-ui;color:#ffcf3f}
+.pedinv:hover,.pedinv:focus-visible{background:rgba(255,207,63,.18);border-color:#ffcf3f;transform:translateY(-3px)}
+.vquick{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;margin:0 auto 6px}
+.vquick:empty{display:none}
+.vquick button{min-height:34px;padding:3px 12px;font:800 13px Nunito,sans-serif;color:#fff3d6;background:rgba(0,0,0,.55);border:2px solid rgba(255,233,194,.5);border-radius:999px;box-shadow:none}
+.vquick button.on{background:#2e7d32;border-color:#9cff8a;color:#fff}
+.vquick span{font:800 12px Nunito,sans-serif;color:#ffd0c4;text-shadow:0 1px 0 #1b1b1b}
+.lobinv{position:relative;z-index:1;align-self:center;margin:0 auto 6px;min-height:34px;padding:3px 14px;font:800 13px Nunito,sans-serif;color:#1b1b1b;background:linear-gradient(#ffe06a,#f2a22a);border:2px solid #1b1b1b;border-radius:999px;box-shadow:0 3px 0 #1b1b1b}
+.finv{min-height:34px;padding:2px 10px;font:800 12px Nunito,sans-serif;white-space:nowrap}
+/* cabecera del lobby y de la sala: las pestañas nunca se montan sobre los botones de la derecha */
+#lobby .hubtop,#room .hubtop{grid-template-columns:auto minmax(0,1fr) auto}
+#lobby .hubtabs,#room .hubtabs{justify-content:center}
+@media (max-width:1180px){#room .hubtop{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}#room .hubtabs{grid-column:1/-1;grid-row:2;flex-wrap:wrap}#room .hubtabs button{min-height:40px}}

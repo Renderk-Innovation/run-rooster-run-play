@@ -1,0 +1,207 @@
+// Run Rooster Run · subnivel 1.5 «Escape por el Tragaluz»
+// Datos del escenario (JSON puro). Lo genera y lo sobrescribe el editor de escenarios: index.html#editor
+(window.RR_NIVELES=window.RR_NIVELES||{})["1.5"]={
+  "name":"Escape por el Tragaluz",
+  "notas":[
+    "Mapa 7200 × 1400: 64 px = 1 m. Se avanza de DERECHA a IZQUIERDA (dir = -1). Es la parte más alta del granero, bajo el techo y con tormenta. Abajo el vacío: caer bajo y = -250 = atrapada por los granjeros. La viga del techo (arte) está en y ≈ -1000: ahí se anclan los ganchos. Plano y guía en arte/escenarios/1.5 Escape por el Tragaluz/.",
+    "A · Viga de llegada: nido 1, cajas 2+1, caja con huevo, tablas sueltas (caen al segundo), tobogán de tabla mojada al travesaño y polea 1 (4 s) a la viga media.",
+    "B · Viga media: pirámide de barriles y sierra en la ranura (3 s), nido 2. Escala de cuerda a la viga baja. Ahí Don Ramiro sube por su escalera (desde el nido 2) y engancha con el cayado 4 s; la polea 2 sube a los ganchos.",
+    "C · Ganchos sobre el vacío: siete ganchos cada vez más cortos, uno que se zafa a los 1,5 s colgada y dos en riel con fases opuestas. Un tronco colgante, dos goteras (−½ aliento) y ráfagas de viento cada 3 s que empujan hacia atrás. Polea de rescate abajo. Doña Clemencia barre con la linterna (se ve con los relámpagos).",
+    "D · Viga de llegada (nido 3), segundo tobogán mojado con ráfaga en contra, viga baja con sierra (2,5 s) y Fara, nido 4 y escalera de cajas a la viga alta (nido 5).",
+    "E · Gancho al hueco, viga de la sierra de techo (2 s), plataforma a tirones (anclarse y jalar) y la última viga bajo el tragaluz: toda la bandada ahí, anclada y jalando la cuerda 2 s, y la tapa se abre.",
+    "Coordenadas: plataformas x,y = esquina superior izquierda; nidos x = centro, y = suelo; cuerdas x,y = anclaje, len = largo, suelta = s colgada hasta zafarse, riel/period/faseR = gancho en riel; g15: chorros x,y0..y1 · rafagas x0..x1,y0..y1,cada,dur,dir · ramiro x,y0..y1 · tragaluz zona x0..x1,y, cuerda cx,cy, tapa ax,ay,aw,ah."
+  ],
+  "plats":[
+    {"x":-300,"y":0,"w":7800,"h":500,"t":"ground"},
+    {"x":-300,"y":-1400,"w":300,"h":1400,"t":"wall"},
+    {"x":7200,"y":-1400,"w":300,"h":1400,"t":"wall"},
+    {"x":6560,"y":-770,"w":640,"h":24,"t":"wood","art":"viga15"},
+    {"x":6840,"y":-834,"w":64,"h":64,"t":"crate","art":"caja15"},
+    {"x":6904,"y":-834,"w":64,"h":64,"t":"crate","art":"caja15"},
+    {"x":6872,"y":-898,"w":64,"h":64,"t":"crate","art":"caja15"},
+    {"x":5870,"y":-505,"w":210,"h":20,"t":"wood","art":"viga15c"},
+    {"x":5000,"y":-685,"w":765,"h":24,"t":"wood","art":"viga15"},
+    {"x":4380,"y":-370,"w":640,"h":24,"t":"wood","art":"viga15"},
+    {"x":2720,"y":-800,"w":380,"h":24,"t":"wood","art":"viga15"},
+    {"x":1700,"y":-520,"w":680,"h":24,"t":"wood","art":"viga15"},
+    {"x":1836,"y":-584,"w":64,"h":64,"t":"crate","art":"caja15"},
+    {"x":1772,"y":-584,"w":64,"h":64,"t":"crate","art":"caja15"},
+    {"x":1772,"y":-648,"w":64,"h":64,"t":"crate","art":"caja15"},
+    {"x":1708,"y":-584,"w":64,"h":64,"t":"crate","art":"caja15"},
+    {"x":1708,"y":-648,"w":64,"h":64,"t":"crate","art":"caja15"},
+    {"x":1708,"y":-712,"w":64,"h":64,"t":"crate","art":"caja15"},
+    {"x":1190,"y":-770,"w":518,"h":24,"t":"wood","art":"viga15"},
+    {"x":690,"y":-870,"w":310,"h":20,"t":"wood","art":"viga15c"},
+    {"x":150,"y":-1040,"w":420,"h":24,"t":"wood","art":"viga15"}
+  ],
+  "mud":[],
+  "boxes":[],
+  "bales":[],
+  "ladders":[
+    {"x":4985,"y":-685,"w":30,"h":315,"art":"cuerda"}
+  ],
+  "gates":[],
+  "fragile":[
+    {"x":6640,"y":-815,"w":50,"h":45,"sync":2,"art":"caja_huevo15"}
+  ],
+  "movers":[
+    {"x":5765,"y":-505,"w":100,"h":18,"ax":0,"ay":-180,"period":4,"art14":1,"art":"plataforma_corta14","top":-990},
+    {"x":4270,"y":-370,"w":100,"h":18,"ax":0,"ay":-290,"period":4,"art14":1,"art":"plataforma_corta14","top":-990},
+    {"x":3460,"y":-330,"w":120,"h":18,"ax":0,"ay":-380,"period":5,"art14":1,"art":"plataforma_corta14","top":-990}
+  ],
+  "milk":null,
+  "corn":[
+    {"x":6700,"y":-820},
+    {"x":5980,"y":-560},
+    {"x":5300,"y":-740},
+    {"x":4700,"y":-430},
+    {"x":3830,"y":-760},
+    {"x":3350,"y":-820},
+    {"x":2900,"y":-850},
+    {"x":2100,"y":-580},
+    {"x":1400,"y":-820},
+    {"x":850,"y":-920},
+    {"x":360,"y":-1090}
+  ],
+  "need":["planeo","ancla","alto"],
+  "x0":0,
+  "x1":7200,
+  "top":-1400,
+  "lethal":1450,
+  "backdrop":"barn",
+  "pan":"x",
+  "dir":-1,
+  "safeFalls":false,
+  "chaser":"gato",
+  "gap":700,
+  "spawnC":{"x":7170,"y":-770},
+  "calf":null,
+  "fauna":[
+    {"kind":"fara","x":2170,"y":-880}
+  ],
+  "rain":false,
+  "sub":"1.5",
+  "music":"1.5",
+  "scen":"Escenario 1: El Granero Rústico",
+  "cps":[
+    {"x":7120,"y":-770,"w":90},
+    {"x":5080,"y":-685,"w":80},
+    {"x":3030,"y":-800,"w":80},
+    {"x":2330,"y":-520,"w":70},
+    {"x":1600,"y":-770,"w":80}
+  ],
+  "goal":{"x":315,"y":-1040,"door":true},
+  "route":[
+    {"x":7050,"y":-770},
+    {"x":6600,"y":-770},
+    {"x":6450,"y":-770},
+    {"x":6110,"y":-520},
+    {"x":5900,"y":-505},
+    {"x":5815,"y":-505},
+    {"x":5815,"y":-685},
+    {"x":5700,"y":-685},
+    {"x":5080,"y":-685},
+    {"x":5000,"y":-560},
+    {"x":4990,"y":-370},
+    {"x":4400,"y":-370},
+    {"x":4320,"y":-370},
+    {"x":4320,"y":-660},
+    {"x":4150,"y":-690},
+    {"x":3990,"y":-720},
+    {"x":3830,"y":-740},
+    {"x":3670,"y":-760},
+    {"x":3510,"y":-780},
+    {"x":3350,"y":-800},
+    {"x":3190,"y":-820},
+    {"x":3050,"y":-800},
+    {"x":2720,"y":-800},
+    {"x":2400,"y":-540},
+    {"x":2330,"y":-520},
+    {"x":1900,"y":-520},
+    {"x":1836,"y":-584},
+    {"x":1772,"y":-648},
+    {"x":1740,"y":-712},
+    {"x":1650,"y":-770},
+    {"x":1190,"y":-770},
+    {"x":1100,"y":-840},
+    {"x":1000,"y":-870},
+    {"x":700,"y":-870},
+    {"x":630,"y":-870},
+    {"x":630,"y":-1040},
+    {"x":570,"y":-1040},
+    {"x":315,"y":-1040}
+  ],
+  "signs":[
+    {"x":6950,"y":-1010,"t":["¡Escape por el tragaluz!","Tormenta afuera, granjeros abajo"]},
+    {"x":6300,"y":-760,"t":["Tabla mojada:","resbala hasta el travesaño"]},
+    {"x":5300,"y":-860,"t":["Don Ramiro sube por su escalera:","no se acerquen a su cayado"]},
+    {"x":3990,"y":-1060,"t":["Ganchos: uno se zafa, dos corren en el riel","y el viento empuja hacia atrás"]},
+    {"x":3590,"y":-1060,"t":["Goteras:","quitan la mitad del aliento"]},
+    {"x":2560,"y":-950,"t":["Ráfaga en contra:","esperen la calma"]},
+    {"x":1450,"y":-930,"t":["Gancho al hueco","y plataforma a tirones"]},
+    {"x":800,"y":-1190,"t":["El tragaluz: todas en la viga,","ancladas (S) y jalando la cuerda"]}
+  ],
+  "g11":{
+    "fondo":[
+      {"anim":"cielo15","una":1,"x":115,"y":-1400,"w":597,"h":448,"fps":5},
+      {"img":"pared15","una":1,"x":0,"y":-1400,"h":1400,"par":0},
+      {"img":"pared15_lisa","x0":4199,"y":-1400,"h":1400,"par":0},
+      {"img":"estructura15","una":1,"x":0,"y":-1400,"h":670,"par":0},
+      {"img":"estructura15_lisa","x0":4199,"y":-1400,"h":670,"par":0},
+      {"img":"niebla14","y":-330,"h":230,"par":0},
+      {"img":"degradado14","y":-300,"h":320,"par":0}
+    ],
+    "oscuro":0.3,
+    "webs":[[7100,-1000,70,1]],
+    "lamps":[[6700,-990,"t",230],[5300,-990,"t",230],[2900,-990,"t",230],[1450,-990,"t",230]],
+    "loose":[
+      {"x":6440,"y":-770,"w":60,"h":14,"delay":1,"vuelve":4,"art":"tabla_suelta15"},
+      {"x":6500,"y":-770,"w":60,"h":14,"delay":1,"vuelve":4,"art":"tabla_suelta15b"}
+    ],
+    "pulls":[{"x":575,"w":110,"y0":-870,"y1":-1040,"top":-1200}],
+    "seesaws":[],"hens":[],"sacks":[],"hooks":[],"wins":[],"covers":[],"perches":[],"pits":[],
+    "items":[
+      {"kind":"huevo","x":6665,"y":-840},
+      {"kind":"pluma","x":5400,"y":-740},
+      {"kind":"pluma","x":2900,"y":-850},
+      {"kind":"pluma","x":1400,"y":-800}
+    ],
+    "deco":[],
+    "amb":[]
+  },
+  "g12":{"soloMec":true,"montes":[],"forks":[],"cepos":[],"sacos":[],
+    "slides":[
+      {"x0":6440,"y0":-770,"x1":6110,"y1":-520,"art":"tabla_mojada15"},
+      {"x0":2720,"y0":-800,"x1":2400,"y1":-540,"art":"tabla_mojada15"}
+    ],
+    "cuerdas":[
+      {"x":4150,"y":-995,"len":325,"art":1},
+      {"x":3990,"y":-995,"len":300,"art":1},
+      {"x":3830,"y":-995,"len":275,"art":1},
+      {"x":3670,"y":-995,"len":250,"art":1},
+      {"x":3510,"y":-995,"len":225,"art":1,"suelta":1.5},
+      {"x":3350,"y":-995,"len":205,"art":1,"riel":80,"period":2.5},
+      {"x":3190,"y":-995,"len":185,"art":1,"riel":80,"period":2.5,"faseR":3.14159},
+      {"x":1100,"y":-1090,"len":260,"art":1}
+    ]
+  },
+  "g13":{"soloMec":true,"tolvas":[],"cintas":[],"barriles":[],"frascos":[],
+    "troncos":[{"px":3750,"py":-995,"len":230,"largo":140,"amp":0.5,"period":2.5,"w":44}],
+    "sierras":[
+      {"k":"ranura","x0":5250,"x1":5500,"y":-685,"period":3,"r":30},
+      {"k":"ranura","x0":1960,"x1":2260,"y":-520,"period":2.5,"r":30},
+      {"k":"techo","x":850,"y0":-1060,"y1":-905,"period":2,"r":28}
+    ]
+  },
+  "g14":{"vacio":-250,"tablones":[],"clavos":[],"piramides":[{"x":5620,"y":-685,"dir":1}],"peldanos":[],
+    "granjeros":{"x0":3000,"x1":4300,"cada":4,"solo":"esposa"}},
+  "g15":{
+    "chorros":[{"x":4070,"y0":-1000,"y1":-600,"w":46},{"x":3590,"y0":-1000,"y1":-600,"w":46}],
+    "rafagas":[
+      {"x0":3150,"x1":4200,"y0":-995,"y1":-500,"cada":3,"dur":1,"dir":1},
+      {"x0":2380,"x1":2740,"y0":-900,"y1":-500,"cada":3,"dur":1,"dir":1,"fase":1.5}
+    ],
+    "ramiro":{"x":4640,"y0":0,"y1":-300,"nido":1,"dura":4,"cada":7},
+    "tragaluz":{"x0":150,"x1":570,"y":-1040,"cx":315,"cy":-1181,"ax":115,"ay":-1400,"aw":597,"ah":448,"tiempo":2}
+  }
+};
