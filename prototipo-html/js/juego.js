@@ -541,8 +541,47 @@ const LEVELS=[
    {x:2600,y:-330,t:['Lodazal: súbanse a la plataforma','que cruza por encima']},
    {x:3025,y:-580,t:['¡EL HUEVO DE ORO!']}];
  }),
+ makeLevel('Zanja de Barro',(L,P)=>{
+  L.sub='2.2';L.scen='Escenario 2: El Corral y el Lodazal';L.music='escenario1';
+  L.x0=0;L.x1=4300;L.top=-800;L.backdrop='yard';L.rain=true;L.chaser='trabajador';L.fondo22=true;L.spawnC={x:40,y:-140};L.need=['planeo','alto','romper'];
+  // piezas con arte propio (escenarios/2.2 Zanja de Barro/juego/): img22 = nombre del png; caja = se estira a la caja entera;
+  // bote = rebota como el lomo de Margarita; deco = adornos que se dibujan sobre la plataforma (base en y)
+  const Q=(x,y,w,h,t,o)=>{const q={x,y,w,h,t,...o};L.plats.push(q);return q;};
+  // el fondo de la zanja va primero: las orillas se dibujan encima y tapan su corte
+  Q(1000,0,2300,500,'yard',{img22:'suelo'});
+  Q(-300,-140,1300,640,'yard',{img22:'suelo',deco:[{k:'letrero',x:-10,y:-136,w:96,txt:['Zanja','de Barro']},{k:'cerca',x:110,y:-140,w:150},{k:'charco',x:640,y:-136,w:120},{k:'borde_izq',x:850,y:40,w:375,yb:0}]});
+  Q(3300,-300,1300,800,'yard',{img22:'suelo',deco:[{k:'borde_der',x:2860,y:40,w:690,yb:0},{k:'cerca',x:3420,y:-300,w:150},{k:'poste_cuerda',x:4180,y:-296,w:46}]});
+  P(-300,-1600,300,1600,'fence');P(4300,-1600,300,1600,'fence');
+  // A · orilla del patio: barro poco hondo (frena) y sacos
+  L.mud=[{x:420,w:200},{x:1000,w:2300,v0:1098,v1:2988}];
+  Q(700,-205,110,65,'crate',{img22:'sacos'});
+  // B · tablones que van y vienen sobre el barro hondo; neumático que hace rebotar; barril y roca
+  L.movers=[{x:1080,y:-190,w:150,h:22,ax:330,ay:0,period:4.8,img22:'tablon_colgante'}];
+  Q(1650,-70,120,70,'crate',{img22:'neumatico',caja:1,bote:1});
+  Q(1730,-250,150,24,'wetwood',{img22:'tablon'});
+  Q(1900,-104,90,104,'crate',{img22:'barril',caja:1});
+  Q(2010,-40,150,40,'crate',{img22:'roca',dy:6});
+  // C · Barrito en el lodo y la cerca podrida
+  L.boxes=[{kind:'pig',x:2230,y:0}];
+  L.fragile=[{x:2440,y:-240,w:40,h:240,fence:1,img22:'cerca_podrida'}];
+  // D · red para subir al puente colgante; del puente a la orilla alta se llega planeando (o por la otra red)
+  L.ladders=[{x:2600,y:-430,w:44,h:430,img22:'red_cuerda'},{x:3256,y:-300,w:44,h:300,img22:'red_cuerda'}];
+  Q(2650,-430,340,22,'wetwood',{img22:'puente_colgante'});
+  // E · subida por barriles y sacos hasta el Huevo de Oro
+  Q(3550,-380,90,80,'crate',{img22:'caja',caja:1});Q(3700,-404,90,104,'crate',{img22:'barril',caja:1});
+  Q(3850,-500,150,24,'wetwood',{img22:'tablon'});
+  Q(4000,-404,90,104,'crate',{img22:'barril',caja:1});Q(4000,-508,90,104,'crate',{img22:'barril',caja:1});
+  L.cps=[{x:120,y:-140,w:200},{x:2085,y:-40,w:120},{x:3420,y:-300,w:150}];
+  L.corn=[{x:520,y:-270},{x:755,y:-300},{x:1300,y:-290},{x:1805,y:-340},{x:2300,y:-160},{x:2820,y:-520},{x:3150,y:-440},{x:3925,y:-590}];
+  L.goal={x:4045,y:-508};
+  L.signs=[
+   {x:300,y:-340,t:['¡La Zanja de Barro!','El barro frena: no se queden quietos']},
+   {x:1250,y:-400,t:['Súbanse a los tablones','y reboten en el neumático']},
+   {x:2300,y:-420,t:['Barrito es un escalón… y un ariete:','empújenlo contra la cerca podrida']},
+   {x:2900,y:-620,t:['Del puente a la orilla:','¡planeen! (W en el aire)']},
+   {x:4045,y:-680,t:['¡EL HUEVO DE ORO!']}];
+ }),
 ];
-if((window.RR_NIVELES||{})['2.2']&&!LEVELS.some(l=>l.sub==='2.2'))LEVELS.push(levelFromData('2.2','El Granero')); // 2.2: arranca encima del granero (niveles/2-2.js)
 for(const sub in window.RR_NIVELES||{}){const i=LEVELS.findIndex(l=>l.sub===sub);if(i>=0&&!LEVELS[i].fromData)LEVELS[i]=levelFromData(sub,LEVELS[i].name);}
 /* 2 nidos de control por subnivel (además del de salida): se queda con los que caen más cerca de 1/3 y 2/3 del recorrido.
    El recorrido completo (con todos los nidos originales) se conserva para la IA y la vista previa. */
@@ -1128,8 +1167,9 @@ function step(dt){if(g11&&g11.exitSeq)return; // bajando por la trampilla: no ha
    else{const d=Math.sqrt(d2);nx=dx/d;ny=dy/d;pen=R-d;}
    c.x+=nx*pen;c.y+=ny*pen;const vn=c.vx*nx+c.vy*ny;
    if(vn<0&&p.f&&p.f.sync&&-vn>250)syncHit(p.f,c,(c.thrownT>0||c.dash>0||c.pogo)?2:1);
+   if(vn<0&&ny<-.6&&-vn>320&&p.img22==='suelo'&&L.mud.some(m=>c.x>m.x&&c.x<m.x+m.w))splash22(c.x,p.y);
    if(vn<0){if(ny<-.6){if(c.vy>leth&&!p.soft&&!practice&&!L.safeFalls&&!(c.safeT>0)){kill(c,'squash');break;}if(c.vy>520)puff(c.x,c.y+R,4);if(c.vy>820){noise(110,'¡Qué golpe!');c.landT=.55;}if(p.t==='bale')p.ref.om+=c.vx*.0009+(c.x-p.ref.cx)*c.vy*.0000025;}c.vx-=vn*nx;c.vy-=vn*ny;}
-   if(p.t==='cow'&&ny<-.6){const hard=c.vy>-50;c.vy=-900;c.grounded=false;c.pogo=false;cowSq=.35;if(hard){puff(c.x,c.y+R,4,'#ffffff');if(Math.random()<.4)pop(c.x,c.y-40,'¡Boing!','#ffe08a');}continue;}
+   if((p.t==='cow'||p.bote)&&ny<-.6){if(p.bote)p.boteT=clock;const hard=c.vy>-50;c.vy=-900;c.grounded=false;c.pogo=false;cowSq=.35;if(hard){puff(c.x,c.y+R,4,'#ffffff');if(Math.random()<.4)pop(c.x,c.y-40,'¡Boing!','#ffe08a');}continue;}
    if(ny<-.6){c.grounded=true;c.plat=p;if(p.ref&&!p.anc)c.onChicken=true;}
    else if(Math.abs(nx)>.7&&!c.grounded){c.wallT=.14;c.wallSide=-Math.sign(nx);}
   }
@@ -1320,7 +1360,7 @@ function g11Assets(Lv){const want=escena15(Lv)?'1.5':escena14(Lv)?'1.4':escena13
 function g11Extra(Lv){const own=(Lv&&Lv.assets)||{};for(const t of['img','anim'])for(const k in own[t]||{})if(!ESC11[t][k]||ESC11[t][k].src!==own[t][k].src){ESC11[t][k]=own[t][k];delete(t==='img'?IMG11_:ANI11_)[k];}
  for(const N of Object.values(window.RR_NIVELES||{})){if(!N||N===Lv||!N.assets)continue;for(const t of['img','anim'])for(const k in N.assets[t]||{})if(!ESC11[t][k])ESC11[t][k]=N.assets[t][k];}}
 function g11Base(Lv,want){
- const A=window.ESC_1_1||{img:{},anim:{}},B=window.ESC_1_2||{img:{},anim:{}},C3=window.ESC_1_3||{img:{},anim:{}},C4=window.ESC_1_4||{img:{},anim:{}},C5=window.ESC_1_5||{img:{},anim:{}},C22=window.ESC_2_2||{img:{},anim:{}};
+ const A=window.ESC_1_1||{img:{},anim:{}},B=window.ESC_1_2||{img:{},anim:{}},C3=window.ESC_1_3||{img:{},anim:{}},C4=window.ESC_1_4||{img:{},anim:{}},C5=window.ESC_1_5||{img:{},anim:{}};
  for(const o of[ESC11.img,ESC11.anim,ESC11.perfil,IMG11_,ANI11_])for(const k in o)delete o[k];
  // el escenario propio primero (el 1.2 se monta sobre el 1.1 y sus nombres «12» ocupan el lugar de los del 1.1)
  Object.assign(ESC11.img,A.img);Object.assign(ESC11.anim,A.anim);
@@ -1333,7 +1373,6 @@ function g11Base(Lv,want){
  // el 1.5 encima del 1.4 (mismo granero, ya en el techo)
  if(want==='1.5'){Object.assign(ESC11.img,C5.img);Object.assign(ESC11.anim,C5.anim);}
  const own=[Object.keys(ESC11.img),Object.keys(ESC11.anim)];
-  for(const k in C22.img)if(!(k in ESC11.img))ESC11.img[k]=C22.img[k]; // 2.2: el granero por fuera, prestado (solo se carga si el nivel lo usa)
  // el resto de escenarios: disponibles para el editor y para piezas prestadas, sin pisar las propias
  for(const X of want==='1.1'?[B,C3,C4,C5]:want==='1.2'?[C3,C4,C5]:want==='1.3'?[C4,C5]:want==='1.4'?[C5]:[]){for(const k in X.img)if(!(k in ESC11.img))ESC11.img[k]=X.img[k];for(const k in X.anim)if(!(k in ESC11.anim))ESC11.anim[k]=X.anim[k];}
  for(const k of own[0])IMG11[k];for(const k of own[1])ANI11[k];
@@ -3056,7 +3095,7 @@ function drawBale(b){
  if(ok(TEX.hay))ctx.drawImage(TEX.hay,b.cx-b.w/2,top,b.w,b.h);else{ctx.fillStyle='#c9a24a';ctx.fillRect(b.cx-b.w/2,top,b.w,b.h);}
  ctx.lineWidth=2;ctx.strokeStyle='rgba(15,8,3,.85)';ctx.strokeRect(b.cx-b.w/2,top,b.w,b.h);
 }
-function drawLadder(l){
+function drawLadder(l){if(l.img22&&drawLadder22(l))return;
  // 1.1: la escalera de madera y la cuerda con nudos del pack, repetidas a lo alto
  if(L.g11){if(l.art==='cuerda'?tileV11('cuerda_nudos',l.x+l.w/2-9,l.y,18,l.h):tileV11('escalera',l.x-10,l.y,l.w+20,l.h))return;}
  // cuerda con nudos (la que baja de la viga alta al nido 3)
@@ -3084,7 +3123,7 @@ function drawYard(){
  const v=ctx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.8);v.addColorStop(0,'rgba(20,10,4,0)');v.addColorStop(1,'rgba(20,10,4,.5)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
 }
 function drawBackdrop(){
- if(L.backdrop==='yard')return drawYard();
+ if(L.backdrop==='yard')return L.fondo22&&drawYard22()||drawYard();
  ctx.fillStyle='#1c120c';ctx.fillRect(0,0,W,H);const im=TEX.barn;
  if(ok(im)){if(L.pan==='x'){const s=Math.max(W/im.width,H/im.height)*1.35,dw=im.width*s,dh=im.height*s,px=clamp((cam.x-L.x0)/(L.x1-L.x0),0,1),py=clamp(-cam.y/(-L.top),0,1);
    ctx.drawImage(im,(W-dw)*px,(H-dh)*(1-py*.7),dw,dh);}
@@ -3101,8 +3140,114 @@ function drawBackdrop(){
  ctx.restore();ctx.globalAlpha=1;
 }
 const MOTES=Array.from({length:55},()=>({x:Math.random(),y:Math.random(),s:Math.random()*.8+.2,ph:Math.random()*6}));
+// 2.2: piezas con arte propio (escenarios/2.2 Zanja de Barro/juego/<img22>.png)
+const ESC22='escenarios/2.2 Zanja de Barro/juego/',im22=k=>img11(ESC22+k+'.png');
+// tiras de animación del 2.2: n cuadros iguales en una fila
+function anim22(k,n,i,x,y,w,h){const im=im22(k);if(!ok(im))return false;const fw=im.width/n,f=((Math.floor(i)%n)+n)%n;ctx.drawImage(im,f*fw,0,fw,im.height,x,y,w,h);return true;}
+const ar22=(k,n)=>{const im=im22(k);return ok(im)?im.height/(im.width/(n||1)):1;};
+const fx22=[]; // salpicaduras de barro: {x,y,t}
+function splash22(x,y){if(fx22.length>12)fx22.shift();fx22.push({x,y,t:clock});}
+const CACHE22={};
+const lienzo22=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+// orilla de la zanja nítida: sin el contorno del lado que empalma con el pasto ni el de abajo;
+// solo transiciones cortas bajo tierra (lado del pasto y abajo) para que no se vea la costura
+const RECORTE22=6;
+function orilla22(k,lado){const key='or'+k;if(CACHE22[key])return CACHE22[key];const im=im22(k);if(!ok(im))return null;
+ const r=RECORTE22,c=lienzo22(im.width-r,im.height-16),g=c.getContext('2d');g.drawImage(im,lado==='izq'?-r:0,0);g.globalCompositeOperation='destination-in';
+ const lg=g.createLinearGradient(0,0,c.width,0);if(lado==='izq'){lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(.05,'#000');}else{lg.addColorStop(.95,'#000');lg.addColorStop(1,'rgba(0,0,0,0)');}
+ g.fillStyle=lg;g.fillRect(0,0,c.width,c.height);
+ // abajo pasa a la textura de tierra (que está detrás) en vez de terminar en una línea recta
+ // (solo del lado alto de la pendiente: el pie, que llega al barro, queda entero)
+ const m=lienzo22(c.width,c.height),mg=m.getContext('2d'),vg=mg.createLinearGradient(0,0,0,c.height);vg.addColorStop(.82,'rgba(0,0,0,0)');vg.addColorStop(1,'#000');
+ mg.fillStyle=vg;mg.fillRect(0,0,c.width,c.height);mg.globalCompositeOperation='destination-in';const hg=mg.createLinearGradient(0,0,c.width,0);
+ if(lado==='izq'){hg.addColorStop(.45,'#000');hg.addColorStop(.6,'rgba(0,0,0,0)');}else{hg.addColorStop(.4,'rgba(0,0,0,0)');hg.addColorStop(.52,'#000');}
+ mg.fillStyle=hg;mg.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-out';g.drawImage(m,0,0);return CACHE22[key]=c;}
+// barro algo más oscuro que la tierra (solo donde hay barro, nada de franjas encima)
+function barroOsc22(){if(CACHE22.barro)return CACHE22.barro;const b=im22('barro');if(!ok(b))return null;const c=lienzo22(b.width,b.height),g=c.getContext('2d');
+ g.drawImage(b,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(30,14,6,.28)';g.fillRect(0,0,c.width,c.height);return CACHE22.barro=c;}
+// franja de barro de la zanja entre a y z, con su superficie en y. ia/iz: el extremo apoya en una pendiente y
+// termina en diagonal (más ancho arriba), con contorno, en vez de un corte vertical
+function barro22(a,z,y,ia,iz){const b=barroOsc22();if(!b||z<=a)return;const bh=46,bw=bh*b.width/b.height,D=46,t=y-6,f=y+38;
+ const x0=ia?a-6:a,x1=iz?z+6:z,b0=ia?a+D:a,b1=iz?z-D:z;
+ ctx.save();ctx.beginPath();ctx.moveTo(x0,y-60);ctx.lineTo(x1,y-60);ctx.lineTo(x1,t);ctx.lineTo(b1,f);ctx.lineTo(b0,f);ctx.lineTo(x0,t);ctx.closePath();ctx.clip();
+ for(let xx=x0-((x0%bw)+bw)%bw;xx<x1;xx+=bw)ctx.drawImage(b,xx,y-8,bw+.5,bh);
+ ctx.globalAlpha=.18+.06*Math.sin(clock*1.3);ctx.fillStyle='#e8d6b8';
+ for(let xx=a-((a%170)+170)%170+40;xx<z;xx+=170)if(xx>b0&&xx<b1-60)ctx.fillRect(xx+((xx*7)%40),y+1,46+((xx*3)%30),2);
+ ctx.globalAlpha=1;ctx.restore();ctx.strokeStyle=OUTL22;ctx.lineWidth=3;ctx.lineCap='round';
+ if(ia){ctx.beginPath();ctx.moveTo(x0+1,t+1);ctx.lineTo(b0,f);ctx.stroke();}if(iz){ctx.beginPath();ctx.moveTo(x1-1,t+1);ctx.lineTo(b1,f);ctx.stroke();}}
+const OUTL22='#2a1206';
+// fondo de la zanja: una poza de barro hondo con el fondo redondeado y contorno, metida en la tierra
+function poza22(a,z,y){const D=46,f=y+37,b0=a+D,b1=z-D,hd=Math.min(70,(b1-b0)*.12);if(b1-b0<40)return;
+ ctx.beginPath();ctx.moveTo(b0,f);ctx.bezierCurveTo(b0+25,f+hd*.9,b0+80,f+hd,b0+150,f+hd);
+ for(let xx=b0+150,i=0;xx<b1-150;xx+=120,i++)ctx.quadraticCurveTo(xx+60,f+hd+(i%2?8:-6),Math.min(xx+120,b1-150),f+hd);
+ ctx.bezierCurveTo(b1-80,f+hd,b1-25,f+hd*.9,b1,f);ctx.closePath();
+ const g=ctx.createLinearGradient(0,f,0,f+hd);g.addColorStop(0,'rgb(58,25,8)');g.addColorStop(1,'rgb(36,15,5)');ctx.fillStyle=g;ctx.fill();
+ ctx.strokeStyle=OUTL22;ctx.lineWidth=3;ctx.lineJoin='round';ctx.stroke();
+ // vetas de barro más claro dentro de la poza
+ ctx.save();ctx.clip();ctx.strokeStyle='rgba(120,58,20,.45)';ctx.lineWidth=3;ctx.lineCap='round';
+ for(let xx=b0+70,i=0;xx<b1-70;xx+=150,i++){const yy=f+12+(i%3)*14;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+30,yy-6,xx+60+(i%2)*20,yy);ctx.stroke();}
+ ctx.restore();}
+// tierra bajo la superficie: textura de tierra repetible (hecha de la franja de pasto, sin costuras en ningún sentido),
+// anclada al mundo; encima se oscurece con la profundidad. Es la misma para las orillas y la zanja: no quedan uniones
+function tierra22(x,y,w,h){const t=im22('tierra');
+ if(!CACHE22.patron&&ok(t)){CACHE22.patron=ctx.createPattern(t,'repeat');CACHE22.patron.setTransform(new DOMMatrix().scale(.5));}
+ ctx.fillStyle=CACHE22.patron||'rgb(100,57,33)';ctx.fillRect(x,y,w,h);
+ if(!CACHE22.osc){const y0=20,y1=340,g=ctx.createLinearGradient(0,y0,0,y1);
+  for(const[wy,a]of[[20,0],[60,.18],[130,.55],[210,.78],[340,.93]])g.addColorStop((wy-y0)/(y1-y0),'rgba(18,8,3,'+a+')');CACHE22.osc=g;}
+ ctx.fillStyle=CACHE22.osc;ctx.fillRect(x,y,w,h);}
+function deco22(d){
+ // orilla de la zanja: nítida; el barro se vuelve a pintar encima de su pie para que la pendiente se hunda en él
+ if(d.k==='borde_izq'||d.k==='borde_der'){const im=im22(d.k),c=orilla22(d.k,d.k==='borde_izq'?'izq':'der');if(!c)return;const sc=d.w/im.width;
+  // tierra detrás de la parte de abajo que se difumina (si no, se vería el cielo a través)
+  const iz=d.k==='borde_izq',bot=d.y-im.height*sc+c.height*sc,fh=c.height*sc*.2;tierra22(d.x+(iz?0:d.w*.38),bot-fh,d.w*.62,fh);
+  ctx.drawImage(c,d.x+(iz?RECORTE22*sc:0),d.y-im.height*sc,c.width*sc,c.height*sc);
+  if(d.yb!=null)for(const m of L.mud)if(m.w>=600){const v0=m.v0??m.x,v1=m.v1??m.x+m.w;barro22(Math.max(d.x,v0),Math.min(d.x+d.w,v1),d.yb,v0>=d.x,v1<=d.x+d.w);}return;}
+ if(d.k==='cuerda'){strokeLine(d.pts,'#3a2414',5);strokeLine(d.pts,'#c8a060',2.5);return;}
+ const im=im22(d.k);if(!ok(im))return;const w=d.w,h=w*im.height/im.width;ctx.drawImage(im,d.x,d.y-h,w,h);
+ if(d.txt){ctx.save();ctx.translate(d.x+w*.52,d.y-h*.7);ctx.rotate(-.06);hudText(d.txt[0],0,-8,15,'#3a2010','center');if(d.txt[1])hudText(d.txt[1],0,10,15,'#3a2010','center');ctx.restore();}}
+// fondo propio: cielo, granja lejana y cerca del patio, con paralaje (en pantalla, como drawYard)
+function drawYard22(){if(!ok(im22('fondo_cielo')))return false;const p=clamp(-cam.y/700,0,1);
+ const capa=(k,par,h,yb)=>{const im=im22(k);if(!ok(im))return;const w=h*im.width/im.height;for(let x=-(((cam.x*par)%w)+w)%w;x<W;x+=w)ctx.drawImage(im,x,yb-h,w+1,h);};
+ capa('fondo_cielo',.02,H*1.08,H*1.02);capa('fondo_lejos',.08,H*.42,H*.8+p*H*.14);capa('fondo_medio',.22,H*.3,H*.96+p*H*.16);
+ const v=ctx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.8);v.addColorStop(0,'rgba(20,10,4,0)');v.addColorStop(1,'rgba(20,10,4,.45)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);return true;}
+// escalera de cuerda: el travesaño de arriba una vez y el tramo del medio repetido hacia abajo
+function drawLadder22(l){const im=im22(l.img22);if(!ok(im))return false;const w=l.w+40,sc=w/im.width,tp=im.height*.17,mid=im.height*.6;
+ ctx.save();ctx.beginPath();ctx.rect(l.x-30,l.y-20,l.w+60,l.h+20);ctx.clip();const x=l.x+l.w/2-w/2;ctx.drawImage(im,0,0,im.width,tp,x,l.y-12,w,tp*sc);
+ for(let y=l.y-12+tp*sc;y<l.y+l.h;y+=mid*sc)ctx.drawImage(im,0,tp,im.width,mid,x,y,w,mid*sc+.5);ctx.restore();return true;}
+function draw22(p){const k=p.img22||(p.ref&&p.ref.img22),{x,y,w,h}=p;
+ if(k==='suelo'){const s=im22('suelo'),b=im22('barro'),c=im22('charco');if(!ok(s))return false;
+  const zanja=L.mud.filter(m=>m.w>=600&&m.x<x+w&&m.x+m.w>x),charcos=L.mud.filter(m=>m.w<600&&m.x<x+w&&m.x+m.w>x);
+  // tierra: el mismo color del pie de la franja, que se oscurece hacia abajo (sin línea de corte)
+  tierra22(x,y+28,w,h-28);for(const m of zanja){const a=Math.max(x,m.x),z=Math.min(x+w,m.x+m.w);tierra22(a,y,z-a,28);} // bajo el pie de las orillas
+  // zanja: poza de barro hondo (v0/v1: donde el barro toca el pie de cada pendiente)
+  for(const m of zanja)poza22(Math.max(x,m.v0??m.x),Math.min(x+w,m.v1??m.x+m.w),y);
+  // franja de pasto sin su contorno de abajo (filas 0-116 de 128); no se dibuja donde está la zanja
+  const th=64,tw=th*s.width/s.height,sh=s.height*.91;ctx.save();ctx.beginPath();let px=x;
+  for(const m of zanja.slice().sort((p,q)=>p.x-q.x)){if(m.x>px)ctx.rect(px,y-40,m.x-px,120);px=Math.max(px,m.x+m.w);}if(px<x+w)ctx.rect(px,y-40,x+w-px,120);ctx.clip();
+  for(let xx=x;xx<x+w;xx+=tw)ctx.drawImage(s,0,0,s.width,sh,xx,y-24,tw+.5,th*.91);ctx.restore();
+  if(ok(b))for(const m of zanja){const v0=m.v0??m.x,v1=m.v1??m.x+m.w,a=Math.max(x,v0),z=Math.min(x+w,v1);barro22(a,z,y,a===v0,z===v1);
+   // burbujas: solo asoma lo que sale por encima de la superficie del barro
+   ctx.save();ctx.beginPath();ctx.rect(a,y-120,z-a,121);ctx.clip();
+   for(let bx=a+90;bx<z-60;bx+=260){const ph=(clock*5+bx*.37)%14;if(ph<6){const bw2=74,bh2=bw2*ar22('burbuja_barro',6);anim22('burbuja_barro',6,ph,bx-bw2/2,y-3-bh2*40/90,bw2,bh2);}}
+   ctx.restore();}
+  // charcos poco hondos: la pieza «charco», con sus bordes irregulares
+  if(ok(c))for(const m of charcos){const cw=m.w+60,ch=cw*c.height/c.width;ctx.drawImage(c,m.x-30,y+6-ch*.62,cw,ch);}
+  for(const d of p.deco||[])deco22(d);
+  for(const f of fx22){const e=(clock-f.t)*14;if(e>=6||f.x<x||f.x>x+w)continue;const sw=96,sh2=sw*ar22('salpicadura_barro',6);
+   ctx.save();ctx.beginPath();ctx.rect(f.x-60,y-200,120,201);ctx.clip();anim22('salpicadura_barro',6,e,f.x-sw/2,y-3-sh2*78/120,sw,sh2);ctx.restore();}
+  return true;}
+ if(k==='neumatico'&&p.bote){const e=p.boteT!=null?(clock-p.boteT)*12:9,f=e<4?Math.floor(e):0,tw=w+16,th=tw*ar22('neumatico_rebote',4);
+  if(anim22('neumatico_rebote',4,f,x-8,y+h+4-th,tw,th))return true;}
+ if(k==='puente_colgante'){const im=im22(k);if(!ok(im))return false;const dw=w+70,dh=dw*im.height/im.width;ctx.drawImage(im,x-35,y-dh*.6,dw,dh);return true;}
+ if(k==='tablon_colgante'){const im=im22(k);if(!ok(im))return false;const dw=w+16,dh=dw*im.height/im.width;
+  for(const cx of[x+dw*.14-8,x+dw*.86-8]){strokeLine([[cx,y-dh*.55],[cx,y-900]],'#3a2414',6);strokeLine([[cx,y-dh*.55],[cx,y-900]],'#c8a060',3);}
+  ctx.drawImage(im,x-8,y-dh*.55,dw,dh);return true;}
+ const im=im22(k);if(!ok(im))return false;
+ if(p.caja)ctx.drawImage(im,x-4,y-6,w+8,h+8);
+ else{const dw=w+12,dh=dw*im.height/im.width;ctx.drawImage(im,x-6,y-(p.dy??8),dw,dh);}
+ for(const d of p.deco||[])deco22(d);return true;}
 function drawPlat(p){
- const{x,y,w,h,t}=p;if(p.art&&L.g11&&g11Plat(p))return;
+ const{x,y,w,h,t}=p;if((p.img22||(p.ref&&p.ref.img22))&&draw22(p))return;if(p.art&&L.g11&&g11Plat(p))return;
  if(t==='secret'){if(revealed){drawPlat({...p,t:'plank'});ctx.save();ctx.globalAlpha=.35+.2*Math.sin(clock*4);ctx.strokeStyle='#ffe08a';ctx.lineWidth=4;ctx.strokeRect(x-2,y-2,w+4,h+4);ctx.restore();return;}
   const pl=chickens.find(c=>!c.dead&&c.def.ab==='vision');if(pl&&Math.hypot(pl.x-(x+w/2),pl.y-y)<340){ctx.save();ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(255,230,140,.7)';ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);ctx.restore();hudText('?',x+w/2,y-12,16,'#ffe08a','center');}return;}
  if(t==='cow')return drawCow(p,clock);
@@ -3434,7 +3579,12 @@ function drawGate(g,t){if(L.g11)return;const h=g.h*(1-g.open);
   const on=g.opening;rr(v.x-11,v.y-4,22,12,3);ctx.fillStyle='#5a3a1e';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=OUT;ctx.stroke();
   const a=on?.7:-.7;strokeLine([[v.x,v.y],[v.x+Math.sin(a)*18,v.y-Math.cos(a)*18]],'#9a9a9a',3);ell(v.x+Math.sin(a)*19,v.y-Math.cos(a)*19,4.5,4.5,0,on?'#3fae49':'#e8322b',2);
   if(!on&&Math.sin(t*4)>0)hudText('palanca',v.x,v.y-34,11,'#ffe08a','center');}}
-function drawFragile(f,t){if(f.art==='latch')return;const jx=f.shake>0?(Math.random()-.5)*4:0,x=f.x+jx;if(f.art&&art11(f.hits&&f.hits.length?'caja_agrietada':f.art,x-4,f.y-4,f.w+8,f.h+8))return;
+function drawFragile(f,t){if(f.art==='latch')return;const jx=f.shake>0?(Math.random()-.5)*4:0,x=f.x+jx;
+ // cerca podrida con arte (2.2): tira «cerca_rompe» (0 entera, 1-2 agrietada, 3-5 se rompe y quedan los postes)
+ if(f.img22){const n=f.cells.length,rot=f.cells.filter(k=>k.broken).length;let fr;
+  if(f.broken){if(f.t22==null)f.t22=clock;fr=Math.min(5,3+Math.floor((clock-f.t22)*8));}else fr=rot?Math.min(2,1+Math.floor(rot/n*2)):f.shake>0||f.force>0?1:0;
+  const th=f.h+12,tw=Math.min(f.w+170,th/ar22('cerca_rompe',6));
+  if(anim22('cerca_rompe',6,fr,x+f.w/2-tw/2,f.y+f.h+6-th,tw,th)){if(!f.broken)hudText(f.force>0&&f.force<3?'¡Más fuerza! '+f.force.toFixed(1)+'/3':'PODRIDA',x+f.w/2,f.y-14,f.force>0?14:12,f.force>0?'#ffe08a':'#c9e08a','center');return;}}if(f.art&&art11(f.hits&&f.hits.length?'caja_agrietada':f.art,x-4,f.y-4,f.w+8,f.h+8))return;
  if(f.sync){if(ok(TEX.crate))tile(TEX.crate,x,f.y,f.w,f.h,f.w,f.w*.9);else{ctx.fillStyle='#8a6038';ctx.fillRect(x,f.y,f.w,f.h);}
   ctx.fillStyle='#5b6670';for(let yy=f.y+12;yy<f.y+f.h-8;yy+=58){ctx.fillRect(x-2,yy,f.w+4,8);ctx.lineWidth=1.5;ctx.strokeStyle=OUT;ctx.strokeRect(x-2,yy,f.w+4,8);for(const nx of[x+6,x+f.w-6])ell(nx,yy+4,2,2,0,'#c0c6cc',0);}
   if(f.hitT>0){ctx.globalAlpha=f.hitT/.45*.5;ctx.fillStyle='#fff3a0';ctx.fillRect(x,f.y,f.w,f.h);ctx.globalAlpha=1;}
@@ -3555,7 +3705,7 @@ const inGame=()=>state==='play'||state==='pause'||state==='win'||state==='caught
 // piezas sueltas del nivel (móviles, frágiles, puertas, nidos, meta, escaleras, maíz, pacas, cajas, animales) de la pasada CAPA
 function drawPiezas(t,y0,y1){
  for(const m of movers)if(!m.art11&&enCapa(m))drawPlat({x:m.x,y:m.y,w:m.w,h:m.h,t:'mover',ref:m,art:m.art});
- for(const f of fragile)if(!f.broken&&enCapa(f))drawFragile(f,t);
+ for(const f of fragile)if((!f.broken||f.img22)&&enCapa(f))drawFragile(f,t); // la del 2.2 sigue: se ve romperse y quedan los postes
  for(const g of gates)if(enCapa(g))drawGate(g,t);
  L.cps.forEach((cp,k)=>{if(cp.y>y0&&cp.y<y1+40&&enCapa(cp))drawNest(cp,k,t);});if(enCapa(L.goal)){if(L.goal.door)drawDoor(t);else drawGoal(t);}
  for(const l of L.ladders)if(enCapa(l))drawLadder(l);
