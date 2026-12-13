@@ -735,15 +735,17 @@ const DIFF={
 let diffKey=(()=>{try{const v=localStorage.getItem('rrr-dif');return DIFF[v]?v:'medio';}catch(e){return 'medio';}})();
 const DK=()=>DIFF[diffKey]||DIFF.medio;
 function setDiff(k,save){if(!DIFF[k])return;diffKey=k;if(save)try{localStorage.setItem('rrr-dif',k);}catch(e){}}
-const lobby={count:2,chaser:'nivel',active:0,slots:[{char:2,dev:'kb1',cpu:false},{char:1,dev:'kb2',cpu:true},{char:0,dev:'gp0',cpu:true},{char:3,dev:'gp1',cpu:true},{char:4,dev:'gp2',cpu:true},{char:5,dev:'gp3',cpu:true}]};
-const slotHuman=i=>i<Math.max(2,lobby.count)&&(i===0||(!lobby.slots[i].cpu&&lobby.slots[i].dev!=='wait'));
-const slotWait=i=>i>0&&i<Math.max(2,lobby.count)&&!lobby.slots[i].cpu&&lobby.slots[i].dev==='wait';
+const lobby={count:(()=>{try{return +localStorage.getItem('rrr-equipo')||2;}catch(e){return 2;}})(),chaser:'nivel',active:0,slots:[{char:2,dev:'kb1',cpu:false},{char:1,dev:'kb2',cpu:true},{char:0,dev:'gp0',cpu:true},{char:3,dev:'gp1',cpu:true},{char:4,dev:'gp2',cpu:true},{char:5,dev:'gp3',cpu:true}]};
+/* aves del equipo local: 1 (solo, sin compañeros: los retos de equipo se adaptan) a 6 */
+const teamN=()=>Math.max(1,Math.min(6,lobby.count|0||1));
+const slotHuman=i=>i<teamN()&&(i===0||(!lobby.slots[i].cpu&&lobby.slots[i].dev!=='wait'));
+const slotWait=i=>i>0&&i<teamN()&&!lobby.slots[i].cpu&&lobby.slots[i].dev==='wait';
 
 function makeChicken(i,di){const d=DEFS[di],stMax=STAMINA*d.stam;return{i,def:d,x:0,y:0,vx:0,vy:0,face:1,grounded:false,onChicken:false,anchored:false,stamina:stMax,stMax,coyote:0,jumpBuf:0,ropeCd:0,strain:0,load:0,dead:false,flapping:false,hang:false,pullHeld:false,anim:Math.random()*10,st:'idle',
  abCd:0,ab2Cd:0,hideT:0,sprintT:0,charges:AB[d.ab].ch||0,shield:d.shield,caught:null,esc:0,dash:0,dashV:0,roll:false,pogo:false,pogoArm:false,anchorT:0,glideT:0,wallT:0,wallSide:0,lastJump:-9,tangoUsed:false,sparkUsed:false,calfCd:0,
  ctrl:{l:false,r:false,jh:false,jp:false,ap:false,ab:false,pu:false,hit:false}};}
 function buildTeam(net){
- N=Math.max(2,lobby.count);
+ N=teamN();
  chickens=[];for(let i=0;i<N;i++){chickens.push(makeChicken(i,lobby.slots[i].char));ensureDef(chickens[i].def);}
  segs=[];for(let i=0;i<N-1;i++){const base=MAXL*(chickens[i].def.rope||chickens[i+1].def.rope?1.27:1);segs.push({a:i,b:i+1,max:base,base,rest:REST});}
  // online: todos los de la sala son personas; local: solo las casillas que no son CPU (las de CPU las lleva botDrive)
@@ -1053,7 +1055,7 @@ function throwMate(h,want){const m=h.carrying;if(!m)return;
 /* caja reforzada: cuenta golpes de aves distintas en una ventana corta; un golpe fuerte (lanzado, embestida, pisotón) vale doble */
 function syncHit(f,c,pow){if(f.broken)return;f.hits=f.hits.filter(h=>playTime-h.t<.45&&h.i!==c.i);f.hits.push({i:c.i,t:playTime,p:pow});
  f.shake=.2;f.hitT=.45;puff(c.x,c.y,4,'#c9a97a');noise(60,'¡Toc!');
- if(f.hits.reduce((s,h)=>s+h.p,0)>=f.sync){breakF(f,'¡AL TIEMPO! CRACK');return;}
+ if(f.hits.reduce((s,h)=>s+h.p,0)>=(N===1?1:f.sync)){breakF(f,'¡AL TIEMPO! CRACK');return;}
  if(playTime-(f.popT||-9)>.6){f.popT=playTime;pop(f.x+f.w/2,f.y-34,'¡Otro golpe, ya!','#ffe08a');}}
 function doJump(c,v){c.vy=v;c.jumpBuf=0;c.coyote=0;c.grounded=false;puff(c.x,c.y+R,5);
  const sync=chickens.some(o=>o!==c&&!o.dead&&clock-o.lastJump<.3);c.lastJump=clock;
@@ -1454,7 +1456,7 @@ function g11Move(dt){const S=g11;if(!S)return;
  for(const p of S.pulls){const r=on11(p),up=r.length>0&&r.every(c=>c.anchored&&c.pullHeld);
   const ny=clamp(p.y+(up?-90:40)*dt,p.y1,p.y0);p.spin+=(ny-p.y)*.05;mv11(p,ny);}
  // contrapeso: pesa más el lado B -> sube A (Nugget 1 · la mayoría 2 · Rocko 3)
- if(S.cw){const C=S.cw,wa=on11(C.A).reduce((s,c)=>s+W11(c),0),wb=on11(C.B).reduce((s,c)=>s+W11(c),0);
+ if(S.cw){const C=S.cw,wa=on11(C.A).reduce((s,c)=>s+W11(c),0),wb=on11(C.B).reduce((s,c)=>s+W11(c),0)+(N===1&&wa?wa+1:0); // solo: sube A con el ave encima
   const tg=wb>wa?1:wa>wb?0:(wa+wb?C.k:0),k0=C.k;C.k+=clamp(tg-C.k,-dt*.42,dt*.42);
   // B no baja sobre un ave que esté debajo (no aplasta): se detiene hasta que salga
   if(C.k>k0){const B=C.B,ny=B.y0+(B.y1-B.y0)*C.k;if(chickens.some(c=>!c.dead&&c.x>B.x-R&&c.x<B.x+B.w+R&&c.y-R>=B.y+10&&c.y-R<ny+18))C.k=k0;}C.spin+=(C.k-k0)*8;
@@ -1670,7 +1672,7 @@ function g11Back(x0,x1,y0,y1,t){
   const fr=on?Math.floor(t*6)%2:2+Math.min(3,Math.floor((S?S.cageT:9)*8));
   anim11('pestillo_off',fr,f.x+f.w/2-w/2+jx,f.y,w,h)||anim11('caja_electrica_a',on?t*6:0,f.x+f.w/2-24+jx,f.y,48,48*ar11('caja_electrica_a'))||art11('caja_electrica',f.x-4,f.y,48,40);
   if(on&&f.hitT>0){ctx.globalAlpha=f.hitT/.45*.5;ell(f.x+f.w/2,f.y+h/2,30,30,0,'#fff3a0',0);ctx.globalAlpha=1;}
-  if(on&&inGame())hudText(f.hitT>0?'¡Otro golpe, ya!':'¡2 a la vez!',f.x+f.w/2,f.y-14,13,f.hitT>0?'#ffe08a':'#ffcf3f','center');}}
+  if(on&&inGame())hudText(f.hitT>0?'¡Otro golpe, ya!':N===1?'¡Golpéalo!':'¡2 a la vez!',f.x+f.w/2,f.y-14,13,f.hitT>0?'#ffe08a':'#ffcf3f','center');}}
  // gallinas y pollitos de ambiente (animados)
  if(!CAPA)g11Amb('',t);
  // ventanas de Don Ramiro con lluvia y nubes (bucle): su silueta en la que alumbra (y medio segundo antes en la siguiente)
@@ -1949,6 +1951,7 @@ function g12Pre(c,k,dt){const S=g12;if(!S)return false;
   return true;}
  if(c.held12){const h=c.held12;h.t+=dt;c.vx=c.vy=0;c.jumpBuf=0;c.flapping=false;
   if(tirando12(c)){h.pull+=dt;if(Math.random()<dt*8)puff(c.x,c.y+R,1,'#e2c46a');}
+  if(N===1&&k.jp){h.pull+=.16;puff(c.x,c.y+R,2,'#e2c46a');} // solo: nadie jala, se zafa machacando saltar
   const need=h.k==='cepo'?.5:h.k==='cayado'?.5:h.k==='pozo'||h.k==='grano'?.6:1;
   if(h.k==='heno'||h.k==='pozo'){const sk=Math.min(1,h.t/(h.k==='pozo'?2:1));c.y=h.y-R+sk*30;if(Math.random()<dt*10)parts.push({x:c.x+(Math.random()-.5)*30,y:h.y-4,vx:(Math.random()-.5)*60,vy:-60-Math.random()*60,r:2,life:0,max:.6,col:'#e2c46a'});
    if(h.k==='pozo'&&h.t>=2&&h.pull<need){c.held12=null;pop(c.x,c.y-50,'¡Se hundió en el heno!','#ff6b4a');kill(c);return true;}}
@@ -2270,8 +2273,8 @@ function g12Front(t){const S=g12;if(!S)return;
  // aves hundidas en el heno: un montón de paja delante (solo se ven la cabeza y la cresta)
  if(!CAPA)for(const c of chickens){if(c.dead||!c.held12)continue;const h=c.held12;
   if(h.k==='heno'||h.k==='pozo'){const w=78;art11('paja_monton',c.x-w/2,h.y-w*ar11('paja_monton')*.62,w,w*ar11('paja_monton'));
-   if(inGame())hudText(h.k==='pozo'?'¡Jalen! '+Math.max(0,2-h.t).toFixed(1)+' s':'¡Jalen la cuerda!',c.x,c.y-56,13,'#ffcf3f','center');}
-  else if(h.k==='cepo'||h.k==='cayado'){if(inGame())hudText('¡Jalen la cuerda!',c.x,c.y-56,13,'#ffcf3f','center');}}
+   if(inGame())hudText(h.k==='pozo'?(N===1?'¡Machaca saltar! ':'¡Jalen! ')+Math.max(0,2-h.t).toFixed(1)+' s':(N===1?'¡Machaca saltar!':'¡Jalen la cuerda!'),c.x,c.y-56,13,'#ffcf3f','center');}
+  else if(h.k==='cepo'||h.k==='cayado'){if(inGame())hudText((N===1?'¡Machaca saltar!':'¡Jalen la cuerda!'),c.x,c.y-56,13,'#ffcf3f','center');}}
  if(!CAPA)for(const c of chickens)if(!c.dead&&!c.held12&&(c.st12||0)>1)hudText(c.g12on&&c.g12on.blando==='grano'?'¡Se hunde! Salgan del grano':'¡Muévete!',c.x,c.y-56,13,'#ffcf3f','center');
  // Don Ramiro: cono de su linterna, el cayado y su figura (con las animaciones de perseguidor si ya están)
  if(S.ram&&enCapa(S.ram)){const Rm=S.ram,K=CHASERS.granjero,k=ramCone12();
@@ -2486,7 +2489,7 @@ function g13Front(t){const S=g13;if(!S)return;
   hudText('Doña Clemencia',C.x,-h-14,13,'#ffd0c4','center');if(C.st==='mira')hudText('?',C.x+C.face*20,-h-34,22,'#ffcf3f','center');}
  // aves en el grano: hasta la cintura
  if(!CAPA)for(const c of chickens){if(c.dead||!c.held12||c.held12.k!=='grano')continue;const h=c.held12,w=80;art11('grano_chico',c.x-w/2,h.y-w*ar11('grano_chico')*.7,w,w*ar11('grano_chico'));
-  if(inGame())hudText('¡Jalen! '+Math.max(0,3-h.t).toFixed(1)+' s',c.x,c.y-56,13,'#ffcf3f','center');}}
+  if(inGame())hudText((N===1?'¡Machaca saltar! ':'¡Jalen! ')+Math.max(0,3-h.t).toFixed(1)+' s',c.x,c.y-56,13,'#ffcf3f','center');}}
 /* ---------- personajes y objetos con movimiento puestos desde el editor (L.actores) ----------
    {k: animación o imagen, kq: animación cuando está quieto (opcional), x, y (base, centro abajo), w, h (0 = proporcional),
     mov: quieto | patrulla | saltos | vaiven | vertical | circulo, dist (px), vel (px/s), pausa (s en cada punta), salto (alto),
@@ -3589,7 +3592,7 @@ function drawFragile(f,t){if(f.art==='latch')return;const jx=f.shake>0?(Math.ran
   ctx.fillStyle='#5b6670';for(let yy=f.y+12;yy<f.y+f.h-8;yy+=58){ctx.fillRect(x-2,yy,f.w+4,8);ctx.lineWidth=1.5;ctx.strokeStyle=OUT;ctx.strokeRect(x-2,yy,f.w+4,8);for(const nx of[x+6,x+f.w-6])ell(nx,yy+4,2,2,0,'#c0c6cc',0);}
   if(f.hitT>0){ctx.globalAlpha=f.hitT/.45*.5;ctx.fillStyle='#fff3a0';ctx.fillRect(x,f.y,f.w,f.h);ctx.globalAlpha=1;}
   ctx.lineWidth=2.5;ctx.strokeStyle=OUT;ctx.strokeRect(x,f.y,f.w,f.h);
-  hudText(f.hitT>0?'¡Otro golpe, ya!':'¡'+f.sync+' a la vez!',x+f.w/2,f.y-14,f.hitT>0?15:13,f.hitT>0?'#ffe08a':'#ffcf3f','center');return;}
+  hudText(f.hitT>0?'¡Otro golpe, ya!':N===1?'¡Golpéala!':'¡'+f.sync+' a la vez!',x+f.w/2,f.y-14,f.hitT>0?15:13,f.hitT>0?'#ffe08a':'#ffcf3f','center');return;}
  let top=null;
  for(const k of f.cells){if(k.broken)continue;const kx=k.x+jx;if(top===null||k.y<top)top=k.y;
   if(f.fence){rr(kx+1,k.y,k.w-2,k.h+1,2);ctx.fillStyle='#6a5232';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=OUT;ctx.stroke();}
@@ -3991,11 +3994,11 @@ function birdInfoHtml(D,where){const A=AB[D.ab],k=DEFS.indexOf(D),lk=!owns(k);re
  <div class="tagl">${D.tags.map(t=>`<span>${ROLE[t]}</span>`).join('')}</div>`+
  (lk?`<div class="locknote"><b>🔒 Bloqueada</b>Consigue a ${esc(D.name)} en la Tienda por ${copFmt(BIRD_PRICE)}.${where==='room'?'':`<button type="button" data-shop="${k}">🛒 Ver en la tienda</button>`}</div>`:'');}
 const pcount=$('pcount'),slotsEl=$('slots'),noteEl=$('lobbyNote');
-pcount.innerHTML=[2,3,4,5,6].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
-pcount.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lobby.count=+b.dataset.n;renderLobby();refocus(`#pcount [data-n="${lobby.count}"]`);});
+pcount.innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" data-n="${n}"${n===1?' title="Juegas solo, sin compañeros"':''}>${n===1?'Solo':n}</button>`).join('');
+pcount.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lobby.count=+b.dataset.n;try{localStorage.setItem('rrr-equipo',lobby.count);}catch(e){}renderLobby();refocus(`#pcount [data-n="${lobby.count}"]`);});
 /* sumar a una persona (mando con Start o teclado con Enter): ocupa la primera casilla que la espera, si no una de CPU,
    y si todas son personas agranda el equipo. Devuelve la casilla (o -1 si ya estaba jugando o no hay sitio). */
-function lobbyJoin(dev){const n=Math.max(2,lobby.count);if(lobby.slots.some((s,i)=>slotHuman(i)&&s.dev===dev))return -1;
+function lobbyJoin(dev){const n=teamN();if(lobby.slots.some((s,i)=>slotHuman(i)&&s.dev===dev))return -1;
  let j=-1;for(let i=1;i<n&&j<0;i++)if(slotWait(i))j=i;for(let i=1;i<n&&j<0;i++)if(lobby.slots[i].cpu)j=i;
  if(j<0&&n<6){lobby.count=n+1;j=n;}if(j<0)return -1;
  // el mismo mando o teclado no puede estar en dos casillas
@@ -4038,14 +4041,14 @@ function devOptions(){const pads=RRPad.list();return[['kb1','Teclado WASD + mand
 /* tamaño de cada ave en el lobby: todas a una misma escala; los pollitos (Nugget, Yema, Chispa) salen más pequeños */
 /* escala de cada ave en los menús: todas miden lo mismo que Sparky y los pollitos son más pequeños */
 const IDLE_K={"Nugget":0.811,"Rocko":1.0,"Cluck":1.05,"Pico":1.128,"Cumbre":1.088,"Sparky":1.0,"Clara":1.031,"Nube":1.031,"Sombra":1.06,"Chispa":0.642,"Bunker":0.938,"Bandido":1.031,"Kira":1.031,"Tango":1.031,"Miel":1.031,"Yema":0.642,"Capitán Cuack":1.031,"Maestro Pluma":1.031,"Compa Rey":1.031,"Diva Esmeralda":1.031,"Perla":1.084,"Minho":1.031,"Tifón":1.031};
-function renderLobby(){fixSlots();lobby.count=Math.max(2,Math.min(6,lobby.count|0||2));lobby.slots[0].cpu=false;
+function renderLobby(){fixSlots();lobby.count=teamN();lobby.slots[0].cpu=false;
  for(const b of pcount.children)b.classList.toggle('on',+b.dataset.n===lobby.count);
- const n=Math.max(2,lobby.count),pads=RRPad.list(),LV=LEVELS[levelIdx];if(lobby.active>=n)lobby.active=0;
+ const n=teamN(),pads=RRPad.list(),LV=LEVELS[levelIdx];if(lobby.active>=n)lobby.active=0;
  $('btnPlay').innerHTML=runHtml('¡A correr!');
  const nh=lobby.slots.filter((s,i)=>slotHuman(i)).length;$('tabLobbyN').textContent=nh+'/'+n;
  const pad=RRPad.count>0;$('tabPrevGl').innerHTML=pad?RRPad.html(4):TOUCH_UI?'':'<span class="gl key">Q</span>';$('tabNextGl').innerHTML=pad?RRPad.html(5):TOUCH_UI?'':'<span class="gl key">E</span>';
- $('lobbySub').innerHTML=`Elige cuántas aves tiene el equipo (2 a 6) y quién maneja cada una: una persona o la CPU. ${TOUCH_UI&&!pad?'Para sumar a otra persona, conecta un mando y pulsa Start;':`Para sumarse, pulsa ${pad?RRPad.html(9)+' en un mando nuevo'+(TOUCH_UI?'':' o '):''}${TOUCH_UI?'':'<span class="gl key">Enter</span> en el teclado'};`} las casillas sin jugador las maneja la CPU.`;
- noteEl.textContent=(nh===1?'Juegas solo: la CPU maneja a tus compañeros y puedes cambiar a cualquiera de ellos. ':'')+(pads.length?'Mandos conectados: '+pads.map((g,k)=>(k+1)+' · '+RRPad.detect(g).name).join(', ')+'. Los mandos sin jugador manejan a J1; pulsa Start en uno para sumarlo.':'Ningún mando conectado (pulsa un botón del mando para que el navegador lo detecte).');
+ $('lobbySub').innerHTML=`Elige cuántas aves tiene el equipo («Solo» o de 2 a 6) y quién maneja cada una: una persona o la CPU. ${TOUCH_UI&&!pad?'Para sumar a otra persona, conecta un mando y pulsa Start;':`Para sumarse, pulsa ${pad?RRPad.html(9)+' en un mando nuevo'+(TOUCH_UI?'':' o '):''}${TOUCH_UI?'':'<span class="gl key">Enter</span> en el teclado'};`} las casillas sin jugador las maneja la CPU.`;
+ noteEl.textContent=(n===1?'Juegas solo, sin compañeros: la caja reforzada cede con un golpe, el contrapeso sube contigo y del heno sales machacando saltar. ':nh===1?'Juegas solo: la CPU maneja a tus compañeros y puedes cambiar a cualquiera de ellos. ':'')+(pads.length?'Mandos conectados: '+pads.map((g,k)=>(k+1)+' · '+RRPad.detect(g).name).join(', ')+'. Los mandos sin jugador manejan a J1; pulsa Start en uno para sumarlo.':'Ningún mando conectado (pulsa un botón del mando para que el navegador lo detecte).');
  $('stageBg').style.backgroundImage=`url(${LV_IMG(LV)})`;
  const devs=[['kb1','Teclado WASD + mandos libres'],['kb2','Teclado der. (flechas)']].concat([0,1,2,3,4,5].map(k=>['gp'+k,'Mando '+(k+1)+(pads[k]?' · '+RRPad.detect(pads[k]).name:' (sin conectar)')]));
  slotsEl.dataset.n=n;slotsEl.innerHTML=lobby.slots.slice(0,n).map((s,i)=>{const human=slotHuman(i),wait=slotWait(i),D=DEFS[s.char],o=ORD[i];
@@ -4055,10 +4058,10 @@ function renderLobby(){fixSlots();lobby.count=Math.max(2,Math.min(6,lobby.count|
    <button type="button" class="pedbird" data-act="${i}" aria-label="Cambiar el ave de ${human||wait?'J'+(i+1):'la CPU'} (ahora ${esc(D.name)})"><canvas data-bird="${s.char}" data-key="ped${i}" data-face="${o>0?-1:1}"></canvas></button><i class="pedbase" aria-hidden="true"></i>
    <div class="pedname">${esc(D.name)}<small>${esc(D.role)}</small></div>${tog}</div>`;}).join('');
  renderSum();if(lobby.tab==='aves')renderRoster();else if(lobby.tab==='opciones')renderOpc();}
-function renderSum(){const LV=LEVELS[levelIdx],K=CHASERS[chEff(LV,lobby.chaser)],n=Math.max(2,lobby.count);
+function renderSum(){const LV=LEVELS[levelIdx],K=CHASERS[chEff(LV,lobby.chaser)],n=teamN();
  $('hubSum').innerHTML=`<span><img src="${LV_IMG(LV)}" alt="">${esc(LV.sub)} · ${esc(LV.name)}</span>`+(K?`<span><img src="${K.portrait}" alt="">${esc(K.name)}</span>`:'')+
   `<span>${lobby.slots.slice(0,n).map(s=>`<img src="${DEFS[s.char].portrait}" alt="${esc(DEFS[s.char].name)}">`).join('')}</span>`+`<span>${esc(DK().name)}</span>`;}
-function renderRoster(){const n=Math.max(2,lobby.count),act=lobby.active,sel=lobby.slots[act].char,owners={};
+function renderRoster(){const n=teamN(),act=lobby.active,sel=lobby.slots[act].char,owners={};
  lobby.slots.slice(0,n).forEach((s,i)=>{(owners[s.char]||(owners[s.char]=[])).push(i);});
  $('whoPick').innerHTML=lobby.slots.slice(0,n).map((s,i)=>`<button type="button" data-who="${i}" class="${i===act?'on':''}" style="--pc:${slotCol(i)}" aria-pressed="${i===act}"><img src="${DEFS[s.char].portrait}" alt="">${slotLab(i)}</button>`).join('');
  $('rosterTitle').textContent='Elige el ave de '+(slotHuman(act)||slotWait(act)?'J'+(act+1):'la CPU');
@@ -4070,15 +4073,15 @@ function renderRoster(){const n=Math.max(2,lobby.count),act=lobby.active,sel=lob
 /* vitrina de Personajes: el ave seleccionada (o la que se señala) en idle, con sus estadísticas */
 function showBird(k){$('showCv').dataset.bird=k;$('birdInfo').innerHTML=birdInfoHtml(DEFS[k]);const lk=!owns(k);$('showLock').classList.toggle('hide',!lk);if(lk)$('showLock').textContent='🔒 Disponible en la tienda';}
 function lvCardHtml(l,i,sel){const K=CHASERS[l.chaser];return`<button type="button" class="lvbig${i===sel?' on':''}" data-l="${i}" aria-pressed="${i===sel}"><span class="art" style="background-image:url(${LV_IMG(l)})"></span>${K?`<img class="ch" src="${K.portrait}" alt="" title="Lo persigue ${esc(K.name)}">`:''}<span class="txt"><small>${esc(l.sub)} · Escenario ${l.esc}</small>${esc(l.name)}</span></button>`;}
-const lobbyTeam=()=>lobby.slots.slice(0,Math.max(2,lobby.count)).map(s=>DEFS[s.char]);
+const lobbyTeam=()=>lobby.slots.slice(0,teamN()).map(s=>DEFS[s.char]);
 function renderDiff(id,note,on,dis){for(const b of $(id).querySelectorAll('button')){b.classList.toggle('on',b.dataset.d===on);b.setAttribute('aria-pressed',b.dataset.d===on);b.disabled=!!dis;}$(note).textContent=(DIFF[on]||DIFF.medio).note;}
 function renderOpc(){const LV=LEVELS[levelIdx];renderDiff('optDiff','optDiffNote',diffKey);$('lvlGrid').innerHTML=LEVELS.map((l,i)=>lvCardHtml(l,i,levelIdx)).join('');
  $('cfgChaser').innerHTML=cfgChaserBtn(LV,lobby.chaser);$('lvlInfo').innerHTML=levelInfoHtml(levelIdx,lobbyTeam());}
-function setBird(i,c){if(!owns(c))return false;ensureDef(DEFS[c]);const n=Math.max(2,lobby.count);lobby.touched=true;const other=lobby.slots.findIndex((s,j)=>j!==i&&j<n&&s.char===c);if(other>=0)lobby.slots[other].char=lobby.slots[i].char;lobby.slots[i].char=c;return true;}
+function setBird(i,c){if(!owns(c))return false;ensureDef(DEFS[c]);const n=teamN();lobby.touched=true;const other=lobby.slots.findIndex((s,j)=>j!==i&&j<n&&s.char===c);if(other>=0)lobby.slots[other].char=lobby.slots[i].char;lobby.slots[i].char=c;return true;}
 function cycleBird(i,d){const L=DEFS.map((x,k)=>k).filter(owns);let c;
  if(d){const at=L.indexOf(lobby.slots[i].char);c=L[((at<0?0:at)+d+L.length)%L.length];}else c=L[Math.floor(Math.random()*L.length)];setBird(i,c);}
 /* LT/RT (o X al azar) del mando k cambian el ave de su jugador, aunque el foco esté en otra parte */
-function padCycle(k,d){const n=Math.max(2,lobby.count);let j=lobby.slots.slice(0,n).findIndex((s,i)=>slotHuman(i)&&s.dev==='gp'+k);if(j<0)j=lobby.active;
+function padCycle(k,d){const n=teamN();let j=lobby.slots.slice(0,n).findIndex((s,i)=>slotHuman(i)&&s.dev==='gp'+k);if(j<0)j=lobby.active;
  lobby.active=Math.min(j,n-1);cycleBird(lobby.active,d);const a=document.activeElement,keep=a&&a.closest('#lobby')&&a.id?'#'+a.id:null;renderLobby();RRAudio.blip();if(keep)refocus(keep);}
 slotsEl.addEventListener('click',e=>{const t=e.target.closest('button[data-tog]');if(t){toggleCpu(+t.dataset.tog);refocus(`#slots [data-tog="${t.dataset.tog}"]`);return;}const b=e.target.closest('button[data-act]');if(!b)return;lobby.active=+b.dataset.act;setHubTab('aves',1,true);RRAudio.blip('ok');});
 $('devSel').addEventListener('change',e=>{if(slotHuman(lobby.active)){lobby.slots[lobby.active].dev=e.target.value;renderLobby();refocus('#devSel');}});
@@ -4167,7 +4170,7 @@ function cfgLevelBtn(i){const l=LEVELS[i];return`<span class="cfgart" style="bac
 function cfgChaserBtn(LV,key){const e=chEff(LV,key),K=CHASERS[e],o=CH_PICK.find(q=>q[0]===key)||CH_PICK[0];
  return`<span class="cfgart cfgface">${K?`<img src="${K.portrait}" alt="">`:`<i>${o[2]}</i>`}</span><span class="cfgtxt"><small>Perseguidor del nivel</small><b>${K?esc(K.name):esc(o[1])}</b></span><span class="cfgchev" aria-hidden="true">›</span>`;}
 let pickCtx='local';
-const pickState=()=>pickCtx==='room'?{level:room.level,chaser:room.chaser,team:room.players.map(p=>DEFS[p.char])}:{level:levelIdx,chaser:lobby.chaser,team:lobby.slots.slice(0,Math.max(2,lobby.count)).map(q=>DEFS[q.char])};
+const pickState=()=>pickCtx==='room'?{level:room.level,chaser:room.chaser,team:room.players.map(p=>DEFS[p.char])}:{level:levelIdx,chaser:lobby.chaser,team:lobby.slots.slice(0,teamN()).map(q=>DEFS[q.char])};
 function levelInfoHtml(i,team){const l=LEVELS[i];return`<img class="hero" src="${LV_IMG(l)}" alt=""><h3>${esc(l.sub)} · ${esc(l.name)}</h3><div class="who">${esc(l.scen)}</div>${needsHtml(l,team,l.chaser)}`;}
 function chaserInfoHtml(key,LV){const e=CHASERS[key]?key:LV.chaser,K=CHASERS[e];
  const where=LEVELS.filter(l=>l.chaser===e).map(l=>l.sub).join(', '),here=LV.chaser===e?`<p><b>Te persigue en este nivel (${esc(LV.sub)}).</b></p>`:'';
@@ -4204,7 +4207,7 @@ function loadLevel(after,dur){const LV=tutorial?tutLevel():LEVELS[levelIdx],n=LO
  $('loadTip').textContent='Consejo: '+TIPS[Math.floor(Math.random()*TIPS.length)];$('loadBar').style.width='0';loadT=0;loadDur=dur||2.6;loadCb=after;show('loading');RRAudio.play('carga1');prefetchMatch(LV);}
 // pide primero lo que la partida va a usar: las aves del equipo y el arte del subnivel
 let loadNeed=null;
-function prefetchMatch(LV){const ds=lobby.slots.slice(0,Math.max(2,lobby.count)).map(q=>DEFS[q.char]).filter(Boolean);ds.forEach(ensureDef);if(LV&&LV.g11)g11Assets(LV);
+function prefetchMatch(LV){const ds=lobby.slots.slice(0,teamN()).map(q=>DEFS[q.char]).filter(Boolean);ds.forEach(ensureDef);if(LV&&LV.g11)g11Assets(LV);
  const total=ds.reduce((a,d)=>a+framesOf(d).length,0)+(LV&&LV.g11?Object.keys(IMG11_).length+Object.keys(ANI11_).length:0);loadNeed={ds,total:Math.max(1,total)};}
 const loadReady=()=>{if(!loadNeed)return 1;const left=loadNeed.ds.reduce((a,d)=>a+pendingOf(d),0)+g11Pending();return 1-left/loadNeed.total;};
 function realStart(net){if(net)endTutorial(false);L=tutorial?tutLevel():LEVELS[levelIdx];if(L.g11)g11Assets(L);resetDynamics();for(const sg of L.signs){sg._p=0;sg._c=undefined;sg._a=1;}cam.x=L.cps[0].x;cam.y=-200;buildTeam(!!net);meIdx=0;
