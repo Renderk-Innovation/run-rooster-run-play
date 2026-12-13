@@ -542,6 +542,7 @@ const LEVELS=[
    {x:3025,y:-580,t:['¡EL HUEVO DE ORO!']}];
  }),
 ];
+if((window.RR_NIVELES||{})['2.2']&&!LEVELS.some(l=>l.sub==='2.2'))LEVELS.push(levelFromData('2.2','El Granero')); // 2.2: arranca encima del granero (niveles/2-2.js)
 for(const sub in window.RR_NIVELES||{}){const i=LEVELS.findIndex(l=>l.sub===sub);if(i>=0&&!LEVELS[i].fromData)LEVELS[i]=levelFromData(sub,LEVELS[i].name);}
 /* 2 nidos de control por subnivel (además del de salida): se queda con los que caen más cerca de 1/3 y 2/3 del recorrido.
    El recorrido completo (con todos los nidos originales) se conserva para la IA y la vista previa. */
@@ -1319,7 +1320,7 @@ function g11Assets(Lv){const want=escena15(Lv)?'1.5':escena14(Lv)?'1.4':escena13
 function g11Extra(Lv){const own=(Lv&&Lv.assets)||{};for(const t of['img','anim'])for(const k in own[t]||{})if(!ESC11[t][k]||ESC11[t][k].src!==own[t][k].src){ESC11[t][k]=own[t][k];delete(t==='img'?IMG11_:ANI11_)[k];}
  for(const N of Object.values(window.RR_NIVELES||{})){if(!N||N===Lv||!N.assets)continue;for(const t of['img','anim'])for(const k in N.assets[t]||{})if(!ESC11[t][k])ESC11[t][k]=N.assets[t][k];}}
 function g11Base(Lv,want){
- const A=window.ESC_1_1||{img:{},anim:{}},B=window.ESC_1_2||{img:{},anim:{}},C3=window.ESC_1_3||{img:{},anim:{}},C4=window.ESC_1_4||{img:{},anim:{}},C5=window.ESC_1_5||{img:{},anim:{}};
+ const A=window.ESC_1_1||{img:{},anim:{}},B=window.ESC_1_2||{img:{},anim:{}},C3=window.ESC_1_3||{img:{},anim:{}},C4=window.ESC_1_4||{img:{},anim:{}},C5=window.ESC_1_5||{img:{},anim:{}},C22=window.ESC_2_2||{img:{},anim:{}};
  for(const o of[ESC11.img,ESC11.anim,ESC11.perfil,IMG11_,ANI11_])for(const k in o)delete o[k];
  // el escenario propio primero (el 1.2 se monta sobre el 1.1 y sus nombres «12» ocupan el lugar de los del 1.1)
  Object.assign(ESC11.img,A.img);Object.assign(ESC11.anim,A.anim);
@@ -1332,6 +1333,7 @@ function g11Base(Lv,want){
  // el 1.5 encima del 1.4 (mismo granero, ya en el techo)
  if(want==='1.5'){Object.assign(ESC11.img,C5.img);Object.assign(ESC11.anim,C5.anim);}
  const own=[Object.keys(ESC11.img),Object.keys(ESC11.anim)];
+  for(const k in C22.img)if(!(k in ESC11.img))ESC11.img[k]=C22.img[k]; // 2.2: el granero por fuera, prestado (solo se carga si el nivel lo usa)
  // el resto de escenarios: disponibles para el editor y para piezas prestadas, sin pisar las propias
  for(const X of want==='1.1'?[B,C3,C4,C5]:want==='1.2'?[C3,C4,C5]:want==='1.3'?[C4,C5]:want==='1.4'?[C5]:[]){for(const k in X.img)if(!(k in ESC11.img))ESC11.img[k]=X.img[k];for(const k in X.anim)if(!(k in ESC11.anim))ESC11.anim[k]=X.anim[k];}
  for(const k of own[0])IMG11[k];for(const k of own[1])ANI11[k];
