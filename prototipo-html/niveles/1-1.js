@@ -13,72 +13,100 @@
     "Coordenadas: plataformas y rectángulos x,y = esquina superior izquierda; cajas empujables (boxes) x = centro, y = base; nidos (cps) x = centro, y = suelo; amb = [clave, x centro, y base, ancho]; deco = [clave, x, y, ancho]."
   ],
   "plats":[
+    {"x":-50,"y":-320,"w":90,"h":80,"t":"wood","art":"ponederos1","capa":"fondo"},
+    {"x":-50,"y":-240,"w":180,"h":80,"t":"wood","art":"ponederos2","capa":"fondo"},
+    {"x":-50,"y":-160,"w":270,"h":80,"t":"wood","art":"ponederos3","capa":"fondo"},
+    {"x":-50,"y":-80,"w":360,"h":80,"t":"wood","art":"ponederos4","capa":"fondo"},
     {"x":-300,"y":0,"w":1060,"h":500,"t":"ground","art":"piso"},
     {"x":900,"y":0,"w":2100,"h":500,"t":"ground","art":"piso"},
-    {"x":4180,"y":0,"w":240,"h":500,"t":"ground","art":"piso","soft":true},
+    {"x":4200,"y":0,"w":220,"h":500,"t":"ground","art":"piso","soft":true},
     {"x":4420,"y":0,"w":3080,"h":500,"t":"ground","art":"piso"},
-    {"x":-300,"y":-1400,"w":300,"h":1400,"t":"wall"},
+    {"x":-350,"y":-1400,"w":300,"h":1400,"t":"wall"},
     {"x":7200,"y":-1400,"w":300,"h":1400,"t":"wall"},
     {"x":60,"y":-280,"w":420,"h":14,"t":"crate","art":"none"},
     {"x":60,"y":-280,"w":15,"h":280,"t":"wall","art":"none"},
     {"x":330,"y":-70,"w":70,"h":70,"t":"crate","art":"caja"},
-    {"x":560,"y":-70,"w":70,"h":70,"t":"crate","art":"caja"},
-    {"x":630,"y":-70,"w":70,"h":70,"t":"crate","art":"caja_variante"},
-    {"x":630,"y":-140,"w":70,"h":70,"t":"crate","art":"caja"},
-    {"x":760,"y":90,"w":140,"h":410,"t":"hay","art":"none"},
-    {"x":835,"y":45,"w":65,"h":45,"t":"hay","art":"paca"},
-    {"x":1040,"y":-310,"w":220,"h":12,"t":"wood","art":"estante"},
+    {"x":620,"y":-70,"w":70,"h":70,"t":"crate","art":"caja"},
+    {"x":690,"y":-70,"w":70,"h":70,"t":"crate","art":"caja_variante"},
+    {"x":690,"y":-140,"w":70,"h":70,"t":"crate","art":"caja"},
+    {"x":1090,"y":-310,"w":170,"h":12,"t":"wood","art":"estante"},
     {"x":1270,"y":-70,"w":70,"h":70,"t":"crate","art":"caja"},
     {"x":1340,"y":-70,"w":70,"h":70,"t":"crate","art":"caja_reforzada"},
     {"x":1270,"y":-140,"w":70,"h":70,"t":"crate","art":"caja_variante"},
     {"x":1340,"y":-140,"w":70,"h":70,"t":"crate","art":"caja"},
-    {"x":1480,"y":-80,"w":360,"h":80,"t":"wood","art":"ponederos4"},
-    {"x":1570,"y":-160,"w":270,"h":80,"t":"wood","art":"ponederos3"},
-    {"x":1660,"y":-240,"w":180,"h":80,"t":"wood","art":"ponederos2"},
-    {"x":1750,"y":-320,"w":90,"h":80,"t":"wood","art":"ponederos1"},
+    {"x":1340,"y":-210,"w":70,"h":70,"t":"crate","art":"caja"},
     {"x":2090,"y":-495,"w":510,"h":14,"t":"wood","art":"tablas"},
-    {"x":2640,"y":-280,"w":80,"h":14,"t":"wood","art":"tablas"},
-    {"x":2840,"y":-370,"w":150,"h":14,"t":"wood","art":"tablas"},
-    {"x":2330,"y":-130,"w":150,"h":14,"t":"wood","art":"tablas"},
-    {"x":2230,"y":-700,"w":2060,"h":16,"t":"beam","art":"viga"},
-    {"x":3020,"y":-545,"w":130,"h":12,"t":"wood","art":"percha"},
-    {"x":3460,"y":-555,"w":120,"h":12,"t":"wood","art":"percha"},
-    {"x":3960,"y":-555,"w":120,"h":12,"t":"wood","art":"percha"},
+    {"x":2660,"y":-190,"w":80,"h":14,"t":"wood","art":"tablas"},
+    {"x":2800,"y":-254.44444444444446,"w":150,"h":14,"t":"wood","art":"tablas"},
+    {"x":2420,"y":-120,"w":150,"h":14,"t":"wood","art":"tablas"},
+    {"x":2240,"y":-230,"w":150,"h":14,"t":"wood","art":"tablas"},
+    {"x":2910,"y":-700,"w":500,"h":16,"t":"beam","art":"viga"},
+    {"x":2230,"y":-700,"w":510,"h":16,"t":"beam","art":"viga"},
+    {"x":3950,"y":-620,"w":380,"h":16,"t":"beam","art":"viga"},
+    {"x":2930,"y":-565,"w":130,"h":12,"t":"wood","art":"percha"},
+    {"x":3950,"y":-485,"w":120,"h":12,"t":"wood","art":"percha"},
     {"x":3170,"y":120,"w":210,"h":380,"t":"hay","art":"none","soft":true},
     {"x":4380,"y":-55,"w":160,"h":55,"t":"crate","art":"comedero"},
     {"x":4600,"y":-70,"w":70,"h":70,"t":"crate","art":"caja"},
     {"x":4600,"y":-140,"w":70,"h":70,"t":"crate","art":"caja_reforzada"},
     {"x":4900,"y":-55,"w":160,"h":55,"t":"crate","art":"comedero"},
     {"x":5100,"y":-80,"w":120,"h":80,"t":"crate","art":"sacos"},
-    {"x":5222,"y":-63,"w":56,"h":63,"t":"crate","art":"barril"},
+    {"x":5452,"y":-63,"w":56,"h":63,"t":"crate","art":"barril"},
     {"x":5900,"y":-120,"w":70,"h":120,"t":"hay","art":"paca_col"},
     {"x":5970,"y":-120,"w":70,"h":120,"t":"hay","art":"paca_col"},
+    {"x":5230,"y":-120,"w":70,"h":120,"t":"hay","art":"paca_col"},
     {"x":6040,"y":-180,"w":70,"h":180,"t":"hay","art":"paca_col"},
-    {"x":5880,"y":-425,"w":820,"h":12,"t":"beam","art":"viga"}
+    {"x":5300,"y":-180,"w":70,"h":180,"t":"hay","art":"paca_col"},
+    {"x":5860,"y":-445,"w":820,"h":12,"t":"beam","art":"viga"},
+    {"x":-300,"y":50,"w":1060,"h":190,"t":"wood","art":"plataforma_tierra13"},
+    {"x":900,"y":140,"w":1330,"h":100,"t":"wood","art":"plataforma_tierra13"},
+    {"x":2230,"y":50,"w":770,"h":190,"t":"wood","art":"plataforma_tierra13"},
+    {"x":2030,"y":50,"w":210,"h":100,"t":"crate","art":"paca_variante"},
+    {"x":1840,"y":50,"w":210,"h":100,"t":"crate","art":"paca_variante"},
+    {"x":1650,"y":50,"w":210,"h":100,"t":"crate","art":"paca_variante"},
+    {"x":1455,"y":50,"w":210,"h":100,"t":"crate","art":"paca_variante"},
+    {"x":1270,"y":50,"w":210,"h":100,"t":"crate","art":"paca_variante"},
+    {"x":1080,"y":50,"w":210,"h":100,"t":"crate","art":"paca_variante"},
+    {"x":890,"y":50,"w":210,"h":100,"t":"crate","art":"paca_variante"},
+    {"x":4200,"y":50,"w":750,"h":190,"t":"wood","art":"plataforma_tierra13"},
+    {"x":4950,"y":50,"w":770,"h":190,"t":"wood","art":"plataforma_tierra13"},
+    {"x":5720,"y":50,"w":770,"h":190,"t":"wood","art":"plataforma_tierra13"},
+    {"x":6490,"y":50,"w":1010,"h":190,"t":"wood","art":"plataforma_tierra13"},
+    {"x":1640,"y":-55,"w":160,"h":55,"t":"crate","art":"comedero"},
+    {"x":1495,"y":-270,"w":240,"h":24,"t":"wood","art":"viga14"},
+    {"x":1910,"y":-84,"w":272,"h":84,"t":"wood","art":"ponederos3"},
+    {"x":1910,"y":-154,"w":272,"h":84,"t":"wood","art":"ponederos3"},
+    {"x":5300,"y":-280,"w":65,"h":24,"t":"crate","art":"none","de":"Caja empujable"},
+    {"x":5300,"y":-240,"w":70,"h":24,"t":"crate","art":"none","de":"Caja empujable"},
+    {"x":5030,"y":-210,"w":147,"h":12,"t":"wood","art":"percha"},
+    {"x":6045,"y":-230,"w":70,"h":60,"t":"crate","art":"none","de":"Caja empujable","capa":"frente"}
   ],
   "mud":[],
   "boxes":[
     {"kind":"crate","x":4718,"y":0,"w":56,"h":63,"art":"barril"},
-    {"kind":"crate","x":5850,"y":0,"w":70,"h":60,"art":"paca_movil","heavy":1}
+    {"kind":"crate","x":5850,"y":0,"w":70,"h":60,"art":"paca_movil","heavy":1},
+    {"kind":"crate","x":6080,"y":-170,"w":70,"h":60,"art":"paca_movil","heavy":1},
+    {"kind":"crate","x":5335,"y":-170,"w":70,"h":60,"art":"paca_movil","heavy":1},
+    {"kind":"crate","x":5335,"y":-220,"w":70,"h":60,"art":"paca_movil","heavy":1,"capa":"frente"}
   ],
   "bales":[],
   "ladders":[
-    {"x":4294,"y":-700,"w":30,"h":700,"art":"cuerda"}
+    {"x":4314,"y":-620,"w":30,"h":620,"art":"cuerda"}
   ],
   "gates":[
-    {"x":466,"y":-266,"w":18,"h":266,"levers":[]}
+    {"x":466,"y":-266,"w":18,"h":266,"levers":[],"capa":"tope"}
   ],
   "fragile":[
-    {"x":420,"y":-200,"w":36,"h":140,"sync":2,"art":"latch"},
-    {"x":1187,"y":-55,"w":53,"h":55,"sync":2,"art":"caja_fragil"}
+    {"x":1187,"y":-55,"w":53,"h":55,"sync":2,"art":"caja_fragil"},
+    {"x":460,"y":-200,"w":36,"h":140,"sync":2,"art":"latch","capa":"sobre"}
   ],
   "movers":[
-    {"x":3220,"y":-530,"w":110,"h":18,"ax":0,"ay":590,"period":4,"top":-690,"art":"plataforma_polea"},
-    {"x":3640,"y":-425,"w":100,"h":18,"ax":220,"ay":0,"period":4,"top":-605,"art":"plataforma_polea"}
+    {"x":3140,"y":-520,"w":110,"h":18,"ax":0,"ay":590,"period":4,"top":-690,"art":"plataforma_polea"},
+    {"x":3500,"y":-380,"w":100,"h":18,"ax":220,"ay":0,"period":4,"top":-605,"art":"plataforma_polea"}
   ],
   "milk":null,
   "corn":[
-    {"x":600,"y":-200},
+    {"x":730,"y":-180},
     {"x":1615,"y":-215},
     {"x":2300,"y":-540},
     {"x":3275,"y":-600},
@@ -111,7 +139,7 @@
     {"x":2140,"y":-495,"w":80},
     {"x":4240,"y":0,"w":80},
     {"x":5765,"y":0,"w":70},
-    {"x":6075,"y":-180,"w":70}
+    {"x":6085,"y":-230,"w":70,"capa":"sobre"}
   ],
   "goal":{"x":7100,"y":0,"door":true},
   "route":[
@@ -165,18 +193,10 @@
     {"x":6700,"y":0},
     {"x":7100,"y":0}
   ],
-  "g11":{"cage":{"x":60,"y":-280,"w":420,"h":280},"pits":[{"x":760,"w":140,"y":90},{"x":3000,"w":1180,"y":120}],"loose":[{"x":2740,"y":-455,"w":60,"h":14,"delay":1},{"x":1850,"y":-314,"w":90,"h":14,"delay":1}],"pulls":[{"x":1960,"w":110,"y0":-300,"y1":-500,"top":-760,"bar":[1930,2100,-775]}],"seesaws":[{"x":925,"y":-34,"w":230}],"hens":[{"x":2520,"y":-495,"x1":2040,"period":3,"speed":170}],"sacks":[{"px":3400,"py":-684,"len":300,"amp":0.55,"period":3.2}],"wins":[{"x":4680,"y":-625,"w":150,"h":125,"lamp":{"x":4755,"y":-505,"len":640,"half":0.3,"sweep":0.18,"period":6}},{"x":5150,"y":-625,"w":150,"h":125,"lamp":{"x":5225,"y":-505,"len":640,"half":0.3,"sweep":0.18,"period":6}}],"swap":3,"covers":[{"x":4380,"y":-55,"w":160,"h":55},{"x":4600,"y":-140,"w":70,"h":140},{"x":4900,"y":-55,"w":160,"h":55},{"x":5100,"y":-80,"w":120,"h":80},{"x":5222,"y":-63,"w":56,"h":63}],"cw":{"top":-720,"bar":[5360,5600,-735],"A":{"x":5380,"w":70,"y0":-15,"y1":-510},"B":{"x":5480,"w":90,"y0":-110,"y1":-10}},"lever":{"x":5330,"y":-510},"exitLever":{"x":6880,"y":-10},"hooks":[{"x":6160,"w":80,"h":50,"y0":-340,"y1":-55,"top":-760,"wait":1},{"x":6380,"w":80,"h":50,"y0":-280,"y1":-55,"top":-760,"wait":1.45}],"cat":{"x0":5910,"x1":6670,"y":-425,"cy":-425},"rake":{"x":6600,"w":70},"perches":[{"x":3020,"y":-565,"w":130,"top":-684},{"x":3460,"y":-555,"w":120,"top":-684},{"x":3960,"y":-555,"w":120,"top":-684}],"items":[{"kind":"huevo","x":1213,"y":-30},{"kind":"pluma","x":1200,"y":-365},{"kind":"pluma","x":2900,"y":-735},{"kind":"pluma","x":3360,"y":-735},{"kind":"pluma","x":4080,"y":-735}],"nest5":{"x":6040,"w":70,"y":-180},"lamps":[[712,-900,"t"],[2152,-900,"t"],[3800,-820,"t"],[5042,-890,"t"],[6472,-900,"t"],[1440,-430,"p"],[2960,-300,"p"],[4440,-330,"p"],[5810,-300,"p"],[6900,-330,"p"]],"amb":[["gallina_pico",250,0,46],["pollito_a",290,0,24],["pollito_a",320,0,22]],"deco":[["pala",2180,-485,26],["horquilla",2360,-481,30,0,"",1,0,81],["paja",4190,-22,108],["grano",4545,-28,70],["saco_deformado",4840,-60,44],["herradura",2300,-540,26],["bebedero_a",5600,-72,112],["paca_variante",6860,-64,130,0,"fondo"],["caja_variante",6990,-62,60,0,"fondo"],["cuerda_enrollada",2270,-690,46],["huevo_roto",2380,-505,24],["grano",5050,-20,60],["escalera12",2170,-699,60]],"fondo":[{"img":"pared","y":-1080,"h":1120,"par":0},{"img":"estructura","y":-905,"h":910,"par":0}],"oscuro":0.4,"webs":[[0,-850,120,0],[1350,-830,90,1],[4300,-820,100,0],[7100,-830,120,1]],"elevTop":-690},
+  "g11":{"cage":{"x":40,"y":-270,"w":480,"h":280},"pits":[{"x":760,"w":140,"y":90},{"x":3000,"w":1200,"y":120}],"loose":[{"x":2630,"y":-360,"w":130,"h":14,"delay":1},{"x":1820,"y":-314,"w":90,"h":14,"delay":1}],"pulls":[{"x":1960,"w":110,"y0":-300,"y1":-500,"top":-760,"bar":[1930,2100,-775]}],"seesaws":[{"x":925,"y":-34,"w":230}],"hens":[{"x":2520,"y":-495,"x1":2040,"period":3,"speed":170}],"sacks":[{"px":3400,"py":-684,"len":300,"amp":0.55,"period":3.2,"capa":"fondo"}],"wins":[{"x":4680,"y":-625,"w":150,"h":125,"lamp":{"x":4755,"y":-505,"len":640,"half":0.3,"sweep":0.18,"period":6}},{"x":5150,"y":-625,"w":150,"h":125,"lamp":{"x":5225,"y":-505,"len":640,"half":0.3,"sweep":0.18,"period":6}}],"swap":3,"covers":[{"x":4380,"y":-55,"w":160,"h":55},{"x":4600,"y":-140,"w":70,"h":140},{"x":4900,"y":-55,"w":160,"h":55},{"x":5100,"y":-80,"w":120,"h":80},{"x":5222,"y":-63,"w":56,"h":63}],"cw":{"top":-720,"bar":[5440,5680,-735],"A":{"x":5520,"w":70,"y0":-18,"y1":-513},"B":{"x":5620,"w":90,"y0":-110,"y1":-10}},"lever":{"x":5330,"y":-510},"exitLever":{"x":6880,"y":-10},"hooks":[{"x":6160,"w":80,"h":50,"y0":-340,"y1":-55,"top":-760,"wait":1},{"x":6380,"w":80,"h":50,"y0":-280,"y1":-55,"top":-760,"wait":1.45}],"cat":{"x0":5910,"x1":6670,"y":-425,"cy":-425},"rake":{"x":6600,"w":70},"perches":[{"x":2930,"y":-565,"w":130,"top":-684},{"x":3950,"y":-480,"w":120,"top":-609}],"items":[{"kind":"huevo","x":1213,"y":-30},{"kind":"pluma","x":1200,"y":-365},{"kind":"pluma","x":2900,"y":-735},{"kind":"pluma","x":3360,"y":-735},{"kind":"pluma","x":4080,"y":-735}],"nest5":{"x":6050,"w":70,"y":-220},"lamps":[[712,-900,"t"],[2152,-900,"t"],[3800,-820,"t"],[5042,-890,"t"],[6472,-900,"t"],[1440,-430,"p"],[2960,-300,"p"],[4440,-330,"p"],[5810,-300,"p"],[6900,-330,"p"]],"amb":[["gallina_pico",250,0,46],["pollito_a",290,0,24],["pollito_a",320,0,22]],"deco":[["pala",2180,-485,26],["horquilla",2360,-481,30,0,"",1,0,81],["paja",4190,-22,108],["grano",4545,-28,70],["saco_deformado",4840,-60,44],["herradura",2300,-540,26],["bebedero_a",5600,-72,112],["paca_variante",6860,-64,130,0,"fondo"],["caja_variante",6990,-62,60,0,"fondo"],["cuerda_enrollada",2270,-690,46],["huevo_roto",2380,-505,24],["grano",5050,-20,60],["escalera12",2170,-699,60]],"fondo":[{"img":"pared","y":-1080,"h":1120,"par":0},{"img":"estructura","y":-905,"h":910,"par":0}],"oscuro":0.4,"webs":[[0,-850,120,0],[1350,-830,90,1],[4300,-820,100,0],[7100,-830,120,1]],"elevTop":-690},
   "signs":[
     {"x":270,"y":-420,"t":["¡Escapen de la jaula!","Sparky hackea el pestillo eléctrico","Sin habilidad: golpéenlo 2 a la vez"]},
-    {"x":960,"y":-520,"t":["Balancín: caigan fuerte en un extremo","y la del otro sale volando al estante (pluma dorada)"]},
-    {"x":1300,"y":-260,"t":["Caja frágil: Rocko la rompe (huevo dorado)","Muro de cajas: aleteen y tiren de los rezagados"]},
-    {"x":1880,"y":-560,"t":["El tablón flojo cae 1 s después de pisarlo","Plataforma a tirones: todos S (anclarse) + W (jalar)"]},
-    {"x":2420,"y":-775,"t":["La clueca suelta un huevo cada 3 s: ¡sáltenlo!","Escalera: ruta alta con 3 plumas doradas"]},
-    {"x":3100,"y":-290,"t":["Perchas: el Pollo Alpinista ancla y el grupo se balancea","Montacargas: si caen cerca, los rescata"]},
-    {"x":3800,"y":-290,"t":["Carro en riel: va y viene cada 4 s","No despierten a Fara…"]},
-    {"x":4616,"y":-699,"t":["Don Ramiro pasa de una ventana a otra cada 3 s","Escóndanse tras comederos, cajas, sacos o el barril"]},
     {"x":5770,"y":-680,"t":["Contrapeso: el grupo en B sube a Nugget en A","Palanca = contraventanas cerradas 8 s"]},
-    {"x":6300,"y":-560,"t":["Shyru salta sobre el ave más alta","Ganchos de heno: no se queden debajo"]},
-    {"x":6900,"y":-220,"t":["Jalen la palanca: la trampilla","se abre 5 segundos. ¡Corran!"]}
+    {"x":6900,"y":-219,"t":["Jalen la palanca: la trampilla","se abre 5 segundos. ¡Corran!"]}
   ]
 };

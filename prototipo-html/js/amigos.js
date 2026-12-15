@@ -17,7 +17,9 @@ function lib(){if(window.Peer)return Promise.resolve();
  if(!libP)libP=(window.RRNet?RRNet.warm():Promise.resolve()).then(()=>{if(!window.Peer){libP=null;throw new Error('net');}});
  return libP;}
 
-const st={keys:null,me:null,peer:null,status:'off',err:'',conns:new Map(),dialing:new Map(),data:null,timer:0,handlers:{}};
+const st={keys:null,me:null,peer:null,status:'off',err:'',conns:new Map(),dialing:new Map(),data:null,timer:0,handlers:{},
+ // presencia (no se guarda): en qué sala está cada amigo conectado y la mía; peticiones para unirse a mi sala
+ pres:new Map(),myPres:null,pides:new Map(),pedidas:new Map()};
 const emit=(t,...a)=>{const f=st.handlers[t];if(f)try{f(...a);}catch(e){console.error(e);}};
 const cleanName=n=>String(n==null?'':n).replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,16)||'Jugador';
 const cleanCty=c=>typeof c==='string'&&/^[a-z]{2}$/.test(c)?c:null;
@@ -61,7 +63,7 @@ async function onProof(conn,code,m){if(!conn.helloP||typeof m.sig!=='string'||m.
  if(!ok){reject(conn,code);return;}
  conn.verified=true;rememberPub(code,conn.peerPub);
  const old=st.conns.get(code);if(old&&old!==conn&&old.open)try{old.close();}catch(e){}
- st.conns.set(code,conn);st.dialing.delete(code);flush(code);emit('change');}
+ st.conns.set(code,conn);st.dialing.delete(code);flush(code);if(D().friends[code])sendPres(code);emit('change');}
 
 /* ---- conexiones ---- */
 const isOnline=code=>{const c=st.conns.get(code);return!!(c&&c.open&&c.verified);};
@@ -76,7 +78,7 @@ function setup(conn,code){let bucket=RATE,last=Date.now();
   if(m.t==='proof'){if(conn.verified)return;onProof(conn,code,m).then(()=>{const hi=conn.lastHi;conn.lastHi=null;if(conn.verified&&hi)handle(code,hi,conn);}).catch(e=>console.warn('[amigos]',e));return;}
   if(!conn.verified)return; // nada se acepta antes de comprobar quién es
   try{handle(code,m,conn);}catch(e){console.warn('[amigos]',e);}});
- const gone=()=>{if(st.conns.get(code)===conn)st.conns.delete(code);st.dialing.delete(code);emit('change');};
+ const gone=()=>{if(st.conns.get(code)===conn){st.conns.delete(code);st.pres.delete(code);}st.dialing.delete(code);emit('change');};
  conn.on('close',gone);conn.on('error',gone);}
 function dial(code){if(!st.peer||st.peer.destroyed||st.status!=='online'||!CODE_RE.test(code)||code===st.me.code)return;
  if(isOnline(code)||st.dialing.has(code))return;
@@ -97,7 +99,18 @@ function info(code,m){return{name:cleanName(m.name),cty:cleanCty(m.cty),fav:clea
 function handle(code,m,conn){const d=D();
  switch(m.t){
   case'ping':break;
-  case'bye':{const c=st.conns.get(code);if(c)try{c.close();}catch(e){}st.conns.delete(code);emit('change');break;}
+  case'bye':{const c=st.conns.get(code);if(c)try{c.close();}catch(e){}st.conns.delete(code);st.pres.delete(code);emit('change');break;}
+  // presencia: el amigo está (o dejó de estar) en una sala; n = jugadores, max = cupo, juega = partida en curso
+  case'pres':{if(!d.friends[code])break;const room=typeof m.room==='string'&&ROOM_RE.test(m.room)?m.room:null;
+   if(room)st.pres.set(code,{room,n:Math.max(1,Math.min(16,m.n|0)),max:Math.max(2,Math.min(16,m.max|0||6)),juega:!!m.juega,ts:Date.now()});else st.pres.delete(code);emit('change');break;}
+  // un amigo pide unirse a mi sala
+  case'pide':{if(!d.friends[code])break;if(!st.myPres||!st.myPres.room){send(code,{t:'pideno',why:'sin sala'});break;}
+   st.pides.set(code,Date.now());emit('change');emit('notify',{kind:'pide',name:d.friends[code].name,code});break;}
+  case'pidecancel':if(st.pides.delete(code))emit('change');break;
+  // respuesta a mi petición: sí (con el código de la sala) o no
+  case'pideok':{if(!d.friends[code]||!st.pedidas.has(code))break;st.pedidas.delete(code);const room=typeof m.room==='string'&&ROOM_RE.test(m.room)?m.room:null;if(!room)break;
+   emit('change');emit('notify',{kind:'pideok',name:d.friends[code].name,code,room});break;}
+  case'pideno':{if(!st.pedidas.has(code))break;st.pedidas.delete(code);emit('change');emit('notify',{kind:'pideno',name:(d.friends[code]||{}).name||code,code,why:String(m.why||'').slice(0,40)});break;}
   case'hi':{const i=info(code,m);for(const k of['friends','inc','out'])if(d[k][code])Object.assign(d[k][code],i);save();break;}
   case'req':{if(d.friends[code]){send(code,{t:'acc'});break;}
    const i=d.inc[code]||{};if(d.out[code]){d.friends[code]=Object.assign({since:Date.now()},d.out[code]);delete d.out[code];send(code,{t:'acc'});save();emit('notify',{kind:'acc',name:d.friends[code].name});break;}
@@ -126,7 +139,7 @@ async function start(me){stop();if(!me||!CODE_RE.test(me.code||''))return;st.me=
   if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed')setStatus('error','Problema de red con el servidor de amigos. Reintentando…');});
  addEventListener('online',sweep);}
 function stop(){clearInterval(st.timer);for(const c of st.conns.values())try{c.close();}catch(e){}st.conns.clear();st.dialing.clear();
- if(st.peer)try{st.peer.destroy();}catch(e){}st.peer=null;st.me=null;st.keys=null;st.data=null;setStatus('off');}
+ if(st.peer)try{st.peer.destroy();}catch(e){}st.peer=null;st.me=null;st.keys=null;st.data=null;st.pres.clear();st.pides.clear();st.pedidas.clear();st.myPres=null;setStatus('off');}
 function parseHandle(txt){const s=String(txt||'').trim(),m=/^(.*?)#?\s*([A-Za-z0-9]{6})$/.exec(s.replace(/\s+/g,' '));if(!m)return null;
  const code=normCode(m[2]);if(!CODE_RE.test(code))return null;return{name:cleanName(m[1].replace(/#\s*$/,'')||code),code};}
 function request(txt){if(!st.me)return{ok:false,msg:'Crea o elige una cuenta para tener amigos.'};const h=parseHandle(txt);
@@ -144,11 +157,21 @@ function remove(code){const d=D();if(!d.friends[code])return;delete d.friends[co
 function message(code,text,room){const d=D();if(!d.friends[code])return false;text=String(text||'').slice(0,MAX_TXT).trim();room=room&&ROOM_RE.test(room)?room:null;if(!text&&!room)return false;
  const id=uid(),list=d.msgs[code]||(d.msgs[code]=[]);const it={id,from:'me',text,room,ts:Date.now(),st:'pend'};list.push(it);if(list.length>MAX_MSGS)list.splice(0,list.length-MAX_MSGS);
  if(send(code,{t:'msg',id,text,room}))it.st='sent';save();return true;}
+/* presencia: juego.js avisa en qué sala estoy (o null); se manda a los amigos conectados */
+function presMsg(){const p=st.myPres;return p?{t:'pres',room:p.room,n:p.n|0,max:p.max|0,juega:!!p.juega}:{t:'pres',room:null};}
+function sendPres(code){const c=st.conns.get(code);if(c&&c.open&&c.verified)try{c.send(presMsg());}catch(e){}}
+function setPresence(p){p=p&&ROOM_RE.test(p.room||'')?{room:p.room,n:p.n|0,max:p.max|0||6,juega:!!p.juega}:null;
+ const k=JSON.stringify(p),old=JSON.stringify(st.myPres);if(k===old)return;st.myPres=p;if(!p&&st.pides.size){st.pides.clear();emit('change');}
+ for(const code of Object.keys(D().friends))sendPres(code);}
+function askJoin(code){const d=D();if(!d.friends[code]||!isOnline(code))return false;st.pedidas.set(code,Date.now());send(code,{t:'pide'});emit('change');return true;}
+function cancelAsk(code){if(st.pedidas.delete(code)){send(code,{t:'pidecancel'});emit('change');}}
+function answerJoin(code,ok,why){if(!st.pides.has(code))return;st.pides.delete(code);
+ if(ok&&st.myPres&&st.myPres.room)send(code,{t:'pideok',room:st.myPres.room});else send(code,{t:'pideno',why:why||''});emit('change');}
 function markRead(code){const d=D();if(d.unread[code]){delete d.unread[code];save();}}
 function lists(){const d=D(),row=(code,o)=>Object.assign({code,online:isOnline(code)},o);
- return{friends:Object.entries(d.friends).map(([c,o])=>Object.assign(row(c,o),{unread:d.unread[c]|0})).sort((a,b)=>(b.online-a.online)||a.name.localeCompare(b.name,'es')),
+ return{friends:Object.entries(d.friends).map(([c,o])=>Object.assign(row(c,o),{unread:d.unread[c]|0,pres:isOnline(c)?st.pres.get(c)||null:null,pide:st.pides.has(c),pedida:st.pedidas.has(c)})).sort((a,b)=>(b.online-a.online)||a.name.localeCompare(b.name,'es')),
   inc:Object.entries(d.inc).map(([c,o])=>row(c,o)).sort((a,b)=>b.ts-a.ts),out:Object.entries(d.out).map(([c,o])=>row(c,o)).sort((a,b)=>b.ts-a.ts)};}
-function badge(){const d=D();return Object.keys(d.inc).length+Object.values(d.unread).reduce((a,b)=>a+(b|0),0);}
-window.RRAmigos={start,stop,request,accept,decline,cancel,remove,message,markRead,lists,badge,parseHandle,
+function badge(){const d=D();return Object.keys(d.inc).length+st.pides.size+Object.values(d.unread).reduce((a,b)=>a+(b|0),0);}
+window.RRAmigos={start,stop,request,accept,decline,cancel,remove,message,markRead,lists,badge,parseHandle,setPresence,askJoin,cancelAsk,answerJoin,
  msgs:code=>(D().msgs[code]||[]).slice(),isOnline,status:()=>({status:st.status,err:st.err}),me:()=>st.me,on(t,f){st.handlers[t]=f;}};
 })();

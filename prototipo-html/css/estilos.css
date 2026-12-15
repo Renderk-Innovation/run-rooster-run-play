@@ -568,6 +568,8 @@ ul.stage{flex:1;position:relative;z-index:1;list-style:none;margin:0;padding:10p
 .flist,.fmsgs{flex:1;min-height:120px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px 4px 6px 2px;overscroll-behavior:contain}
 .flist h3{margin:4px 2px 0;font:400 16px "Lilita One",system-ui;color:#d23a1f}
 .frow{display:flex;align-items:center;gap:10px;padding:8px;background:#fff;border:3px solid #1b1b1b;border-radius:14px;box-shadow:0 3px 0 #1b1b1b}
+/* el nombre y su estado ocupan la fila; si los botones no caben, bajan a una segunda línea alineados a la derecha */
+.frow{flex-wrap:wrap}.frow .fwho{flex:1 1 120px}.frow .fwho b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frow button{min-height:40px;font-size:15px;padding:4px 12px;box-shadow:0 3px 0 #1b1b1b}
 .frow .fic{width:42px;padding:0;position:relative;font-size:18px}
 .frow .fic .fbadge{top:-9px;right:-9px}
@@ -580,6 +582,7 @@ ul.stage{flex:1;position:relative;z-index:1;list-style:none;margin:0;padding:10p
 .fwho{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .fwho b{font:400 19px/1.1 "Lilita One",system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fwho small{font:800 12px Nunito,sans-serif;color:#8a6a4a}.fwho small.on{color:#2c9a3a}
+.fwho small.sala,.fwho small.on.sala{color:#c46a12}.frow .pfr{white-space:nowrap;align-self:center}
 .fempty{margin:10px 4px;font:700 14px/1.4 Nunito,sans-serif;color:#7a5a3a;text-align:center}
 .fchead{display:flex;align-items:center;gap:10px}
 .fchead>button{min-height:42px;width:42px;padding:0;font-size:24px;box-shadow:0 3px 0 #1b1b1b}
@@ -737,6 +740,11 @@ html.navmode .favchip.nf{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){.joinbird img,.joinshadow,.joinbar i{animation:none}}
 .logoimg{display:block;width:min(400px,calc(var(--vw)*62),calc(var(--vh)*50));height:auto;filter:drop-shadow(0 10px 0 rgba(27,27,27,.9)) drop-shadow(0 20px 40px rgba(0,0,0,.5));animation:logo 3.4s ease-in-out infinite}
 .logoimg.small{width:min(560px,calc(var(--vw)*74),calc(var(--vh)*58))}
+/* Pantallas bajas (portátiles con barra del navegador, ventanas pequeñas): el título y los botones se reparten la altura
+   y dejan libre la franja de arriba, donde están Amigos y la cuenta, para que el logo no se monte sobre ellos. */
+#title{padding-top:clamp(60px,calc(var(--vh)*8),72px)}
+#title .logoimg.small{width:min(560px,calc(var(--vw)*74),calc(var(--vh)*44))}
+#title .menu.mv{width:min(380px,calc(var(--vw)*90),calc(var(--vh)*46))}
 @keyframes logo{50%{transform:rotate(-1.5deg) translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.logoimg{animation:none}}
 #ov.hide,.hide{display:none!important}
@@ -781,16 +789,28 @@ html.navmode .rt.nf,html.navmode .lvcard.nf,html.navmode .chcard.nf{transform:sc
 @media (prefers-reduced-motion:reduce){html.navmode .nf{animation:none}}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 /* invitar amigos directo al equipo y voz rápida en el lobby online */
-.pedfree{justify-content:center}
-.pedinv{flex:1;width:100%;max-width:200px;max-height:340px;margin:30px auto 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.35);color:#ffe9c2;border:3px dashed rgba(255,233,194,.45);border-radius:18px;box-shadow:none;font:400 18px "Lilita One",system-ui;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
-.pedinv b{font:400 46px/1 "Lilita One",system-ui;color:#ffcf3f}
-.pedinv:hover,.pedinv:focus-visible{background:rgba(255,207,63,.18);border-color:#ffcf3f;transform:translateY(-3px)}
+.pedfree{--pc:#ffcf3f}
+.pedfree .pedghost{visibility:hidden}
+.pedfree .pedbase{opacity:.35}
+/* casilla libre: un huevo a la altura de las aves (abajo, sobre su base) */
+.pedinv{display:flex;align-items:flex-end;justify-content:center;cursor:pointer;color:#5a3a12}
+.pedinv .huevo{position:relative;height:min(72%,300px);aspect-ratio:3/4;max-width:92%;margin-bottom:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(ellipse at 34% 26%,#fffdf6 0 12%,#fbf0d8 38%,#ecd3a4 78%,#d4b07a);
+ border:3px dashed rgba(120,78,30,.55);box-shadow:inset -10px -14px 24px rgba(120,78,30,.28),0 10px 18px rgba(0,0,0,.45);
+ font:400 clamp(14px,calc(var(--vw)*1.3),19px)/1.05 "Lilita One",system-ui;text-align:center;transition:transform .2s cubic-bezier(.2,1.4,.4,1),box-shadow .2s,border-color .2s;transform-origin:50% 100%}
+.pedinv .huevo::before,.pedinv .huevo::after{content:"";position:absolute;border-radius:50%;background:rgba(150,100,45,.22)}
+.pedinv .huevo::before{width:9%;aspect-ratio:1;top:22%;right:24%}
+.pedinv .huevo::after{width:6%;aspect-ratio:1;bottom:20%;left:24%}
+.pedinv .huevo b{font:400 clamp(34px,calc(var(--vw)*3.2),48px)/1 "Lilita One",system-ui;color:#e8891c;text-shadow:0 2px 0 rgba(90,50,10,.35)}
+.pedinv:hover .huevo,.pedinv:focus-visible .huevo{border-color:#e8891c;box-shadow:inset -10px -14px 24px rgba(120,78,30,.28),0 0 22px rgba(255,207,63,.65),0 10px 18px rgba(0,0,0,.45);animation:huevoTambalea .6s ease-in-out}
+.pedinv:focus-visible{outline:none}
+@keyframes huevoTambalea{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}55%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.pedinv .huevo{animation:none!important}}
 .vquick{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;margin:0 auto 6px}
 .vquick:empty{display:none}
 .vquick button{min-height:34px;padding:3px 12px;font:800 13px Nunito,sans-serif;color:#fff3d6;background:rgba(0,0,0,.55);border:2px solid rgba(255,233,194,.5);border-radius:999px;box-shadow:none}
 .vquick button.on{background:#2e7d32;border-color:#9cff8a;color:#fff}
 .vquick span{font:800 12px Nunito,sans-serif;color:#ffd0c4;text-shadow:0 1px 0 #1b1b1b}
-.lobinv{position:relative;z-index:1;align-self:center;margin:0 auto 6px;min-height:34px;padding:3px 14px;font:800 13px Nunito,sans-serif;color:#1b1b1b;background:linear-gradient(#ffe06a,#f2a22a);border:2px solid #1b1b1b;border-radius:999px;box-shadow:0 3px 0 #1b1b1b}
 .finv{min-height:34px;padding:2px 10px;font:800 12px Nunito,sans-serif;white-space:nowrap}
 /* cabecera del lobby y de la sala: las pestañas nunca se montan sobre los botones de la derecha */
 #lobby .hubtop,#room .hubtop{grid-template-columns:auto minmax(0,1fr) auto}

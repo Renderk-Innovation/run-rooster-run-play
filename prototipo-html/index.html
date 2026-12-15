@@ -11,7 +11,14 @@
  // se reconoce por la pantalla táctil sin ningún puntero fino (ratón o panel táctil)
  touchOnly=navigator.maxTouchPoints>0&&mq('(pointer:coarse)')&&!mq('(any-pointer:fine)'),
  m=force||(navigator.userAgentData&&navigator.userAgentData.mobile)||/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||touchOnly;
- window.RR_MOBILE=!!m;if(!m)return;document.documentElement.classList.add('mobile','touchui');
+ window.RR_MOBILE=!!m;
+ /* Ventana de computador pequeña (o con mucho zoom del navegador): por debajo de 1024×600 el menú y el HUD se apretaban,
+    así que se aplica el mismo zoom de respaldo que en celulares, con esa medida mínima, y la interfaz conserva sus proporciones. */
+ if(!m){var dfit=function(){var de=document.documentElement,iw=innerWidth,ih=innerHeight;if(!iw||!ih)return;
+   var z=Math.min(1,iw/1024,ih/600);if(z>.97)z=1;z=Math.round(z*1000)/1000;window.RR_Z=z;de.style.zoom=z===1?'':String(z);
+   var w=iw/z/100,h=ih/z/100;de.style.setProperty('--vw',w+'px');de.style.setProperty('--vh',h+'px');de.style.setProperty('--vmin',Math.min(w,h)+'px');de.style.setProperty('--vmax',Math.max(w,h)+'px');};
+  window.RR_Z=1;dfit();window.RR_FIT=dfit;addEventListener('resize',dfit);return;}
+ document.documentElement.classList.add('mobile','touchui');
  // la escala se fija (initial = mínima = máxima): al entrar o salir de pantalla completa Android recalcula el viewport
  // y, sin escala fija, volvía a mostrar todo a tamaño de celular. Se vuelve a aplicar en cada cambio de tamaño.
  function vp(){var lw=Math.max(screen.width,screen.height),lh=Math.min(screen.width,screen.height)||1,vw=Math.max(1280,Math.ceil(720*lw/lh)),k=Math.min(1,lw/vw),ks=k.toFixed(4);
@@ -126,7 +133,7 @@
     </header>
     <section class="hubpane" id="tabLobby" role="tabpanel" aria-labelledby="tabBtnLobby">
       <p class="sub" id="lobbySub"></p>
-      <div class="stagewrap"><div class="stagebg" id="stageBg"></div><div class="stage" id="slots"></div><button type="button" class="lobinv" id="lobbyInvite" title="Invita a un amigo: se crea una sala online y se une a tu equipo">＋ Invitar amigo</button><p class="stagehint" id="lobbyNote"></p></div>
+      <div class="stagewrap"><div class="stagebg" id="stageBg"></div><div class="stage" id="slots"></div><p class="stagehint" id="lobbyNote"></p></div>
     </section>
     <section class="hubpane hide" id="tabAves" role="tabpanel" aria-labelledby="tabBtnAves">
       <div class="avesgrid">
@@ -401,6 +408,7 @@
 <script src="niveles/1-4.js"></script>
 <script src="escenarios/1.5 Escape por el Tragaluz/juego/escena.js"></script>
 <script src="niveles/1-5.js"></script>
+<script src="niveles/lista.js"></script>
 <script src="niveles/tutorial.js"></script>
 <script src="sprites/perseguidores/perseguidores.js"></script>
 <script src="sprites/pig/pig.js"></script>
@@ -416,7 +424,11 @@
  <button type="button" class="tb tP" data-hud="push" data-act="push" aria-label="Empujar"><svg viewBox="0 0 24 24"><path d="M3 12h11M10 7l5 5-5 5M19 5v14" /></svg><i>Empujar</i></button>
  <button type="button" class="tb tPause" data-hud="pause" data-act="pause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></button>
 </div>
+<script src="niveles/menu.js"></script>
+<script src="img/menu_fondos/fondos.js"></script>
+<script src="js/menu-fondo.js"></script>
 <script src="js/juego.js"></script>
 <script src="js/editor.js"></script>
+<script src="js/editor-menu.js"></script>
 </body>
 </html>

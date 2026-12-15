@@ -583,6 +583,11 @@ const LEVELS=[
  }),
 ];
 for(const sub in window.RR_NIVELES||{}){const i=LEVELS.findIndex(l=>l.sub===sub);if(i>=0&&!LEVELS[i].fromData)LEVELS[i]=levelFromData(sub,LEVELS[i].name);}
+/* Subniveles nuevos (creados con «＋ Nuevo subnivel» del editor, listados en niveles/lista.js): se suman a la lista en
+   su lugar. «despues» = el subnivel tras el que va (si no está, van al final, ordenados por número). */
+{const nuevos=Object.keys(window.RR_NIVELES||{}).filter(sub=>!LEVELS.some(l=>l.sub===sub)).sort((a,b)=>parseFloat(a)-parseFloat(b)||a.localeCompare(b));
+ for(const sub of nuevos){const d=window.RR_NIVELES[sub];if(!d||!Array.isArray(d.plats))continue;const LV=levelFromData(sub,d.name||sub);
+  const j=d.despues?LEVELS.findIndex(l=>l.sub===d.despues):-1;if(j>=0)LEVELS.splice(j+1,0,LV);else LEVELS.push(LV);}}
 /* 2 nidos de control por subnivel (además del de salida): se queda con los que caen más cerca de 1/3 y 2/3 del recorrido.
    El recorrido completo (con todos los nidos originales) se conserva para la IA y la vista previa. */
 for(const LV of LEVELS){if(LV.fromData)continue; // los de datos ya traen sus nidos y su recorrido
@@ -976,7 +981,8 @@ function staticSolids(){const a=[];for(const p of L.plats)if(p.t!=='secret'||rev
  for(const g of gates)if(g.open<1)a.push({x:g.x,y:g.y,w:g.w,h:g.h*(1-g.open),t:'gate'});
  for(const f of fragile)if(!f.broken){if(f.cells){for(const k of f.cells)if(!k.broken)a.push({x:k.x,y:k.y,w:k.w,h:k.h,t:'fragile',f});}else a.push({x:f.x,y:f.y,w:f.w,h:f.h,t:'fragile',f});}
  for(const m of movers)a.push({x:m.x,y:m.y,w:m.w,h:m.h,t:'mover',ref:m});
- for(const p of pegs)a.push(p);g11Solids(a);g12Solids(a);g13Solids(a);g14Solids(a);actSolids(a);return a;}
+ for(const p of pegs)a.push(p);g11Solids(a);g12Solids(a);g13Solids(a);g14Solids(a);actSolids(a);
+ if(!L.g11)for(const d of L.deco||[])if(d[9]){const h=decoH(d);a.push({x:d[1],y:d[2],w:d[3],h:d[9]===2?Math.min(24,h):h,t:'deco'});}return a;}
 function solids(){const a=staticSolids();for(const b of boxes)a.push({x:b.x-b.w/2,y:b.y,w:b.w,h:b.h,t:b.kind,ref:b});for(const b of bales)a.push({x:b.cx-b.w/2,y:b.cy-b.h/2,w:b.w,h:b.h,t:'bale',ref:b});return a;}
 const inMud=c=>c.grounded&&c.plat&&c.plat.t==='yard'&&L.mud.some(m=>c.x>m.x&&c.x<m.x+m.w);
 const onMilk=c=>(!!L.wet&&c.grounded&&Math.abs(c.y+R)<6&&L.wet.some(m=>c.x>m.x&&c.x<m.x1))||!!milk&&c.grounded&&c.plat&&(c.plat.t==='yard'||c.plat.t==='ground')&&milk.puddles.some(m=>c.x>m.x&&c.x<m.x+m.w);
@@ -1356,6 +1362,12 @@ const img11=src=>IMGC11[src]||(IMGC11[src]=loadImg(encodeURI(src)));
 // el 1.2 como escena (cielo y tormenta por los huecos, puerta del almacén, entrada del tobogán, salida sin trampilla)
 // solo cuando el subnivel es el 1.2; un subnivel que solo toma prestadas mecánicas del 1.2 lleva g12.soloMec
 const escena12=Lv=>{Lv=Lv||L;return !!(Lv&&Lv.g12&&!Lv.g12.soloMec);};
+/* niveles sin escenario del granero: solo los sprites del menú y los que el nivel trae (subidos con el editor) */
+function extAssets(Lv){if(g11Got!=='ext'){g11Got='ext';for(const o of[ESC11.img,ESC11.anim,ESC11.perfil,IMG11_,ANI11_])for(const k in o)delete o[k];ESC11.huecos=[];menuAnims();}
+ g11Extra(Lv);const txt=JSON.stringify(Lv||{});for(const k in ESC11.img)if(txt.includes('"'+k+'"'))IMG11[k];for(const k in ESC11.anim)if(txt.includes('"'+k+'"'))ANI11[k];}
+// los sprites animados del menú principal (img/menu_fondos) también se pueden poner en los niveles: claves «menu_…»
+function menuAnims(){const MF=window.RR_MENU_FONDOS;if(!MF)return;for(const k in MF.sprites){const s=MF.sprites[k],kk='menu_'+k;if(!(kk in ESC11.anim))ESC11.anim[kk]={src:s.src,n:s.n,fw:s.fw,fh:s.fh,fps:s.fps};}}
+const levelAssets=Lv=>Lv.g11?g11Assets(Lv):extAssets(Lv);
 function g11Assets(Lv){const want=escena15(Lv)?'1.5':escena14(Lv)?'1.4':escena13(Lv)?'1.3':escena12(Lv)?'1.2':'1.1';if(g11Got!==want){g11Got=want;g11Base(Lv,want);}g11Extra(Lv);}
 // sprites que se cargaron desde el editor: van en los datos del nivel (assets.img / assets.anim) y sus archivos en la
 // carpeta del escenario (escenarios/<subnivel>/juego/editor/)
@@ -1377,6 +1389,7 @@ function g11Base(Lv,want){
  const own=[Object.keys(ESC11.img),Object.keys(ESC11.anim)];
  // el resto de escenarios: disponibles para el editor y para piezas prestadas, sin pisar las propias
  for(const X of want==='1.1'?[B,C3,C4,C5]:want==='1.2'?[C3,C4,C5]:want==='1.3'?[C4,C5]:want==='1.4'?[C5]:[]){for(const k in X.img)if(!(k in ESC11.img))ESC11.img[k]=X.img[k];for(const k in X.anim)if(!(k in ESC11.anim))ESC11.anim[k]=X.anim[k];}
+ menuAnims();
  for(const k of own[0])IMG11[k];for(const k of own[1])ANI11[k];
  // lo prestado que el nivel ya usa se pide también ahora (así entra en la pantalla de carga)
  const txt=JSON.stringify(Lv||{});for(const k in ESC11.img)if(!own[0].includes(k)&&txt.includes('"'+k+'"'))IMG11[k];for(const k in ESC11.anim)if(!own[1].includes(k)&&txt.includes('"'+k+'"'))ANI11[k];}
@@ -1631,13 +1644,19 @@ const enCapa=o=>capaDe(o&&o.capa)===CAPA;
 // decoración: [clave, x, y, ancho, espejo, capa, opacidad, brillo, alto, sólido] (brillo 1 = se suma como luz; alto 0 = proporcional;
 // sólido 1 = bloque que choca entero, 2 = solo la superficie de arriba se pisa)
 const decoH=d=>d[8]||d[3]*ar11(d[0]);
+// la decoración vive en L.g11.deco (escenarios del granero) o en L.deco (los demás niveles, p. ej. 2.1 y 2.2)
+const decoDe=Lv=>(Lv.g11?Lv.g11.deco:Lv.deco)||[];
 const fps11=k=>(ESC11.anim[k]&&ESC11.anim[k].fps)||8;
-function g11Deco(capa,t){for(const d of L.g11.deco||[]){if(capaDe(d[5])!==capa)continue;const a=d[6]??1;if(a<=0)continue;const h=decoH(d);
+function g11Deco(capa,t){for(const d of decoDe(L)){if(capaDe(d[5])!==capa)continue;const a=d[6]??1;if(a<=0)continue;const h=decoH(d);
  ctx.save();ctx.globalAlpha=a;if(d[7])ctx.globalCompositeOperation='lighter';
  if(!art11(d[0],d[1],d[2],d[3],h,d[4])){if(d[4]){ctx.translate(2*d[1]+d[3],0);ctx.scale(-1,1);}anim11(d[0],d[10]?0:t*fps11(d[0])+d[1]*.1,d[1],d[2],d[3],h);}ctx.restore();}}
-// animales de ambiente: [clave, x centro, y base, ancho, capa, alto (0 = proporcional)]
-function g11Amb(capa,t){for(const [k,x,y,w,c,hh,,quieta] of L.g11.amb||[]){if(capaDe(c)!==capa)continue;const h=hh||w*ar11(k);anim11(k,quieta?0:t*(k==='gallina_pico'?6:fps11(k))+x*.1,x-w/2,y-h,w,h);}}
+// animales de ambiente: [clave, x centro, y base, ancho, capa, alto, choca, quieta, espejo, opacidad, brillo]
+function g11Amb(capa,t){for(const d of L.g11.amb||[]){const k=d[0],x=d[1],y=d[2],w=d[3],quieta=d[7];if(capaDe(d[4])!==capa)continue;const a=d[9]??1;if(a<=0)continue;const h=d[5]||w*ar11(k);
+ ctx.save();ctx.globalAlpha=a;if(d[10])ctx.globalCompositeOperation='lighter';if(d[8]){ctx.translate(2*x,0);ctx.scale(-1,1);}
+ anim11(k,quieta?0:t*(k==='gallina_pico'?6:fps11(k))+x*.1,x-w/2,y-h,w,h);ctx.restore();}}
 function g11Layer(capa,t){g11Amb(capa,t);g11Deco(capa,t);actDraw(capa,t);}
+// niveles sin escenario del granero: su decoración y sus personajes del editor, por capas
+function extLayer(capa,t){if(L.g11)return;g11Deco(capa,t);actDraw(capa,t);}
 // silueta de Don Ramiro asomado a una ventana (sombrero, cabeza y hombros), recortada al vidrio
 function ramiro11(V,a){const x=V.x+V.w*.16,y=V.y+V.h*.14,w=V.w*.68,h=V.h*.72;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.globalAlpha=a;ctx.fillStyle='#04060c';
  const cx=x+w/2,b=y+h+4;ctx.beginPath();ctx.ellipse(cx,b-h*.56,w*.13,h*.15,0,0,7);ctx.fill();
@@ -2519,7 +2538,7 @@ function actUpdate(dt){for(const o of actores){if(!o.toca||o.toca==='nada')conti
    if(o.toca==='dana'){c.dizzyT=.9;hurt(3);pop(c.x,c.y-44,'¡Auch!','#ffb3a3');rumble(c,140,.5);}else{c.dizzyT=.35;pop(c.x,c.y-44,'¡Uy!','#ffe08a');}});}}
 function actDraw(capa,t){for(const o of actores){if(capaDe(o.capa)!==capa)continue;const w=o.w,h=actH(o),x=o.cx-w/2,y=o.cy-h;
   const k=!o.moving&&o.kq?o.kq:o.k,face=(o.espejo?-1:1)*(o.mov==='vertical'||o.mov==='quieto'?1:o.dir);
-  ctx.save();if(face<0){ctx.translate(2*o.cx,0);ctx.scale(-1,1);}
+  ctx.save();if(o.a!=null)ctx.globalAlpha=Math.max(0,Math.min(1,o.a));if(o.brillo)ctx.globalCompositeOperation='lighter';if(face<0){ctx.translate(2*o.cx,0);ctx.scale(-1,1);}
   if(!anim11(k,t*fps11(k)+o.x*.01,x,y,w,h))art11(k,x,y,w,h)||(ctx.fillStyle='rgba(255,154,208,.5)',ctx.fillRect(x,y,w,h));ctx.restore();}}
 /* ---------- 1.4 Las Vigas Altas (mapa ampliado 7200 × 1200 y Guía de producción paso a paso) ----------
    Se avanza de derecha a izquierda (L.dir = -1) por las vigas, sin suelo: caer es que te atrapen los granjeros de abajo.
@@ -2695,10 +2714,18 @@ function g15Front(t){const S=g15,G=L.g15;if(!S)return;
 // sentido del recorrido: L.dir = -1 en los subniveles que se avanzan de derecha a izquierda (1.4)
 const LDIR=()=>L.dir===-1?-1:1;
 const prog=c=>L.pan==='x'?c.x*LDIR():-c.y;
+/* Acciones del perseguidor ajustables por nivel desde el editor (L.perseguidor): velocidad, saltos, alcance, lanzar,
+   linterna, cayado, red, oído y a quién persigue. Se hereda del perseguidor base (así su retrato y animaciones siguen
+   cargándose) y solo se cambian los valores que el nivel trae. */
+const CHASER_CFG={spd:'n',leap:'n',hop:'n',reach:'n',up:'n',thrCd:'n',thr:'s',lamp:'b',hook:'b',net:'b',ears:'b',high:'b'};
+function chaserCfg(key){const B=CHASERS[key],o=L&&L.perseguidor;if(!o||typeof o!=='object')return B;const K=Object.create(B);
+ for(const k in CHASER_CFG){if(!(k in o)||o[k]===''||o[k]==null)continue;const v=o[k],t=CHASER_CFG[k];
+  if(t==='n'){const n=+v;if(isFinite(n)&&n>=0)K[k]=n;}else if(t==='b')K[k]=v?1:0;else K[k]=v==='no'?'':String(v);}
+ if(K.thr&&!K.thrCd)K.thrCd=2.2;return K;}
 // cada nivel tiene su perseguidor fijo ("ninguno" solo queda para pruebas con #debug)
 function setupChaser(){let key=lobby.chaser==='ninguno'&&(location.hash==='#debug'||EDITOR)?'ninguno':L.chaser;
  if(key==='sorpresa'){const ks=Object.keys(CHASERS);key=ks[Math.floor(Math.random()*ks.length)];}
- if(key==='ninguno'||!CHASERS[key]){P=null;return;}const K=CHASERS[key];
+ if(key==='ninguno'||!CHASERS[key]){P=null;return;}const K=chaserCfg(key);
  P={key,K,phys:false,sp:0,dist:L.gap||START_GAP,trend:0,hideCd:0,x:L.spawnC.x,y:L.spawnC.y,vx:0,vy:0,w:K.w,h:K.h,face:1,grounded:false,blocked:false,state:'intro',t:0,stun:0,cd:0,throwCd:2.5,carry:null,stuck:0,walk:0,boost:0,lastX:L.spawnC.x,target:null,hookCd:2,hookFx:0,hookTo:null,lit:false,litT:0,noiseCd:0,barkCd:0,leapCd:1,underT:0,leapTo:null};}
 /* Firulais oye el ruido: caídas fuertes, tablas rotas, explosiones, pestillos. Mientras no se ve, avanza su rastro. */
 function noise(amt,txt){if(!P||!P.K.ears||P.state==='intro'||state!=='play'||P.noiseCd>0)return;P.noiseCd=.9;const tg=laggard();
@@ -3250,7 +3277,8 @@ function draw22(p){const k=p.img22||(p.ref&&p.ref.img22),{x,y,w,h}=p;
  else{const dw=w+12,dh=dw*im.height/im.width;ctx.drawImage(im,x-6,y-(p.dy??8),dw,dh);}
  for(const d of p.deco||[])deco22(d);return true;}
 function drawPlat(p){
- const{x,y,w,h,t}=p;if((p.img22||(p.ref&&p.ref.img22))&&draw22(p))return;if(p.art&&L.g11&&g11Plat(p))return;
+ const{x,y,w,h,t}=p;if(p.art==='none')return; // colisión invisible (la dibuja otra pieza), en cualquier nivel
+ if((p.img22||(p.ref&&p.ref.img22))&&draw22(p))return;if(p.art&&L.g11&&g11Plat(p))return;
  if(t==='secret'){if(revealed){drawPlat({...p,t:'plank'});ctx.save();ctx.globalAlpha=.35+.2*Math.sin(clock*4);ctx.strokeStyle='#ffe08a';ctx.lineWidth=4;ctx.strokeRect(x-2,y-2,w+4,h+4);ctx.restore();return;}
   const pl=chickens.find(c=>!c.dead&&c.def.ab==='vision');if(pl&&Math.hypot(pl.x-(x+w/2),pl.y-y)<340){ctx.save();ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(255,230,140,.7)';ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);ctx.restore();hudText('?',x+w/2,y-12,16,'#ffe08a','center');}return;}
  if(t==='cow')return drawCow(p,clock);
@@ -3719,7 +3747,7 @@ function drawPiezas(t,y0,y1){
 // pasada de una capa: las piezas sueltas y las de los subniveles con arte propio (1.1 / 1.2) que pidieron esa capa
 function drawCapa(c,t,x0,x1,y0,y1){CAPA=c;try{
  if(state==='edit'||inGame())for(const s of L.signs)if(enCapa(s)&&s.y>y0-80&&s.y<y1+80){const a=state==='edit'?1:signAlpha(s);if(a>0){ctx.save();ctx.globalAlpha=a;drawSign(s);ctx.restore();}}
- drawPiezas(t,y0,y1);
+ drawPiezas(t,y0,y1);extLayer(c,t);
  if(L.g11){g11Back(x0,x1,y0,y1,t);g11Front(t);}if(L.g12){g12Back(x0,x1,t);g12Front(t);}if(L.g13){g13Back(x0,x1,t);g13Front(t);}if(L.g14){g14Back(x0,x1,t);g14Front(t);}if(L.g15){g15Back(x0,x1,t);g15Front(t);}}finally{CAPA='';}}
 function draw(t){
  ctx.setTransform(DPR,0,0,DPR,0,0);drawBackdrop();
@@ -3735,7 +3763,7 @@ function draw(t){
  if(inGame())for(const s of L.signs){if(!enCapa(s)||s.y<y0-80||s.y>y1+80)continue;const a=signAlpha(s);if(a<=0)continue;ctx.save();ctx.globalAlpha=a;drawSign(s);ctx.restore();}
  if(!L.g11)fondoPass(); // capas: fondo → normal → (frente, tras las aves)
  for(const p of L.plats)if(!p.capa&&platVis(p))drawPlat(p);
- drawPiezas(t,y0,y1);
+ drawPiezas(t,y0,y1);extLayer('',t);
  for(const p of pegs)drawPeg(p);
  if(L.g11){g11Front(t);if(L.g12)g12Front(t);if(L.g13)g13Front(t);if(L.g14)g14Front(t);if(L.g15)g15Front(t);g11Glow();for(const p of L.plats)if(p.capa==='sobre'&&platVis(p))drawPlat(p);g11Layer('sobre',t);}
  drawCapa('sobre',t,x0,x1,y0,y1);
@@ -3794,7 +3822,7 @@ function frame(now){requestAnimationFrame(frame);const cap=fpsCap();if(cap&&now-
  if(!ov.classList.contains('hide')){menuPads();if(curPanel==='options'&&optTab==='pad')updatePadTester();}
  if(state!=='play')RRAudio.tick(dt,0,0);
  if(netRole()&&RRVoice.on)updateTalking(dt);
- updateCamera(dt);try{draw(clock);}catch(e){resetCtx();if(!frame.errN||frame.errN<5){frame.errN=(frame.errN||0)+1;console.error(e);}}}
+ updateCamera(dt);try{if(!(curPanel==='title'&&window.RRMenuFondo&&!ov.classList.contains('hide')))draw(clock);}catch(e){resetCtx();if(!frame.errN||frame.errN<5){frame.errN=(frame.errN||0)+1;console.error(e);}}}
 // deja el lienzo limpio tras un error a mitad de dibujo (save sin restore, transparencia, mezcla o filtro pegados)
 function resetCtx(){if(ctx.reset)ctx.reset();else{for(let i=0;i<64;i++)ctx.restore();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';}}
 function menuDemo(dt){
@@ -3834,10 +3862,12 @@ const panels={};for(const k in PANELS)panels[k]=$(k);
 let curPanel='press',optReturn='title';
 let shownAt=0;
 function show(name,keepState){if(tutorial&&!keepState&&(name==='title'||name==='lobby'||name==='room'||name==='online'))endTutorial(false);document.documentElement.classList.remove('playing');if(fOpen&&name!=='title'&&name!=='room')closeFriends(true);curPanel=name;if(name==='press')RRAudio.titleDrop();shownAt=performance.now();RRNav.reset();if(!keepState)state=PANELS[name];for(const k in panels)panels[k].classList.toggle('hide',k!==name);ov.classList.remove('hide');ov.scrollTop=0;renderPrompts();if(name==='pause')renderVoice();
+ // fondo animado del menú principal: una escena al azar cada vez que se entra (ver js/menu-fondo.js)
+ if(window.RRMenuFondo){if(name==='title')RRMenuFondo.mostrar();else RRMenuFondo.ocultar();}
  if(name==='title'||name==='account'||name==='shop'||(name==='options'&&optReturn==='title'))RRAudio.play('menu');
  else if(name==='lobby'||name==='online'||name==='room')RRAudio.play('escenario1');
  if(PANELS[name]!=='press'&&name!=='loading')setTimeout(()=>{if(curPanel===name&&(!document.activeElement||!panels[name].contains(document.activeElement)))RRNav.first();},30);}
-function hideOv(){document.documentElement.classList.add('playing');ov.classList.add('hide');$('prompts').classList.remove('on');if(document.activeElement)document.activeElement.blur();last=performance.now();}
+function hideOv(){if(window.RRMenuFondo)RRMenuFondo.ocultar();document.documentElement.classList.add('playing');ov.classList.add('hide');$('prompts').classList.remove('on');if(document.activeElement)document.activeElement.blur();last=performance.now();}
 RRNav.init({root:()=>fOpen?$('friendsPop'):panels[curPanel],active:()=>!ov.classList.contains('hide')&&PANELS[curPanel]!=='press'&&curPanel!=='loading'&&!bindCap,back:k=>{if(fOpen){closeFriends();return;}goBack(k);},
  tab:(d,k)=>{if(curPanel==='options')switchTab(d);else if(curPanel==='lobby')switchHubTab(d);else if(curPanel==='room'||curPanel==='online')cycleHubTab(curPanel,d);},
  btn:(i,k)=>{if(i===9&&curPanel==='pause'){resume();return true;}
@@ -3994,7 +4024,7 @@ function birdInfoHtml(D,where){const A=AB[D.ab],k=DEFS.indexOf(D),lk=!owns(k);re
  <div class="tagl">${D.tags.map(t=>`<span>${ROLE[t]}</span>`).join('')}</div>`+
  (lk?`<div class="locknote"><b>🔒 Bloqueada</b>Consigue a ${esc(D.name)} en la Tienda por ${copFmt(BIRD_PRICE)}.${where==='room'?'':`<button type="button" data-shop="${k}">🛒 Ver en la tienda</button>`}</div>`:'');}
 const pcount=$('pcount'),slotsEl=$('slots'),noteEl=$('lobbyNote');
-pcount.innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" data-n="${n}"${n===1?' title="Juegas solo, sin compañeros"':''}>${n===1?'Solo':n}</button>`).join('');
+pcount.innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" data-n="${n}"${n===1?' title="Juegas solo, sin compañeros"':''}>${n}</button>`).join('');
 pcount.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lobby.count=+b.dataset.n;try{localStorage.setItem('rrr-equipo',lobby.count);}catch(e){}renderLobby();refocus(`#pcount [data-n="${lobby.count}"]`);});
 /* sumar a una persona (mando con Start o teclado con Enter): ocupa la primera casilla que la espera, si no una de CPU,
    y si todas son personas agranda el equipo. Devuelve la casilla (o -1 si ya estaba jugando o no hay sitio). */
@@ -4047,7 +4077,7 @@ function renderLobby(){fixSlots();lobby.count=teamN();lobby.slots[0].cpu=false;
  $('btnPlay').innerHTML=runHtml('¡A correr!');
  const nh=lobby.slots.filter((s,i)=>slotHuman(i)).length;$('tabLobbyN').textContent=nh+'/'+n;
  const pad=RRPad.count>0;$('tabPrevGl').innerHTML=pad?RRPad.html(4):TOUCH_UI?'':'<span class="gl key">Q</span>';$('tabNextGl').innerHTML=pad?RRPad.html(5):TOUCH_UI?'':'<span class="gl key">E</span>';
- $('lobbySub').innerHTML=`Elige cuántas aves tiene el equipo («Solo» o de 2 a 6) y quién maneja cada una: una persona o la CPU. ${TOUCH_UI&&!pad?'Para sumar a otra persona, conecta un mando y pulsa Start;':`Para sumarse, pulsa ${pad?RRPad.html(9)+' en un mando nuevo'+(TOUCH_UI?'':' o '):''}${TOUCH_UI?'':'<span class="gl key">Enter</span> en el teclado'};`} las casillas sin jugador las maneja la CPU.`;
+ $('lobbySub').innerHTML=`Elige cuántas aves tiene el equipo (de 1 a 6) y quién maneja cada una: una persona o la CPU. ${TOUCH_UI&&!pad?'Para sumar a otra persona, conecta un mando y pulsa Start;':`Para sumarse, pulsa ${pad?RRPad.html(9)+' en un mando nuevo'+(TOUCH_UI?'':' o '):''}${TOUCH_UI?'':'<span class="gl key">Enter</span> en el teclado'};`} las casillas sin jugador las maneja la CPU.`;
  noteEl.textContent=(n===1?'Juegas solo, sin compañeros: la caja reforzada cede con un golpe, el contrapeso sube contigo y del heno sales machacando saltar. ':nh===1?'Juegas solo: la CPU maneja a tus compañeros y puedes cambiar a cualquiera de ellos. ':'')+(pads.length?'Mandos conectados: '+pads.map((g,k)=>(k+1)+' · '+RRPad.detect(g).name).join(', ')+'. Los mandos sin jugador manejan a J1; pulsa Start en uno para sumarlo.':'Ningún mando conectado (pulsa un botón del mando para que el navegador lo detecte).');
  $('stageBg').style.backgroundImage=`url(${LV_IMG(LV)})`;
  const devs=[['kb1','Teclado WASD + mandos libres'],['kb2','Teclado der. (flechas)']].concat([0,1,2,3,4,5].map(k=>['gp'+k,'Mando '+(k+1)+(pads[k]?' · '+RRPad.detect(pads[k]).name:' (sin conectar)')]));
@@ -4207,10 +4237,10 @@ function loadLevel(after,dur){const LV=tutorial?tutLevel():LEVELS[levelIdx],n=LO
  $('loadTip').textContent='Consejo: '+TIPS[Math.floor(Math.random()*TIPS.length)];$('loadBar').style.width='0';loadT=0;loadDur=dur||2.6;loadCb=after;show('loading');RRAudio.play('carga1');prefetchMatch(LV);}
 // pide primero lo que la partida va a usar: las aves del equipo y el arte del subnivel
 let loadNeed=null;
-function prefetchMatch(LV){const ds=lobby.slots.slice(0,teamN()).map(q=>DEFS[q.char]).filter(Boolean);ds.forEach(ensureDef);if(LV&&LV.g11)g11Assets(LV);
+function prefetchMatch(LV){const ds=lobby.slots.slice(0,teamN()).map(q=>DEFS[q.char]).filter(Boolean);ds.forEach(ensureDef);if(LV)levelAssets(LV);
  const total=ds.reduce((a,d)=>a+framesOf(d).length,0)+(LV&&LV.g11?Object.keys(IMG11_).length+Object.keys(ANI11_).length:0);loadNeed={ds,total:Math.max(1,total)};}
 const loadReady=()=>{if(!loadNeed)return 1;const left=loadNeed.ds.reduce((a,d)=>a+pendingOf(d),0)+g11Pending();return 1-left/loadNeed.total;};
-function realStart(net){if(net)endTutorial(false);L=tutorial?tutLevel():LEVELS[levelIdx];if(L.g11)g11Assets(L);resetDynamics();for(const sg of L.signs){sg._p=0;sg._c=undefined;sg._a=1;}cam.x=L.cps[0].x;cam.y=-200;buildTeam(!!net);meIdx=0;
+function realStart(net){if(net)endTutorial(false);L=tutorial?tutLevel():LEVELS[levelIdx];levelAssets(L);resetDynamics();for(const sg of L.signs){sg._p=0;sg._c=undefined;sg._a=1;}cam.x=L.cps[0].x;cam.y=-200;buildTeam(!!net);meIdx=0;
  if(net){players.forEach((p,k)=>{const np=net.players[k];p.alias=np.alias;p.label=np.alias.slice(0,12);p.netId=np.id;
    if(netRole()==='host')p.dev=np.id==='host'?'local':'net:'+np.id;else p.dev=np.id===RRNet.myId?'local':'remote';
    if((netRole()==='host'&&np.id==='host')||(netRole()==='client'&&np.id===RRNet.myId))meIdx=k;});}
@@ -4445,7 +4475,7 @@ function renderRoom(){$('roomPlayers').dataset.n=Math.max(1,room.players.length)
  // casillas libres: invitar a un amigo directo al equipo (abre la lista de amigos con su botón Invitar)
  const libres=Math.min(RRNet.MAX_PLAYERS-room.players.length,Math.max(0,4-room.players.length)||1);
  if(room.players.length<RRNet.MAX_PLAYERS)for(let i=0;i<libres;i++){const li=document.createElement('li');li.className='ped rstage pedfree';
-  li.innerHTML='<button type="button" class="pedinv" data-invslot="1"><b aria-hidden="true">＋</b><span>Invitar amigo</span></button>';ul.append(li);}
+  li.innerHTML='<div class="pedtag pedghost" aria-hidden="true"></div><button type="button" class="pedbird pedinv" data-invslot="1" aria-label="Invitar amigo"><span class="huevo"><b aria-hidden="true">＋</b><span>Invitar<br>amigo</span></span></button><i class="pedbase" aria-hidden="true"></i><div class="pedname" aria-hidden="true">&nbsp;<small class="st">&nbsp;</small></div>';ul.append(li);}
  $('roomPlayers').dataset.n=Math.max(1,ul.children.length);
  const meRoom=room.players.find(p=>p.id===myId);$('roomShowCv').dataset.bird=meRoom?meRoom.char:2;
  $('roomSum').innerHTML=`<span>${esc(LEVELS[room.level].sub)} · ${esc(LEVELS[room.level].name)}</span><span>${room.players.length} jugador${room.players.length===1?'':'es'}</span>`;
@@ -4668,9 +4698,24 @@ function syncFriends(){const m=meFriend(),k=m?[m.id,m.code,m.name,m.cty,m.fav].j
 const fAvatar=o=>`<span class="fav"><img src="${(DEFS[o.fav]||DEFS[2]).portrait}" alt="">${flagHtml(o.cty,'badge')}<i class="fdot ${o.online?'on':'off'}" aria-hidden="true"></i></span>`;
 const roomCodeNow=()=>{if(!netRole())return'';const c=RRNet.normCode($('roomCode').textContent);return/^[A-Z0-9]{5}$/.test(c)?c:'';};
 const fTime=ts=>new Date(ts).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
-// invitar a un amigo directo al equipo: en una sala, le llega la invitación con el código; desde el lobby local se crea la sala primero
+// invitar a un amigo directo al equipo: solo en una sala online (en el modo local no se invita)
 const fInvited=new Map();
-function canInvite(){return netRole()||(state==='menu'&&curPanel==='lobby');}
+function canInvite(){return !!netRole();}
+// amigos que ya están en mi sala (por su código de amigo): a esos no se les ofrece «Invitar»
+const enMiSala=()=>new Set(netRole()?room.players.map(p=>p.fc).filter(Boolean):[]);
+// estado del amigo: en línea, en una sala (n/cupo) o jugando una partida
+function fEstado(f){if(!f.online)return'Desconectado';const p=f.pres;if(!p)return'En línea';return(p.juega?'Jugando':'En una sala')+' ('+p.n+'/'+p.max+')';}
+/* botones del amigo según dónde esté:
+   - ya en mi sala → «✓ En tu equipo» (sin Invitar)
+   - me pide unirse a mi sala → Aceptar / Rechazar
+   - está en una partida y yo no estoy en ninguna → «Pedir unirme» (él acepta y entro directo a su sala)
+   - si no → Invitar (cuando se puede) */
+function fBotones(f,dentro){if(dentro.has(f.code))return'<span class="pfr">✓ En tu equipo</span>';
+ if(f.pide)return`<button type="button" class="fok" data-fa="pideok" data-c="${f.code}" aria-label="Dejar que ${esc(f.name)} se una a tu sala">✓ Que se una</button><button type="button" class="alt" data-fa="pideno" data-c="${f.code}" aria-label="No dejar que ${esc(f.name)} se una">✕</button>`;
+ const p=f.pres;if(p&&!netRole()){if(f.pedida)return`<button type="button" class="alt finv" data-fa="pidecancel" data-c="${f.code}" aria-label="Cancelar la petición a ${esc(f.name)}">⏳ Esperando…</button>`;
+  if(p.n>=p.max)return'<span class="pfr">Sala llena</span>';
+  return`<button type="button" class="finv" data-fa="pide" data-c="${f.code}" aria-label="Pedir a ${esc(f.name)} unirte a su partida">🚪 Pedir unirme</button>`;}
+ return invBtn(f);}
 function invBtn(f){if(!canInvite())return'';const sent=Date.now()-(fInvited.get(f.code)||0)<30000;
  return`<button type="button" class="${sent?'alt ':''}finv" data-fa="inv" data-c="${f.code}"${sent?' disabled':''} aria-label="Invitar a ${esc(f.name)} a tu equipo">${sent?'✓ Invitado':'＋ Invitar'}</button>`;}
 async function inviteFriend(code){const f=RRAmigos.lists().friends.find(x=>x.code===code);if(!f)return;
@@ -4691,9 +4736,9 @@ function renderFriends(){const b=RRAmigos.badge();for(const el of[$('fBadge')]){
  for(const t of document.querySelectorAll('#friendsPop [data-ft]'))t.setAttribute('aria-selected',String(t.dataset.ft===fTab));
  if(fChatWith){renderFriendChat(L);return;}
  let h='';if(!me)h='<p class="fempty">Crea tu cuenta (Cuenta y alias) para tener amigos.</p>';
- else if(fTab==='amigos')h=L.friends.length?[...L.friends].sort((a,b)=>(b.online|0)-(a.online|0)).map(f=>`<div class="frow">${fAvatar(f)}<div class="fwho"><b>${esc(f.name)}</b><small class="${f.online?'on':''}">${f.online?'En línea':'Desconectado'}</small></div>
-   ${invBtn(f)}<button type="button" class="fic" data-fa="chat" data-c="${f.code}" aria-label="Escribir a ${esc(f.name)}">💬${f.unread?`<b class="fbadge">${f.unread>9?'9+':f.unread}</b>`:''}</button><button type="button" class="alt fic" data-fa="del" data-c="${f.code}" aria-label="Eliminar a ${esc(f.name)}">✕</button></div>`).join(''):
-   '<p class="fempty">Todavía no tienes amigos. Comparte tu nombre de usuario o escribe el de un amigo arriba y pulsa Agregar.</p>';
+ else if(fTab==='amigos'){const dentro=enMiSala();h=L.friends.length?[...L.friends].sort((a,b)=>(b.online|0)-(a.online|0)).map(f=>`<div class="frow">${fAvatar(f)}<div class="fwho"><b>${esc(f.name)}</b><small class="${f.online?'on':''}${f.pres?' sala':''}">${f.pide?'Quiere unirse a tu sala':fEstado(f)}</small></div>
+   ${fBotones(f,dentro)}<button type="button" class="fic" data-fa="chat" data-c="${f.code}" aria-label="Escribir a ${esc(f.name)}">💬${f.unread?`<b class="fbadge">${f.unread>9?'9+':f.unread}</b>`:''}</button><button type="button" class="alt fic" data-fa="del" data-c="${f.code}" aria-label="Eliminar a ${esc(f.name)}">✕</button></div>`).join(''):
+   '<p class="fempty">Todavía no tienes amigos. Comparte tu nombre de usuario o escribe el de un amigo arriba y pulsa Agregar.</p>';}
  else h=(L.inc.length?'<h3>Recibidas</h3>'+L.inc.map(f=>`<div class="frow">${fAvatar(f)}<div class="fwho"><b>${esc(f.name||f.code)}</b><small>Quiere ser tu amigo</small></div><button type="button" class="fok" data-fa="acc" data-c="${f.code}">Aceptar</button><button type="button" class="alt" data-fa="dec" data-c="${f.code}">Rechazar</button></div>`).join(''):'')+
    (L.out.length?'<h3>Enviadas</h3>'+L.out.map(f=>`<div class="frow">${fAvatar(f)}<div class="fwho"><b>${esc(f.name)}</b><small>${f.online?'En línea · ':''}Esperando respuesta</small></div><button type="button" class="alt" data-fa="cancel" data-c="${f.code}">Cancelar</button></div>`).join(''):'')||
    '<p class="fempty">No tienes solicitudes pendientes.</p>';
@@ -4712,7 +4757,6 @@ function joinFromInvite(code){closeFriends(true);if(netRole()){friendToast('Ya e
 $('friendsBtn').addEventListener('click',()=>fOpen?closeFriends():openFriends());
 $('roomFriends').addEventListener('click',()=>fOpen?closeFriends():openFriends());
 $('roomPlayers').addEventListener('click',e=>{if(e.target.closest('[data-invslot]')){fTab='amigos';fChatWith=null;openFriends();}});
-if($('lobbyInvite'))$('lobbyInvite').addEventListener('click',()=>{fTab='amigos';fChatWith=null;openFriends();});
 $('fClose').addEventListener('click',()=>closeFriends());
 $('fSend').addEventListener('click',()=>{const r=RRAmigos.request($('fSearch').value);$('fNote').textContent=r.msg;$('fNote').classList.toggle('bad',!r.ok);if(r.ok){$('fSearch').value='';fTab='sol';renderFriends();RRAudio.blip('ok');}});
 $('fSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('fSend').click();}});
@@ -4721,6 +4765,10 @@ for(const t of document.querySelectorAll('#friendsPop [data-ft]'))t.addEventList
 $('fList').addEventListener('click',e=>{const b=e.target.closest('button[data-fa]');if(!b)return;const c=b.dataset.c,a=b.dataset.fa,f=RRAmigos.lists().friends.find(x=>x.code===c);
  if(a==='chat'){fChatWith=c;renderFriends();setTimeout(()=>$('fMsgIn').focus(),20);}
  else if(a==='inv')inviteFriend(c);
+ else if(a==='pide'){if(RRAmigos.askJoin(c)){$('fNote').textContent='Le pediste a '+(f?f.name:c)+' unirte a su partida. Entrarás en cuanto acepte.';$('fNote').classList.remove('bad');RRAudio.blip('ok');}else{$('fNote').textContent=(f?f.name:c)+' no está conectado.';$('fNote').classList.add('bad');}}
+ else if(a==='pidecancel')RRAmigos.cancelAsk(c);
+ else if(a==='pideok'){if(room.players.length>=RRNet.MAX_PLAYERS){RRAmigos.answerJoin(c,false,'llena');$('fNote').textContent='Tu sala está llena.';$('fNote').classList.add('bad');}else{RRAmigos.answerJoin(c,true);$('fNote').textContent=(f?f.name:c)+' está entrando a tu sala.';$('fNote').classList.remove('bad');RRAudio.blip('ok');}}
+ else if(a==='pideno')RRAmigos.answerJoin(c,false);
  else if(a==='del'){if(confirm('¿Eliminar a '+(f?f.name:c)+' de tus amigos?'))RRAmigos.remove(c);}
  else if(a==='acc'){RRAmigos.accept(c);$('fNote').textContent='¡Ahora son amigos!';$('fNote').classList.remove('bad');RRAudio.blip('ok');}
  else if(a==='dec')RRAmigos.decline(c);else if(a==='cancel')RRAmigos.cancel(c);});
@@ -4730,7 +4778,14 @@ $('fMsgSend').addEventListener('click',fSendMsg);$('fMsgIn').addEventListener('k
 $('fRoomSend').addEventListener('click',()=>{const rc=roomCodeNow();if(fChatWith&&rc)RRAmigos.message(fChatWith,'¡Únete a mi sala!',rc);});
 $('fMsgs').addEventListener('click',e=>{const b=e.target.closest('button[data-join]');if(b)joinFromInvite(b.dataset.join);});
 RRAmigos.on('change',()=>{renderFriends();});
+// presencia: cada 1,5 s se avisa a los amigos si estoy en una sala (y cuántos somos); solo se envía si cambió
+let fDentroK='';
+setInterval(()=>{if(!window.RRAmigos||!RRAmigos.setPresence)return;const rc=roomCodeNow();RRAmigos.setPresence(rc?{room:rc,n:Math.max(1,room.players.length),max:RRNet.MAX_PLAYERS,juega:state!=='menu'}:null);
+ const k=[...enMiSala()].join(',');if(k!==fDentroK){fDentroK=k;renderFriends();}},1500);
 RRAmigos.on('notify',n=>{if(n.kind==='msg'&&fOpen&&fChatWith===n.code)return;
+ if(n.kind==='pideok'){friendToast(n.name+' aceptó: entrando a su sala '+n.room+'…');joinFromInvite(n.room);return;}
+ if(n.kind==='pideno'){friendToast(n.why==='llena'?'La sala de '+n.name+' está llena':n.name+' no aceptó tu petición para unirte');return;}
+ if(n.kind==='pide'){friendToast(n.name+' quiere unirse a tu partida: ábrelo en Amigos');RRAudio.blip('ok');return;}
  friendToast(n.kind==='spoof'?'⚠️ Alguien intentó conectarse como '+n.name+' con otra clave: se bloqueó':n.kind==='req'?n.name+' te envió una solicitud de amistad':n.kind==='acc'?n.name+' aceptó tu solicitud: ¡ya son amigos!':n.kind==='dec'?n.name+' rechazó tu solicitud':n.name+': '+n.text);
  if(!document.documentElement.classList.contains('playing'))RRAudio.blip('ok');});
 
@@ -4846,10 +4901,12 @@ if(EDITOR)window.RREditorAPI={
  get state(){return state;},get testing(){return !!(ED&&ED.testing);},ESC11,FAUNA,CHASERS,TEX,ok,hudText,screenToWorld,lobby,g11Defaults,
  register(e){ED=e;},
  // entra al modo edición con el subnivel idx (sin aves, sin perseguidor y sin simulación)
- enter(idx){if(idx!==undefined){levelIdx=idx;L=LEVELS[idx];}if(L.g11)g11Assets(L);refreshLevel();
+ // subnivel nuevo creado en el editor: se arma igual que los de niveles/*.js
+ nuevoNivel(sub,d){(window.RR_NIVELES=window.RR_NIVELES||{})[sub]=d;const LV=levelFromData(sub,d.name||sub);LV.esc=parseInt(sub)||1;return LV;},
+ enter(idx){if(idx!==undefined){levelIdx=idx;L=LEVELS[idx];}levelAssets(L);refreshLevel();
   chickens=[];segs=[];players=[];P=null;tour=null;titleCard=null;banner=null;dying=null;pops.length=0;parts.length=0;projs.length=0;deathFx.length=0;
   state='edit';curPanel='';hideOv();document.documentElement.classList.remove('playing');RRAudio.play(L.music||'escenario1');},
- refresh:refreshLevel,chorroFin:o=>{if(o.fin!=null)return o.fin;const q=chorro13(o);return groundBelow(q.x,q.y+8,1400)??0;},chorro:o=>chorro13(o),reloadAssets:()=>{if(L.g11)g11Extra(L);},
+ refresh:refreshLevel,chorroFin:o=>{if(o.fin!=null)return o.fin;const q=chorro13(o);return groundBelow(q.x,q.y+8,1400)??0;},chorro:o=>chorro13(o),reloadAssets:()=>{g11Extra(L);},
  // prueba el nivel tal como está; con (x,y) el equipo aparece ahí en vez de en el primer nido
  test(x,y,noChaser){practice=true;lobby.chaser=noChaser?'ninguno':'nivel';prefetchMatch(L);realStart();if(tour&&x!==undefined)endTour();if(x!==undefined)titleCard=null; // «Probar» desde el inicio hace el recorrido del mapa, como en una partida
   if(x!==undefined){chickens.forEach((c,i)=>{c.x=x+(i-(N-1)/2)*34;c.y=y;c.vx=c.vy=0;});cam.x=x;cam.y=y;}},
